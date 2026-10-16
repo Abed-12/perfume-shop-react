@@ -540,6 +540,11 @@ const OrderSuccess = () => {
                                                                 <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.9rem', mt: 0.5 }}>
                                                                     {formatCurrency(item.subtotal)} {t('orderSuccess.currency')}
                                                                 </Typography>
+                                                                {(item.unitPrice ?? (item.quantity ? item.subtotal / item.quantity : null)) != null && (
+                                                                    <Typography sx={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.75rem', mt: 0.2 }}>
+                                                                        {formatCurrency(item.unitPrice ?? item.subtotal / item.quantity)} {t('orderSuccess.currency')} × {formatInt(item.quantity)}
+                                                                    </Typography>
+                                                                )}
                                                             </Box>
                                                         }
                                                     />

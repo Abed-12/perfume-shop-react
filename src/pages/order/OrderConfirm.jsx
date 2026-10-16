@@ -1001,10 +1001,17 @@ const OrderConfirm = () => {
                                                         >
                                                             {item.brand} · {translateSize(item.size)}
                                                         </Typography>
-                                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 0.5 }}>
-                                                            <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem' }}>
-                                                                {t('orderConfirm.qty')}: {formatInt(item.quantity)}
-                                                            </Typography>
+                                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mt: 0.5 }}>
+                                                            <Box>
+                                                                <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem' }}>
+                                                                    {t('orderConfirm.qty')}: {formatInt(item.quantity)}
+                                                                </Typography>
+                                                                {item.quantity > 1 && (
+                                                                    <Typography sx={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.7rem', mt: 0.2 }}>
+                                                                        {formattedNumber(Number(item.price))} {t('orderConfirm.currency')} × {formatInt(item.quantity)}
+                                                                    </Typography>
+                                                                )}
+                                                            </Box>
                                                             <Typography sx={{ color: '#D4AF37', fontWeight: 800, fontSize: '0.88rem' }}>
                                                                 {formattedNumber(Number(item.price) * item.quantity)} {t('orderConfirm.currency')}
                                                             </Typography>

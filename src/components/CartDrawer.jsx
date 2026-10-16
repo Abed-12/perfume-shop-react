@@ -415,16 +415,23 @@ const CartDrawer = ({ open, onClose }) => {
                                                     <AddIcon fontSize="small" />
                                                 </IconButton>
                                             </Box>
-                                            <Typography
-                                                sx={{
-                                                    color: '#D4AF37',
-                                                    fontWeight: 800,
-                                                    fontSize: { xs: '0.82rem', sm: '0.9rem' },
-                                                }}
-                                            >
-                                                {formattedNumber(lineTotal(item))}{' '}
-                                                {t('perfumeDetails.currency')}
-                                            </Typography>
+                                            <Box sx={{ textAlign: 'right' }}>
+                                                <Typography
+                                                    sx={{
+                                                        color: '#D4AF37',
+                                                        fontWeight: 800,
+                                                        fontSize: { xs: '0.82rem', sm: '0.9rem' },
+                                                    }}
+                                                >
+                                                    {formattedNumber(lineTotal(item))}{' '}
+                                                    {t('perfumeDetails.currency')}
+                                                </Typography>
+                                                {item.quantity > 1 && (
+                                                    <Typography sx={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.68rem', mt: 0.2 }}>
+                                                        {formattedNumber(Number(item.price))} {t('perfumeDetails.currency')} × {formattedNumber(item.quantity)}
+                                                    </Typography>
+                                                )}
+                                            </Box>
                                         </Box>
                                     </Box>
                                     <IconButton
