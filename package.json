@@ -26,6 +26,8 @@
     "framer-motion": "^13.1.1",
     "i18next": "^25.8.0",
     "i18next-browser-languagedetector": "^8.2.0",
+    "jquery": "^4.0.0",
+    "jquery.ripples": "^0.6.3",
     "jwt-decode": "^4.0.0",
     "postprocessing": "^6.39.4",
     "react": "^18.2.0",
