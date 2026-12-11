@@ -42,10 +42,10 @@ const goldBtnSx = {
     fontWeight: 700,
     textTransform: 'none',
     fontSize: '0.9rem',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
     minWidth: '130px',
-    boxShadow: '0 6px 30px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
+    boxShadow: '0 6px 30px rgba(var(--brand-primary-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
     transition: 'all 0.3s',
     position: 'relative',
     overflow: 'hidden',
@@ -60,14 +60,14 @@ const goldBtnSx = {
         transition: 'left 0.7s',
     },
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 8px 35px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
+        boxShadow: '0 8px 35px rgba(var(--brand-primary-rgb), 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
         '&::before': { left: '100%' },
     },
     '&:active': { transform: 'translateY(-1px)' },
     '&.Mui-disabled': {
-        background: 'rgba(212,175,55,0.3)',
+        background: 'rgba(var(--brand-primary-rgb),0.3)',
         color: 'rgba(0,0,0,0.5)',
         cursor: 'not-allowed',
         transform: 'none',
@@ -101,11 +101,11 @@ const fieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: '10px',
         backgroundColor: 'rgba(255,255,255,0.04)',
-        color: '#FFFFFF',
-        '& input': { color: '#FFFFFF' },
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.3)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37', borderWidth: '2px' },
+        color: 'var(--brand-text)',
+        '& input': { color: 'var(--brand-text)' },
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
         '& input[type=number]::-webkit-inner-spin-button, & input[type=number]::-webkit-outer-spin-button': {
             WebkitAppearance: 'none',
         },
@@ -184,7 +184,7 @@ const AdminDeliveryFees = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 },
             }}
@@ -209,12 +209,12 @@ const AdminDeliveryFees = () => {
                                             fontWeight: 800,
                                             fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' },
                                             textAlign: { xs: 'center', sm: isRTL ? 'right' : 'left' },
-                                            color: '#000',
+                                            color: 'var(--brand-on-light)',
                                             mb: 0.5,
                                         }}
                                     >
                                         {t('admin.deliveryFees.title')}{' '}
-                                        <span style={{ color: '#D4AF37' }}>{t('admin.deliveryFees.titleHighlight')}</span>
+                                        <span style={{ color: 'var(--brand-primary)' }}>{t('admin.deliveryFees.titleHighlight')}</span>
                                     </Typography>
                                     <Typography
                                         sx={{
@@ -228,7 +228,7 @@ const AdminDeliveryFees = () => {
                                     <Box sx={{
                                         width: '100%',
                                         height: 3,
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: 1,
                                     }} />
                                 </Box>
@@ -248,26 +248,26 @@ const AdminDeliveryFees = () => {
                                 component={Paper}
                                 elevation={0}
                                 sx={{
-                                    border: '2px solid #D4AF37',
+                                    border: '2px solid var(--brand-primary)',
                                     borderRadius: '20px',
-                                    background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
+                                    background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                     direction: 'ltr',
                                     overflowX: 'auto',
                                 }}
                             >
                                 <Table sx={{ minWidth: 640 }}>
-                                    <TableHead sx={{ background: 'rgba(212,175,55,0.2)' }}>
+                                    <TableHead sx={{ background: 'rgba(var(--brand-primary-rgb),0.2)' }}>
                                         <TableRow>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.deliveryFees.table.governorate')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.deliveryFees.table.fee')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.deliveryFees.table.status')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.deliveryFees.table.actions')}
                                             </TableCell>
                                         </TableRow>
@@ -296,14 +296,14 @@ const AdminDeliveryFees = () => {
                                             <TableRow
                                                 key={fee.id}
                                                 sx={{
-                                                    '&:hover': { background: 'rgba(212,175,55,0.05)' },
-                                                    borderBottom: '1px solid rgba(212,175,55,0.1)',
+                                                    '&:hover': { background: 'rgba(var(--brand-primary-rgb),0.05)' },
+                                                    borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.1)',
                                                 }}
                                             >
-                                                <TableCell align="center" sx={{ color: '#fff', fontWeight: 600, fontSize: '0.88rem' }}>
+                                                <TableCell align="center" sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '0.88rem' }}>
                                                     {t(`governorates.${fee.governorate}`, { defaultValue: fee.governorate })}
                                                 </TableCell>
-                                                <TableCell align="center" sx={{ color: '#F4D03F', fontWeight: 700, fontSize: '0.88rem' }}>
+                                                <TableCell align="center" sx={{ color: 'var(--brand-secondary)', fontWeight: 700, fontSize: '0.88rem' }}>
                                                     {formattedNumber(fee.shippingFee)} {t('admin.deliveryFees.currency')}
                                                 </TableCell>
                                                 <TableCell align="center">
@@ -325,12 +325,12 @@ const AdminDeliveryFees = () => {
                                                             size="small"
                                                             onClick={() => openEditDialog(fee)}
                                                             sx={{
-                                                                color: '#D4AF37',
+                                                                color: 'var(--brand-primary)',
                                                                 transition: 'all 0.3s ease',
                                                                 '&:hover': {
-                                                                    bgcolor: 'rgba(212,175,55,0.12)',
+                                                                    bgcolor: 'rgba(var(--brand-primary-rgb),0.12)',
                                                                     transform: 'scale(1.2) rotate(-12deg)',
-                                                                    filter: 'drop-shadow(0 0 6px rgba(212,175,55,0.7))',
+                                                                    filter: 'drop-shadow(0 0 6px rgba(var(--brand-primary-rgb),0.7))',
                                                                 },
                                                                 '&:active': { transform: 'scale(0.95)' },
                                                             }}
@@ -358,30 +358,30 @@ const AdminDeliveryFees = () => {
                 disableScrollLock
                 PaperProps={{
                     sx: {
-                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                        border: '2px solid #D4AF37',
+                        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                        border: '2px solid var(--brand-primary)',
                         borderRadius: '20px',
                         mx: { xs: 1, sm: 2, md: 'auto' },
                         '&::before': {
                             content: '""',
                             position: 'absolute',
                             top: 0, left: 0, right: 0, bottom: 0,
-                            backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%)',
+                            backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb), 0.15) 0%, transparent 50%)',
                             pointerEvents: 'none',
                         },
                     },
                 }}
             >
                 <DialogTitle sx={{ p: { xs: 2, sm: 3 }, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: { xs: '1.1rem', sm: '1.3rem' } }}>
+                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: { xs: '1.1rem', sm: '1.3rem' } }}>
                         {t('admin.deliveryFees.editTitle')}
                     </Typography>
                     <IconButton
                         onClick={closeDialog}
                         sx={{
-                            color: '#D4AF37',
+                            color: 'var(--brand-primary)',
                             transition: 'transform 0.4s ease',
-                            '&:hover': { backgroundColor: 'rgba(212, 175, 55, 0.1)', transform: 'rotate(180deg)' },
+                            '&:hover': { backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)', transform: 'rotate(180deg)' },
                         }}
                     >
                         <CloseIcon />
@@ -389,7 +389,7 @@ const AdminDeliveryFees = () => {
                 </DialogTitle>
                 <DialogContent sx={{ p: { xs: 2, sm: 3 } }}>
                     <Typography sx={labelSx}>{t('admin.deliveryFees.governorate')}</Typography>
-                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1rem', mb: 2, mx: 1 }}>
+                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem', mb: 2, mx: 1 }}>
                         {editingFee && t(`governorates.${editingFee.governorate}`, { defaultValue: editingFee.governorate })}
                     </Typography>
                     <Typography sx={labelSx}>{t('admin.deliveryFees.feeLabel')}</Typography>
@@ -405,7 +405,7 @@ const AdminDeliveryFees = () => {
                         InputProps={{
                             endAdornment: (
                                 <InputAdornment position="end">
-                                    <span style={{ color: '#D4AF37', fontWeight: 700 }}>{t('admin.deliveryFees.currency')}</span>
+                                    <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>{t('admin.deliveryFees.currency')}</span>
                                 </InputAdornment>
                             )
                         }}
@@ -430,7 +430,7 @@ const AdminDeliveryFees = () => {
                         {t('common.cancel')}
                     </Button>
                     <Button onClick={handleSave} disabled={isSaving} sx={goldBtnSx}>
-                        {isSaving ? <CircularProgress size={22} sx={{ color: '#000' }} /> : t('admin.deliveryFees.save')}
+                        {isSaving ? <CircularProgress size={22} sx={{ color: 'var(--brand-primary-contrast)' }} /> : t('admin.deliveryFees.save')}
                     </Button>
                 </DialogActions>
             </Dialog>

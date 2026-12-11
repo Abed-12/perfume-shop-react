@@ -66,7 +66,7 @@ const AdminOrders = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 },
             }}
@@ -95,12 +95,12 @@ const AdminOrders = () => {
                                         }}
                                     >
                                         {t('admin.order.title')}{' '}
-                                        <span style={{ color: '#D4AF37' }}>{t('admin.order.titleHighlight')}</span>
+                                        <span style={{ color: 'var(--brand-primary)' }}>{t('admin.order.titleHighlight')}</span>
                                     </Typography>
                                     <Box sx={{
                                         width: { xs: '100%', sm: isRTL ? 160 : 300 },
                                         height: 3,
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: 1,
                                     }} />
                                 </Box>
@@ -119,10 +119,10 @@ const AdminOrders = () => {
                                 <Box
                                     sx={{
                                         display: 'inline-flex',
-                                        background: 'linear-gradient(145deg, #1a1a1a 0%, #000000 100%)',
+                                        background: 'linear-gradient(145deg, var(--brand-surface) 0%, var(--brand-background) 100%)',
                                         borderRadius: '14px',
                                         p: '5px',
-                                        border: '1.5px solid rgba(212,175,55,0.25)',
+                                        border: '1.5px solid rgba(var(--brand-primary-rgb),0.25)',
                                         boxShadow: '0 4px 20px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.05)',
                                         width: { xs: '100%', sm: 'auto' },
                                     }}
@@ -149,19 +149,19 @@ const AdminOrders = () => {
                                                     userSelect: 'none',
                                                     transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
                                                     background: isActive
-                                                        ? 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)'
+                                                        ? 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)'
                                                         : 'transparent',
-                                                    color: isActive ? '#000' : 'rgba(255,255,255,0.5)',
+                                                    color: isActive ? 'var(--brand-background)' : 'rgba(255,255,255,0.5)',
                                                     fontWeight: isActive ? 700 : 500,
                                                     fontSize: { xs: '0.82rem', sm: '0.88rem' },
                                                     boxShadow: isActive
-                                                        ? '0 4px 15px rgba(212,175,55,0.35)'
+                                                        ? '0 4px 15px rgba(var(--brand-primary-rgb),0.35)'
                                                         : 'none',
                                                     '&:hover': {
                                                         background: isActive
-                                                            ? 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)'
-                                                            : 'rgba(212,175,55,0.08)',
-                                                        color: isActive ? '#000' : 'rgba(255,255,255,0.8)',
+                                                            ? 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)'
+                                                            : 'rgba(var(--brand-primary-rgb),0.08)',
+                                                        color: isActive ? 'var(--brand-background)' : 'rgba(255,255,255,0.8)',
                                                     },
                                                 }}
                                             >

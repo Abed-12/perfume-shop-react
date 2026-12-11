@@ -1,6 +1,10 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
 import { AdminRoute, CustomerRoute } from "./routes/RoleRoutes";
+import { useBranding } from './branding/BrandingContext';
+import { createAppTheme } from './branding/createAppTheme';
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Navbar from "./components/Navbar";
@@ -44,6 +48,8 @@ import OrderSuccess from "./pages/order/OrderSuccess";
 const App = () => {
   const [liveNotifications, setLiveNotifications] = useState([]);
   const [showIntro, setShowIntro] = useState(true);
+  const { branding } = useBranding();
+  const theme = useMemo(() => createAppTheme(branding), [branding]);
   const addLiveNotification = useCallback((notif) => {
     setLiveNotifications((prev) => [notif, ...prev]);
   }, []);
@@ -51,7 +57,9 @@ const App = () => {
   useAdminFcm(addLiveNotification);
 
   return (
-    <BrowserRouter>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <BrowserRouter>
       {showIntro && <IntroSplash onDone={() => setShowIntro(false)} />}
       <Navbar liveNotifications={liveNotifications} />
 
@@ -96,6 +104,7 @@ const App = () => {
       <MobileBottomNav />
       <ToastContainer />
     </BrowserRouter>
+    </ThemeProvider>
   )
 };
 

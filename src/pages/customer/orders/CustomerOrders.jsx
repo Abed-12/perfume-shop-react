@@ -40,20 +40,20 @@ const typeConfig = {
 
 const typeSelectSx = {
     borderRadius: '10px',
-    backgroundColor: '#fff',
-    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(212,175,55,0.3)' },
-    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37' },
-    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37', borderWidth: '2px' },
+    backgroundColor: 'var(--brand-light-background)',
+    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)' },
+    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
 };
 
 const typeMenuProps = {
     PaperProps: {
         sx: {
             '& .MuiMenuItem-root': {
-                '&:hover': { backgroundColor: 'rgba(212,175,55,0.15)' },
+                '&:hover': { backgroundColor: 'rgba(var(--brand-primary-rgb),0.15)' },
                 '&.Mui-selected': {
-                    backgroundColor: 'rgba(212,175,55,0.25)',
-                    color: '#D4AF37',
+                    backgroundColor: 'rgba(var(--brand-primary-rgb),0.25)',
+                    color: 'var(--brand-primary)',
                 },
             },
         },
@@ -135,7 +135,7 @@ const CustomerOrders = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 },
             }}
@@ -164,18 +164,18 @@ const CustomerOrders = () => {
                                         }}
                                     >
                                         {i18n.language === 'ar'
-                                            ? <span style={{ color: '#D4AF37' }}>{t('customer.orders.title')}</span>
+                                            ? <span style={{ color: 'var(--brand-primary)' }}>{t('customer.orders.title')}</span>
                                             : (
                                                 <>
                                                     {t('customer.orders.title')}{' '}
-                                                    <span style={{ color: '#D4AF37' }}>{t('customer.orders.titleHighlight')}</span>
+                                                    <span style={{ color: 'var(--brand-primary)' }}>{t('customer.orders.titleHighlight')}</span>
                                                 </>
                                             )}
                                     </Typography>
                                     <Box sx={{
                                         width: '100%',
                                         height: 3,
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: 1,
                                     }} />
                                 </Box>
@@ -220,38 +220,38 @@ const CustomerOrders = () => {
                                 component={Paper}
                                 elevation={0}
                                 sx={{
-                                    border: '2px solid #D4AF37',
+                                    border: '2px solid var(--brand-primary)',
                                     borderRadius: '20px',
-                                    background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
+                                    background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                     direction: 'ltr',
                                     overflowX: 'auto',
                                 }}
                             >
                                 <Table sx={{ minWidth: 760 }}>
-                                    <TableHead sx={{ background: 'rgba(212,175,55,0.2)' }}>
+                                    <TableHead sx={{ background: 'rgba(var(--brand-primary-rgb),0.2)' }}>
                                         <TableRow>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.orderNumber')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.name')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.type')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.items')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.total')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.status')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.date')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('customer.orders.table.actions')}
                                             </TableCell>
                                         </TableRow>
@@ -277,14 +277,14 @@ const CustomerOrders = () => {
                                                     <TableRow
                                                         key={order.orderNumber}
                                                         sx={{
-                                                            '&:hover': { background: 'rgba(212,175,55,0.05)' },
-                                                            borderBottom: '1px solid rgba(212,175,55,0.1)',
+                                                            '&:hover': { background: 'rgba(var(--brand-primary-rgb),0.05)' },
+                                                            borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.1)',
                                                         }}
                                                     >
-                                                        <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 600, fontSize: '0.82rem' }}>
+                                                        <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 600, fontSize: '0.82rem' }}>
                                                             {order.orderNumber}
                                                         </TableCell>
-                                                        <TableCell align="center" sx={{ color: '#fff', fontWeight: 500 }}>
+                                                        <TableCell align="center" sx={{ color: 'var(--brand-text)', fontWeight: 500 }}>
                                                             {order.customerName}
                                                         </TableCell>
                                                         <TableCell align="center">
@@ -300,10 +300,10 @@ const CustomerOrders = () => {
                                                                 }}
                                                             />
                                                         </TableCell>
-                                                        <TableCell align="center" sx={{ color: '#fff' }}>
+                                                        <TableCell align="center" sx={{ color: 'var(--brand-text)' }}>
                                                             {formatInt(order.itemCount)}
                                                         </TableCell>
-                                                        <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 600 }}>
+                                                        <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 600 }}>
                                                             {formatCurrency(order.totalPrice)} {t('admin.order.table.currency')}
                                                         </TableCell>
                                                         <TableCell align="center">
@@ -329,12 +329,12 @@ const CustomerOrders = () => {
                                                                     state: { orderType: order.orderType, email: order.guestEmail },
                                                                 })}
                                                                 sx={{
-                                                                    color: '#D4AF37',
+                                                                    color: 'var(--brand-primary)',
                                                                     borderRadius: '6px',
                                                                     transition: 'all 0.3s ease',
                                                                     '&:hover': {
-                                                                        color: '#fff',
-                                                                        backgroundColor: '#D4AF37',
+                                                                        color: 'var(--brand-text)',
+                                                                        backgroundColor: 'var(--brand-primary)',
                                                                         transform: 'scale(1.2)',
                                                                         boxShadow: '0 4px 8px rgba(0,0,0,0.3)',
                                                                     },
@@ -365,9 +365,9 @@ const CustomerOrders = () => {
                                         `${formatInt(from)}-${formatInt(to)} ${t('admin.order.table.of')} ${formatInt(count)}`
                                     }
                                     sx={{
-                                        color: '#fff',
-                                        borderTop: '1px solid rgba(212,175,55,0.2)',
-                                        '& .MuiTablePagination-actions button': { color: '#D4AF37' },
+                                        color: 'var(--brand-text)',
+                                        borderTop: '1px solid rgba(var(--brand-primary-rgb),0.2)',
+                                        '& .MuiTablePagination-actions button': { color: 'var(--brand-primary)' },
                                     }}
                                 />
                             </TableContainer>

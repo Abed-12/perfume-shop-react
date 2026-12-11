@@ -40,7 +40,7 @@ const NotFound = () => {
                 position: 'relative',
                 minHeight: '100vh',
                 overflow: 'hidden',
-                background: '#050506',
+                background: 'var(--brand-background)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -94,7 +94,7 @@ const NotFound = () => {
                             fontFamily: `Georgia, 'Playfair Display', 'Times New Roman', serif`,
                             lineHeight: 1,
                             letterSpacing: '0.05em',
-                            background: 'linear-gradient(180deg, #FFF6DC 0%, #F4D03F 38%, #D4AF37 68%, #9A7B24 100%)',
+                            background: 'linear-gradient(180deg, var(--brand-text) 0%, var(--brand-secondary) 38%, var(--brand-primary) 68%, var(--brand-primary-dark) 100%)',
                             WebkitBackgroundClip: 'text',
                             WebkitTextFillColor: 'transparent',
                             backgroundClip: 'text',
@@ -118,7 +118,7 @@ const NotFound = () => {
                             mt: 3.5,
                         }}
                     >
-                        <Box sx={{ width: { xs: 40, sm: 72 }, height: '1.5px', background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.9), rgba(244,208,63,0.9))' }} />
+                        <Box sx={{ width: { xs: 40, sm: 72 }, height: '1.5px', background: 'linear-gradient(90deg, transparent, rgba(var(--brand-primary-rgb),0.9), rgba(var(--brand-secondary-rgb),0.9))' }} />
                         <Typography
                             component="span"
                             sx={{
@@ -129,17 +129,17 @@ const NotFound = () => {
                                 lineHeight: 1.35,
                                 letterSpacing: '0.02em',
                                 textIndent: isRTL ? '0.06em' : 0,
-                                background: 'linear-gradient(180deg, #FFF6DC 0%, #F4D03F 55%, #D4AF37 100%)',
+                                background: 'linear-gradient(180deg, var(--brand-text) 0%, var(--brand-secondary) 55%, var(--brand-primary) 100%)',
                                 WebkitBackgroundClip: 'text',
                                 WebkitTextFillColor: 'transparent',
                                 backgroundClip: 'text',
-                                filter: 'drop-shadow(0 2px 16px rgba(212,175,55,0.28))',
+                                filter: 'drop-shadow(0 2px 16px rgba(var(--brand-primary-rgb),0.28))',
                                 direction: isRTL ? 'rtl' : 'ltr',
                             }}
                         >
                             {t('page404.subtitle')}
                         </Typography>
-                        <Box sx={{ width: { xs: 40, sm: 72 }, height: '1.5px', background: 'linear-gradient(270deg, transparent, rgba(212,175,55,0.9), rgba(244,208,63,0.9))' }} />
+                        <Box sx={{ width: { xs: 40, sm: 72 }, height: '1.5px', background: 'linear-gradient(270deg, transparent, rgba(var(--brand-primary-rgb),0.9), rgba(var(--brand-secondary-rgb),0.9))' }} />
                     </Box>
                 </Motion.div>
 
@@ -177,18 +177,18 @@ const NotFound = () => {
                             fontSize: '0.9rem',
                             letterSpacing: isRTL ? 0 : '0.12em',
                             textTransform: isRTL ? 'none' : 'uppercase',
-                            color: '#D4AF37',
-                            border: '1px solid rgba(212,175,55,0.55)',
-                            background: 'rgba(212,175,55,0.04)',
+                            color: 'var(--brand-primary)',
+                            border: '1px solid rgba(var(--brand-primary-rgb),0.55)',
+                            background: 'rgba(var(--brand-primary-rgb),0.04)',
                             backdropFilter: 'blur(6px)',
                             transition: 'all 0.35s ease',
                             '& .MuiButton-startIcon': { ml: isRTL ? 1.5 : 0, mr: isRTL ? 0 : 1.5 },
                             '&:hover': {
-                                color: '#0a0a0a',
-                                borderColor: '#D4AF37',
-                                background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
+                                color: 'var(--brand-background)',
+                                borderColor: 'var(--brand-primary)',
+                                background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
                                 transform: 'translateY(-2px)',
-                                boxShadow: '0 10px 30px rgba(212,175,55,0.35)',
+                                boxShadow: '0 10px 30px rgba(var(--brand-primary-rgb),0.35)',
                             },
                         }}
                     >

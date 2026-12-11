@@ -49,17 +49,17 @@ const fieldSx = () => ({
         borderRadius: 2,
         backgroundColor: 'rgba(255,255,255,0.05)',
         '& input, & textarea': { 
-            color: '#FFFFFF',
+            color: 'var(--brand-text)',
             py: 1.5,
         },
         '& fieldset': {
-            borderColor: 'rgba(212,175,55,0.3)',
+            borderColor: 'rgba(var(--brand-primary-rgb),0.3)',
         },
         '&:hover fieldset': {
-            borderColor: '#D4AF37',
+            borderColor: 'var(--brand-primary)',
         },
         '&.Mui-focused fieldset': {
-            borderColor: '#D4AF37',
+            borderColor: 'var(--brand-primary)',
         },
     },
     '& .MuiFormHelperText-root': {
@@ -77,18 +77,18 @@ const submitBtnSx = {
     fontSize: '1rem',
     fontWeight: 600,
     textTransform: 'none',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 4px 15px rgba(212,175,55,0.4)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.4)',
     transition: 'all 0.3s ease',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.5)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.5)',
         transform: 'translateY(-2px)',
     },
     '&:active': { transform: 'translateY(0)' },
     '&:disabled': {
-        background: 'rgba(212,175,55,0.2)',
+        background: 'rgba(var(--brand-primary-rgb),0.2)',
         color: 'rgba(0,0,0,0.5)',
     },
 };
@@ -100,11 +100,11 @@ const outlineBtnSx = {
     fontWeight: 600,
     textTransform: 'none',
     background: 'transparent',
-    color: '#D4AF37',
-    border: '2px solid #D4AF37',
+    color: 'var(--brand-primary)',
+    border: '2px solid var(--brand-primary)',
     transition: 'all 0.3s ease',
     '&:hover': {
-        background: 'rgba(212,175,55,0.1)',
+        background: 'rgba(var(--brand-primary-rgb),0.1)',
         transform: 'translateY(-2px)',
     },
     '&:active': { transform: 'translateY(0)' },
@@ -234,9 +234,9 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                 PaperProps={{
                     sx: {
                         borderRadius: 4,
-                        background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
-                        border: '2px solid #D4AF37',
-                        boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
+                        background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                        border: '2px solid var(--brand-primary)',
+                        boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
                         maxHeight: '90vh',
                     }
                 }}
@@ -245,10 +245,10 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    borderBottom: '1px solid rgba(212,175,55,0.3)',
+                    borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.3)',
                     pb: 1
                 }}>
-                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.3rem' }}>
+                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.3rem' }}>
                         {t('trackOrder.title')}
                     </Typography>
                     <Box sx={{ display: 'flex', gap: 1 }}>
@@ -257,14 +257,14 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                 <IconButton
                                     onClick={handleReset}
                                     sx={{
-                                        color: '#D4AF37',
-                                        background: 'rgba(212,175,55,0.1)',
-                                        border: '1px solid rgba(212,175,55,0.3)',
+                                        color: 'var(--brand-primary)',
+                                        background: 'rgba(var(--brand-primary-rgb),0.1)',
+                                        border: '1px solid rgba(var(--brand-primary-rgb),0.3)',
                                         transition: 'all 0.3s ease',
                                         '&:hover': {
-                                            background: 'rgba(212,175,55,0.2)',
+                                            background: 'rgba(var(--brand-primary-rgb),0.2)',
                                             transform: 'rotate(180deg)',
-                                            boxShadow: '0 4px 12px rgba(212,175,55,0.3)',
+                                            boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb),0.3)',
                                         },
                                     }}
                                 >
@@ -275,10 +275,10 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                         <IconButton
                             onClick={onClose}
                             sx={{
-                                color: '#D4AF37',
+                                color: 'var(--brand-primary)',
                                 transition: 'transform 0.4s ease',
                                 '&:hover': {
-                                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                                    backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
                                     transform: 'rotate(180deg)',
                                 },
                             }}
@@ -295,7 +295,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                             <Typography
                                 variant="body1"
                                 sx={{
-                                    color: '#FFFFFF',
+                                    color: 'var(--brand-text)',
                                     fontWeight: 600,
                                     fontSize: '0.95rem',
                                     mt: 1,
@@ -314,7 +314,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                     startAdornment: (
                                         <InputAdornment position="start">
                                             <ShoppingBagIcon
-                                                sx={{ color: '#D4AF37', fontSize: 20, mr: isRTL ? 2 : 0 }}
+                                                sx={{ color: 'var(--brand-primary)', fontSize: 20, mr: isRTL ? 2 : 0 }}
                                             />
                                         </InputAdornment>
                                     ),
@@ -323,7 +323,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                             <Typography
                                 variant="body1"
                                 sx={{
-                                    color: '#FFFFFF',
+                                    color: 'var(--brand-text)',
                                     fontWeight: 600,
                                     fontSize: '0.95rem',
                                     mt: 1,
@@ -343,7 +343,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                     startAdornment: (
                                         <InputAdornment position="start">
                                             <EmailIcon
-                                                sx={{ color: '#D4AF37', fontSize: 20, mr: isRTL ? 2 : 0 }}
+                                                sx={{ color: 'var(--brand-primary)', fontSize: 20, mr: isRTL ? 2 : 0 }}
                                             />
                                         </InputAdornment>
                                     ),
@@ -367,7 +367,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                     {/* Loading State */}
                     {searched && isLoading && (
                         <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
-                            <CircularProgress sx={{ color: '#D4AF37' }} />
+                            <CircularProgress sx={{ color: 'var(--brand-primary)' }} />
                         </Box>
                     )}
 
@@ -379,12 +379,12 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                             <Grid container spacing={2} sx={{ mb: 3 }}>
                                 <Grid size={{ xs: 12, sm: 6 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                        {isRTL && <ShoppingBagIcon sx={{ color: '#D4AF37', fontSize: 24 }} />}
+                                        {isRTL && <ShoppingBagIcon sx={{ color: 'var(--brand-primary)', fontSize: 24 }} />}
                                         <Box>
                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                 {t('orderSuccess.orderNumber')}
                                             </Typography>
-                                            <Typography sx={{ color: '#FFFFFF', fontSize: '1rem', fontWeight: 700 }}>
+                                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '1rem', fontWeight: 700 }}>
                                                 {orderData.orderNumber}
                                             </Typography>
                                         </Box>
@@ -392,12 +392,12 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                 </Grid>
                                 <Grid size={{ xs: 12, sm: 6 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                        <CalendarTodayIcon sx={{ color: '#D4AF37', fontSize: 24 }} />
+                                        <CalendarTodayIcon sx={{ color: 'var(--brand-primary)', fontSize: 24 }} />
                                         <Box>
                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                 {t('orderSuccess.orderDate')}
                                             </Typography>
-                                            <Typography sx={{ color: '#FFFFFF', fontSize: '0.9rem', fontWeight: 600 }}>
+                                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.9rem', fontWeight: 600 }}>
                                                 {formatDate(orderData.orderDate)}
                                             </Typography>
                                         </Box>
@@ -405,7 +405,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                 </Grid>
                                 <Grid size={{ xs: 12, sm: 6 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                        <LocalShippingIcon sx={{ color: '#D4AF37', fontSize: 24 }} />
+                                        <LocalShippingIcon sx={{ color: 'var(--brand-primary)', fontSize: 24 }} />
                                         <Box>
                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                 {t('orderSuccess.statusLabel')}
@@ -427,14 +427,14 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                 </Grid>
                                 <Grid size={{ xs: 12, sm: 6 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                        <Avatar sx={{ width: 24, height: 24, background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)' }}>
-                                            <MonetizationOnIcon sx={{ fontSize: 16, color: '#000' }} />
+                                        <Avatar sx={{ width: 24, height: 24, background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)' }}>
+                                            <MonetizationOnIcon sx={{ fontSize: 16, color: 'var(--brand-primary-contrast)' }} />
                                         </Avatar>
                                         <Box>
                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                 {t('orderSuccess.total')}
                                             </Typography>
-                                            <Typography sx={{ color: '#FFFFFF', fontSize: '1rem', fontWeight: 700 }}>
+                                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '1rem', fontWeight: 700 }}>
                                                 {formatCurrency(orderData.pricing.totalPrice)} {t('orderSuccess.currency')}
                                             </Typography>
                                         </Box>
@@ -442,7 +442,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                 </Grid>
                             </Grid>
 
-                            <Divider sx={{ borderColor: 'rgba(212,175,55,0.3)', my: 2 }} />
+                            <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.3)', my: 2 }} />
 
                             {/* Cancellation Details */}
                             {orderData.status === 'CANCELLED' && (
@@ -500,14 +500,14 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                             )}
 
                             {/* Guest Info */}
-                            <Box sx={{ mb: 3, p: 2, borderRadius: 2, background: 'rgba(212,175,55,0.05)' }}>
-                                <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.95rem', mb: 1.5 }}>
+                            <Box sx={{ mb: 3, p: 2, borderRadius: 2, background: 'rgba(var(--brand-primary-rgb),0.05)' }}>
+                                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.95rem', mb: 1.5 }}>
                                     {t('trackOrder.guestInfo')}
                                 </Typography>
                                 <Grid container spacing={2}>
                                     <Grid size={{ xs: 12, sm: 6 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                            <PersonIcon sx={{ color: '#D4AF37', fontSize: 18 }} />
+                                            <PersonIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} />
                                             <Typography sx={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem' }}>
                                                 {orderData.guestInfo?.username}
                                             </Typography>
@@ -515,7 +515,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 6 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                            <EmailIcon sx={{ color: '#D4AF37', fontSize: 18 }} />
+                                            <EmailIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} />
                                             <Typography sx={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem' }}>
                                                 {orderData.guestInfo?.email}
                                             </Typography>
@@ -535,16 +535,16 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                         cursor: showCollapseArrow ? 'pointer' : 'default',
                                         mb: 2,
                                         pb: 1,
-                                        borderBottom: '1px solid rgba(212,175,55,0.2)',
+                                        borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.2)',
                                     }}
                                 >
-                                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1rem' }}>
+                                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem' }}>
                                         {t('orderConfirm.orderSummary')}
                                     </Typography>
                                     {showCollapseArrow && (
                                         <ExpandMoreIcon
                                             sx={{
-                                                color: '#D4AF37',
+                                                color: 'var(--brand-primary)',
                                                 transition: 'transform 0.3s ease',
                                                 transform: isOrderSummaryCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
                                             }}
@@ -561,7 +561,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                                     mb: 1,
                                                     borderRadius: 2,
                                                     background: 'rgba(255,255,255,0.03)',
-                                                    border: '1px solid rgba(212,175,55,0.1)',
+                                                    border: '1px solid rgba(var(--brand-primary-rgb),0.1)',
                                                     flexDirection: 'row-reverse',
                                                 }}
                                             >
@@ -569,7 +569,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                                     <Avatar
                                                         src={getImageUrl(item.primaryImageUrl)}
                                                         imgProps={{ onError: (e) => { e.target.src = null; } }}
-                                                        sx={{ width: 60, height: 60, border: '1px solid rgba(212,175,55,0.3)' }}
+                                                        sx={{ width: 60, height: 60, border: '1px solid rgba(var(--brand-primary-rgb),0.3)' }}
                                                     >
                                                         {!getImageUrl(item.primaryImageUrl) && <ShoppingBagIcon />}
                                                     </Avatar>
@@ -579,7 +579,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                                     primaryTypographyProps={{ component: 'div' }}
                                                     secondaryTypographyProps={{ component: 'div' }}
                                                     primary={
-                                                        <Typography sx={{ color: '#FFFFFF', fontWeight: 600, fontSize: '0.9rem' }}>
+                                                        <Typography sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '0.9rem' }}>
                                                             {item.translatedName?.[i18n.language] || item.name}
                                                         </Typography>
                                                     }
@@ -599,7 +599,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', mt: 0.5 }}>
                                                                 {t('orderConfirm.qty')}: {formatInt(item.quantity)}
                                                             </Typography>
-                                                            <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.85rem', mt: 0.5 }}>
+                                                            <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.85rem', mt: 0.5 }}>
                                                                 {formatCurrency(item.subtotal)} {t('orderSuccess.currency')}
                                                             </Typography>
                                                             {(item.unitPrice ?? (item.quantity ? item.subtotal / item.quantity : null)) != null && (
@@ -617,36 +617,36 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                             </Box>
 
                             {/* Pricing */}
-                            <Box sx={{ mb: 3, p: 2, borderRadius: 2, background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.15)' }}>
-                                <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.95rem', mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <Box sx={{ mb: 3, p: 2, borderRadius: 2, background: 'rgba(var(--brand-primary-rgb),0.05)', border: '1px solid rgba(var(--brand-primary-rgb),0.15)' }}>
+                                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.95rem', mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
                                     <ReceiptIcon /> {t('orderConfirm.pricing')}
                                 </Typography>
                                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                                         <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem' }}>{t('orderConfirm.subtotal')}</Typography>
-                                        <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem' }}>{formatCurrency(orderData.pricing.subtotal)} {t('orderSuccess.currency')}</Typography>
+                                        <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.85rem' }}>{formatCurrency(orderData.pricing.subtotal)} {t('orderSuccess.currency')}</Typography>
                                     </Box>
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                                         <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem' }}>{t('orderConfirm.shippingFee')}</Typography>
-                                        <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem' }}>{formatCurrency(orderData.pricing.shippingFee)} {t('orderSuccess.currency')}</Typography>
+                                        <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.85rem' }}>{formatCurrency(orderData.pricing.shippingFee)} {t('orderSuccess.currency')}</Typography>
                                     </Box>
-                                    <Divider sx={{ borderColor: 'rgba(212,175,55,0.3)' }} />
+                                    <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.3)' }} />
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                        <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.95rem' }}>{t('orderConfirm.total')}</Typography>
-                                        <Typography sx={{ color: '#D4AF37', fontWeight: 800, fontSize: '1.1rem' }}>{formatCurrency(orderData.pricing.totalPrice)} {t('orderSuccess.currency')}</Typography>
+                                        <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.95rem' }}>{t('orderConfirm.total')}</Typography>
+                                        <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 800, fontSize: '1.1rem' }}>{formatCurrency(orderData.pricing.totalPrice)} {t('orderSuccess.currency')}</Typography>
                                     </Box>
                                 </Box>
                             </Box>
 
                             {/* Shipping Info */}
                             <Box sx={{ mb: 2 }}>
-                                <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.95rem', mb: 1.5, pb: 1, borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
+                                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.95rem', mb: 1.5, pb: 1, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.2)' }}>
                                     {t('orderConfirm.deliverySection')}
                                 </Typography>
                                 <Grid container spacing={1.5}>
                                     <Grid size={{ xs: 12 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                                            <LocationOnIcon sx={{ color: '#D4AF37', fontSize: 18, mt: 0.2 }} />
+                                            <LocationOnIcon sx={{ color: 'var(--brand-primary)', fontSize: 18, mt: 0.2 }} />
                                             <Box sx={{ flex: 1 }}>
                                                 {orderData.shippingInfo?.governorate && (
                                                     <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', fontWeight: 600, mb: 0.3 }}>
@@ -661,7 +661,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                     </Grid>
                                     <Grid size={{ xs: 12, sm: 6 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                            <PhoneIcon sx={{ color: '#D4AF37', fontSize: 18 }} />
+                                            <PhoneIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} />
                                             <Box>
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', fontWeight: 600 }}>
                                                     {t('orderConfirm.phoneNumber')}
@@ -675,7 +675,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                     {orderData.shippingInfo?.alternativePhoneNumber && (
                                         <Grid size={{ xs: 12, sm: 6 }}>
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                                <PhoneIcon sx={{ color: '#D4AF37', fontSize: 18 }} />
+                                                <PhoneIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} />
                                                 <Box>
                                                     <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', fontWeight: 600 }}>
                                                         {t('orderConfirm.alternativePhone')}
@@ -692,9 +692,9 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
 
                             {/* Notes */}
                             {orderData.notes && (
-                                <Box sx={{ mb: 2, p: 2, borderRadius: 2, background: 'rgba(212,175,55,0.05)' }}>
+                                <Box sx={{ mb: 2, p: 2, borderRadius: 2, background: 'rgba(var(--brand-primary-rgb),0.05)' }}>
                                     <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                                        <NoteIcon sx={{ color: '#D4AF37', fontSize: 18, mt: 0.2 }} />
+                                        <NoteIcon sx={{ color: 'var(--brand-primary)', fontSize: 18, mt: 0.2 }} />
                                         <Typography sx={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.85rem' }}>
                                             {orderData.notes}
                                         </Typography>
@@ -724,7 +724,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                                 <CancelIcon sx={{ color: '#f44336', fontSize: 20 }} />
                                             </Avatar>
                                             <Box>
-                                                <Typography sx={{ color: '#FFFFFF', fontWeight: 700, fontSize: '0.9rem' }}>
+                                                <Typography sx={{ color: 'var(--brand-text)', fontWeight: 700, fontSize: '0.9rem' }}>
                                                     {t('trackOrder.canStillCancelTitle')}
                                                 </Typography>
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.78rem' }}>
@@ -750,7 +750,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                                 transition: 'all 0.3s ease',
                                                 '&:hover': {
                                                     background: '#f44336',
-                                                    color: '#FFFFFF',
+                                                    color: 'var(--brand-text)',
                                                     transform: 'translateY(-2px)',
                                                     boxShadow: '0 6px 16px rgba(244,67,54,0.4)',
                                                 },
@@ -790,7 +790,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start" sx={{ alignSelf: 'flex-start', mt: 1.5, ml: isRTL ? 1 : 0 }}>
-                                <NoteIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                <NoteIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                             </InputAdornment>
                         ),
                     }}

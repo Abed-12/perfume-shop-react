@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useBranding } from '../../branding/BrandingContext';
+import { defaultBranding } from '../../branding/defaultBranding';
+import { withAlpha } from '../../branding/applyBranding';
 import {
     useGetActivePerfumesQuery,
     useLazySearchPublicPerfumesQuery,
@@ -43,8 +46,8 @@ const PerfumeCardSkeleton = ({ index }) => (
             <Skeleton variant="text" width="65%" height={28} sx={{ bgcolor: 'rgba(255,255,255,0.05)' }} />
             <Skeleton variant="text" width="40%" height={22} sx={{ mt: 1, bgcolor: 'rgba(255,255,255,0.04)' }} />
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3 }}>
-                <Skeleton variant="text" width="30%" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.08)' }} />
-                <Skeleton variant="rectangular" width={110} height={38} sx={{ borderRadius: '100px', bgcolor: 'rgba(212,175,55,0.07)' }} />
+                <Skeleton variant="text" width="30%" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)' }} />
+                <Skeleton variant="rectangular" width={110} height={38} sx={{ borderRadius: '100px', bgcolor: 'rgba(var(--brand-primary-rgb),0.07)' }} />
             </Box>
         </Box>
     </Box>
@@ -61,6 +64,9 @@ const HeroEmbers = () => (
 /* Occasional golden meteors streaking across the hero (2D canvas) */
 const HeroMeteors = () => {
     const canvasRef = useRef(null);
+    const { branding } = useBranding();
+    const primary = branding.colors?.primary || defaultBranding.colors.primary;
+    const secondary = branding.colors?.secondary || defaultBranding.colors.secondary;
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -119,8 +125,8 @@ const HeroMeteors = () => {
             const ty = m.y - (m.vy / mag) * m.len;
             const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
             g.addColorStop(0, `rgba(255, 246, 220, ${0.95 * fade})`);
-            g.addColorStop(0.25, `rgba(244, 208, 63, ${0.7 * fade})`);
-            g.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            g.addColorStop(0.25, withAlpha(secondary, 0.7 * fade));
+            g.addColorStop(1, withAlpha(primary, 0));
             ctx.globalCompositeOperation = 'lighter';
             ctx.globalAlpha = 1;
             ctx.strokeStyle = g;
@@ -134,7 +140,7 @@ const HeroMeteors = () => {
             /* glowing head */
             const hg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 7);
             hg.addColorStop(0, `rgba(255, 255, 255, ${0.9 * fade})`);
-            hg.addColorStop(1, 'rgba(244, 208, 63, 0)');
+            hg.addColorStop(1, withAlpha(secondary, 0));
             ctx.fillStyle = hg;
             ctx.beginPath();
             ctx.arc(m.x, m.y, 7, 0, Math.PI * 2);
@@ -161,7 +167,7 @@ const HeroMeteors = () => {
             cancelAnimationFrame(raf);
             window.removeEventListener('resize', resize);
         };
-    }, []);
+    }, [primary, secondary]);
 
     return (
         <canvas
@@ -210,14 +216,14 @@ const LuxuryPagination = ({ totalPages, currentPage, onChange, isRTL, t }) => {
         justifyContent: 'center',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
-        color: '#222',
+        color: 'var(--brand-surface-light)',
         fontSize: { xs: '0.8rem', sm: '1rem' },
         transition: 'all 0.25s ease',
         '&:hover': disabled
             ? {}
             : {
-                background: 'rgba(244,208,63,0.15)',
-                borderColor: '#F4D03F',
+                background: 'rgba(var(--brand-secondary-rgb),0.15)',
+                borderColor: 'var(--brand-secondary)',
                 transform: 'scale(1.1)',
             },
     });
@@ -279,17 +285,17 @@ const LuxuryPagination = ({ totalPages, currentPage, onChange, isRTL, t }) => {
                                     transition: 'all 0.25s ease',
                                     ...(p === currentPage
                                         ? {
-                                            background: '#F4D03F',
-                                            color: '#000',
-                                            boxShadow: '0 4px 12px rgba(244,208,63,0.4)',
+                                            background: 'var(--brand-secondary)',
+                                            color: 'var(--brand-primary-contrast)',
+                                            boxShadow: '0 4px 12px rgba(var(--brand-secondary-rgb),0.4)',
                                         }
                                         : {
                                             border: '1px solid rgba(0,0,0,0.15)',
-                                            color: '#222',
+                                            color: 'var(--brand-surface-light)',
                                             '&:hover': {
-                                                border: '1px solid #F4D03F',
-                                                color: '#F4D03F',
-                                                background: 'rgba(244,208,63,0.15)',
+                                                border: '1px solid var(--brand-secondary)',
+                                                color: 'var(--brand-secondary)',
+                                                background: 'rgba(var(--brand-secondary-rgb),0.15)',
                                             },
                                         }),
                                 }}
@@ -400,13 +406,14 @@ const Perfumes = () => {
                 fontFamily: "'Playfair Display', 'Georgia', serif",
                 position: 'relative',
                 overflow: 'hidden',
+                background: 'var(--brand-light-background)',
                 '&::before': {
                     content: '""',
                     position: 'fixed',
                     inset: 0,
                     background: `
-                        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(212,175,55,0.07) 0%, transparent 60%),
-                        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(212,175,55,0.05) 0%, transparent 60%)
+                        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(var(--brand-primary-rgb),0.07) 0%, transparent 60%),
+                        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(var(--brand-primary-rgb),0.05) 0%, transparent 60%)
                     `,
                     pointerEvents: 'none',
                     zIndex: 0,
@@ -421,7 +428,7 @@ const Perfumes = () => {
                     overflow: 'hidden',
                     pt: { xs: 8, md: 12 },
                     pb: { xs: 8, md: 12 },
-                    background: "#000",
+                    background: "var(--brand-background)",
                     px: 2,
                 }}
             >
@@ -450,10 +457,10 @@ const Perfumes = () => {
                                     height: '1px',
                                     width: { xs: 28, sm: 90 },
                                     flexShrink: 0,
-                                    background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.9))',
+                                    background: 'linear-gradient(90deg, transparent, rgba(var(--brand-primary-rgb),0.9))',
                                 }}
                             />
-                            <SpaIcon sx={{ fontSize: 14, color: '#D4AF37', flexShrink: 0 }} />
+                            <SpaIcon sx={{ fontSize: 14, color: 'var(--brand-primary)', flexShrink: 0 }} />
                             <Typography
                                 sx={{
                                     fontSize: { xs: '0.66rem', sm: '0.85rem' },
@@ -463,7 +470,7 @@ const Perfumes = () => {
                                     whiteSpace: 'nowrap',
                                     textTransform: 'uppercase',
                                     fontFamily: "'Montserrat', sans-serif",
-                                    background: 'linear-gradient(100deg, #8a6d1c 0%, #F4D03F 30%, #FFF6DC 50%, #F4D03F 70%, #8a6d1c 100%)',
+                                    background: 'linear-gradient(100deg, var(--brand-primary-dark) 0%, var(--brand-secondary) 30%, var(--brand-text) 50%, var(--brand-secondary) 70%, var(--brand-primary-dark) 100%)',
                                     backgroundSize: '220% auto',
                                     WebkitBackgroundClip: 'text',
                                     backgroundClip: 'text',
@@ -476,13 +483,13 @@ const Perfumes = () => {
                             >
                                 {t('perfume.collection')}
                             </Typography>
-                            <SpaIcon sx={{ fontSize: 14, color: '#D4AF37', transform: 'scaleX(-1)', flexShrink: 0 }} />
+                            <SpaIcon sx={{ fontSize: 14, color: 'var(--brand-primary)', transform: 'scaleX(-1)', flexShrink: 0 }} />
                             <Box
                                 sx={{
                                     height: '1px',
                                     width: { xs: 28, sm: 90 },
                                     flexShrink: 0,
-                                    background: 'linear-gradient(90deg, rgba(212,175,55,0.9), transparent)',
+                                    background: 'linear-gradient(90deg, rgba(var(--brand-primary-rgb),0.9), transparent)',
                                 }}
                             />
                         </Box>
@@ -500,7 +507,7 @@ const Perfumes = () => {
                                     letterSpacing: '-2px',
                                     mb: 2,
                                     background:
-                                        'linear-gradient(160deg, #FFFFFF 0%, #D4AF37 40%, #FFFFFF 80%)',
+                                        'linear-gradient(160deg, var(--brand-text) 0%, var(--brand-primary) 40%, var(--brand-text) 80%)',
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent',
                                     backgroundSize: '200% 200%',
@@ -572,7 +579,7 @@ const Perfumes = () => {
                                     sx={{
                                         width: 36,
                                         height: '3px',
-                                        background: 'linear-gradient(90deg, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, var(--brand-primary), transparent)',
                                     }}
                                 />
                                 <Typography
@@ -587,14 +594,14 @@ const Perfumes = () => {
                                 >
                                     {searchTerm ? (
                                         <>
-                                            <span style={{ color: '#D4AF37', fontSize: '1rem' }}>
+                                            <span style={{ color: 'var(--brand-primary)', fontSize: '1rem' }}>
                                                 {t('perfume.searchResults')}{': '}
                                                 "{searchTerm}"
                                             </span>
                                         </>
                                     ) : (
                                         <>
-                                            <span style={{ color: '#D4AF37', fontSize: '1rem' }}>
+                                            <span style={{ color: 'var(--brand-primary)', fontSize: '1rem' }}>
                                                 {formattedNumber(perfumes.length)}{' '}
                                                 {t('perfume.perfumes')}
                                             </span>{' '}
@@ -632,11 +639,11 @@ const Perfumes = () => {
                                     width: 130,
                                     height: 130,
                                     borderRadius: '50%',
-                                    border: '1px solid rgba(212,175,55,0.65)',
+                                    border: '1px solid rgba(var(--brand-primary-rgb),0.65)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    background: 'rgba(212,175,55,0.04)',
+                                    background: 'rgba(var(--brand-primary-rgb),0.04)',
                                     mx: 'auto',
                                     mb: 2,
                                     animation: 'floatEmpty 3.5s ease-in-out infinite',
@@ -646,13 +653,13 @@ const Perfumes = () => {
                                     },
                                 }}
                             >
-                                <SpaIcon sx={{ fontSize: 60, color: 'rgba(212,175,55,0.65)' }} />
+                                <SpaIcon sx={{ fontSize: 60, color: 'rgba(var(--brand-primary-rgb),0.65)' }} />
                             </Box>
                             <Typography
                                 variant="h4"
                                 sx={{
                                     fontFamily: "'Playfair Display', serif",
-                                    color: 'rgba(212,175,55,0.65)',
+                                    color: 'rgba(var(--brand-primary-rgb),0.65)',
                                     mb: 2,
                                     fontStyle: 'italic',
                                 }}
@@ -661,7 +668,7 @@ const Perfumes = () => {
                             </Typography>
                             <Typography
                                 sx={{
-                                    color: 'rgba(212,175,55,0.65)',
+                                    color: 'rgba(var(--brand-primary-rgb),0.65)',
                                     fontSize: '1rem',
                                     fontFamily: "'Montserrat', sans-serif",
                                     letterSpacing: '0.05em',

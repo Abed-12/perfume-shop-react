@@ -84,8 +84,8 @@ const AdminDevices = () => {
     };
 
     const getDeviceIcon = (deviceType) => {
-        if (deviceType === 'MOBILE') return <PhoneIphoneIcon sx={{ color: '#D4AF37', fontSize: 20 }} />;
-        return <LaptopIcon sx={{ color: '#D4AF37', fontSize: 20 }} />;
+        if (deviceType === 'MOBILE') return <PhoneIphoneIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />;
+        return <LaptopIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />;
     };
 
     const formatDate = (dateString) => {
@@ -103,7 +103,7 @@ const AdminDevices = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 },
             }}
@@ -131,12 +131,12 @@ const AdminDevices = () => {
                                         }}
                                     >
                                         {t('admin.devices.title')}{' '}
-                                        <span style={{ color: '#D4AF37' }}>{t('admin.devices.titleHighlight')}</span>
+                                        <span style={{ color: 'var(--brand-primary)' }}>{t('admin.devices.titleHighlight')}</span>
                                     </Typography>
                                     <Box sx={{
                                         width: { xs: '100%', sm: isRTL ? 160 : 300 },
                                         height: 3,
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: 1,
                                     }} />
                                 </Box>
@@ -156,29 +156,29 @@ const AdminDevices = () => {
                                 component={Paper}
                                 elevation={0}
                                 sx={{
-                                    border: '2px solid #D4AF37',
+                                    border: '2px solid var(--brand-primary)',
                                     borderRadius: '20px',
-                                    background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
+                                    background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                     direction: 'ltr',
                                     overflowX: 'auto',
                                 }}
                             >
                                 <Table sx={{ minWidth: 600 }}>
-                                    <TableHead sx={{ background: 'rgba(212,175,55,0.2)' }}>
+                                    <TableHead sx={{ background: 'rgba(var(--brand-primary-rgb),0.2)' }}>
                                         <TableRow>
-                                            <TableCell align="center" sx={{ width: 60, color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ width: 60, color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 #
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.devices.table.name')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.devices.table.type')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.devices.table.registeredAt')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ width: 80, color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ width: 80, color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.devices.table.actions')}
                                             </TableCell>
                                         </TableRow>
@@ -201,14 +201,14 @@ const AdminDevices = () => {
                                                 <TableRow
                                                     key={device.id || index}
                                                     sx={{
-                                                        '&:hover': { background: 'rgba(212,175,55,0.05)' },
-                                                        borderBottom: '1px solid rgba(212,175,55,0.1)',
+                                                        '&:hover': { background: 'rgba(var(--brand-primary-rgb),0.05)' },
+                                                        borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.1)',
                                                     }}
                                                 >
                                                     <TableCell align="center" sx={{ width: 60 }}>
                                                         {getDeviceIcon(device.deviceType)}
                                                     </TableCell>
-                                                    <TableCell align="center" sx={{ color: '#fff', fontWeight: 600, fontSize: '0.88rem' }}>
+                                                    <TableCell align="center" sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '0.88rem' }}>
                                                         {device.deviceName || '—'}
                                                     </TableCell>
                                                     <TableCell align="center">
@@ -216,9 +216,9 @@ const AdminDevices = () => {
                                                             label={device.deviceType || 'WEB'}
                                                             size="small"
                                                             sx={{
-                                                                background: 'rgba(212,175,55,0.15)',
-                                                                border: '1px solid #D4AF37',
-                                                                color: '#D4AF37',
+                                                                background: 'rgba(var(--brand-primary-rgb),0.15)',
+                                                                border: '1px solid var(--brand-primary)',
+                                                                color: 'var(--brand-primary)',
                                                                 fontWeight: 700,
                                                                 fontSize: '0.75rem',
                                                             }}

@@ -13,29 +13,38 @@ import FilterListIcon from '@mui/icons-material/FilterList';
 const searchFieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: '10px',
-        backgroundColor: '#fff',
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.3)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37', borderWidth: '2px' },
+        backgroundColor: 'var(--brand-light-background)',
+        color: 'rgba(0, 0, 0, 0.87)',
+        '& input': { color: 'rgba(0, 0, 0, 0.87)' },
+        '& input::placeholder': { color: 'rgba(0, 0, 0, 0.55)', opacity: 1 },
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
     },
 };
 
 const selectSx = {
     borderRadius: '10px',
-    backgroundColor: '#fff',
-    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(212,175,55,0.3)' },
-    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37' },
-    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37', borderWidth: '2px' },
+    backgroundColor: 'var(--brand-light-background)',
+    color: 'rgba(0, 0, 0, 0.87)',
+    '& .MuiSelect-select': { color: 'rgba(0, 0, 0, 0.87)' },
+    '& .MuiSelect-icon': { color: 'rgba(0, 0, 0, 0.54)' },
+    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)' },
+    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
 };
 
 const menuProps = {
     PaperProps: {
         sx: {
+            backgroundColor: 'var(--brand-light-background)',
+            color: 'rgba(0, 0, 0, 0.87)',
             "& .MuiMenuItem-root": {
-                "&:hover": { backgroundColor: "rgba(212,175,55,0.15)" },
+                color: 'rgba(0, 0, 0, 0.87)',
+                "&:hover": { backgroundColor: "rgba(var(--brand-primary-rgb),0.15)" },
                 "&.Mui-selected": {
-                    backgroundColor: "rgba(212,175,55,0.25)",
-                    color: "#D4AF37",
+                    backgroundColor: "rgba(var(--brand-primary-rgb),0.25)",
+                    color: "var(--brand-primary)",
                 },
             },
         },
@@ -76,7 +85,7 @@ const PerfumeFilters = ({
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">
-                                <SearchIcon sx={{ color: '#D4AF37' }} />
+                                <SearchIcon sx={{ color: 'var(--brand-primary)' }} />
                             </InputAdornment>
                         ),
                         endAdornment: searchTerm && (

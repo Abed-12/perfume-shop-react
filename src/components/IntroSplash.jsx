@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
+import { useBranding } from '../branding/BrandingContext';
 
 const DRAW_MS = 2000;
 const HOLD_MS = 900;
@@ -8,7 +9,11 @@ const FADE_MS = 750;
 /* iPhone-style hello intro: thin script draws itself over a blurred
    colorful wallpaper, then fades into the site */
 const IntroSplash = ({ onDone }) => {
+    const { branding } = useBranding();
     const [leaving, setLeaving] = useState(false);
+    const brandName = branding.name || '';
+    const isArabic = /[\u0600-\u06FF]/.test(brandName);
+    const introText = isArabic ? brandName : brandName.toLowerCase();
 
     useEffect(() => {
         if (leaving) return undefined;
@@ -29,7 +34,7 @@ const IntroSplash = ({ onDone }) => {
                 position: 'fixed',
                 inset: 0,
                 zIndex: 9999,
-                bgcolor: '#000000',
+                bgcolor: 'var(--brand-background)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -54,7 +59,7 @@ const IntroSplash = ({ onDone }) => {
                         width: '95vmin',
                         height: '95vmin',
                         borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(212, 175, 55, 0.38) 0%, rgba(146, 64, 14, 0.16) 45%, transparent 70%)',
+                        background: 'radial-gradient(circle, rgba(var(--brand-primary-rgb), 0.38) 0%, rgba(146, 64, 14, 0.16) 45%, transparent 70%)',
                         filter: 'blur(40px)',
                     }}
                 />
@@ -82,23 +87,22 @@ const IntroSplash = ({ onDone }) => {
                     viewBox="0 0 900 260"
                     style={{ width: '100%', height: 'auto', overflow: 'visible', display: 'block', filter: 'drop-shadow(0 4px 30px rgba(0,0,0,0.45))' }}
                     role="img"
-                    aria-label="perfume shop"
+                    aria-label={branding.name}
                 >
                     <text
                         x="50%"
-                        y="52%"
+                        y={isArabic ? '52%' : '52%'}
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fontFamily="'Bulgaria', 'Segoe Script', cursive"
-                        fontSize="150"
-                        textLength="800"
+                        fontFamily={isArabic ? "'Gulzar', serif" : "'Alex Brush', 'Segoe Script', cursive"}
+                        fontSize={isArabic ? '90' : '165'}
+                        textLength={isArabic ? '630' : '760'}
                         lengthAdjust="spacingAndGlyphs"
-                        fill="#ffffff"
-                        stroke="#ffffff"
+                        style={{ fill: 'var(--brand-text)', stroke: 'var(--brand-text)' }}
                         strokeWidth="2"
                         paintOrder="stroke"
                     >
-                        perfume shop
+                        {introText}
                     </text>
                 </svg>
             </Box>

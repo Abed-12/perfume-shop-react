@@ -27,10 +27,10 @@ import GroupIcon from '@mui/icons-material/Group';
 const searchFieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: '10px',
-        backgroundColor: '#fff',
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.3)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37', borderWidth: '2px' },
+        backgroundColor: 'var(--brand-light-background)',
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
     },
 };
 
@@ -92,7 +92,7 @@ const AdminCustomers = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 },
             }}
@@ -121,12 +121,12 @@ const AdminCustomers = () => {
                                         }}
                                     >
                                         {t('admin.customer.title')}{' '}
-                                        <span style={{ color: '#D4AF37' }}>{t('admin.customer.titleHighlight')}</span>
+                                        <span style={{ color: 'var(--brand-primary)' }}>{t('admin.customer.titleHighlight')}</span>
                                     </Typography>
                                     <Box sx={{
                                         width: { xs: '100%', sm: isRTL ? 160 : 300 },
                                         height: 3,
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: 1,
                                     }} />
                                 </Box>
@@ -144,7 +144,7 @@ const AdminCustomers = () => {
                                     InputProps={{
                                         startAdornment: (
                                             <InputAdornment position="start">
-                                                <SearchIcon sx={{ color: '#D4AF37' }} />
+                                                <SearchIcon sx={{ color: 'var(--brand-primary)' }} />
                                             </InputAdornment>
                                         ),
                                         endAdornment: emailSearch && (
@@ -172,32 +172,32 @@ const AdminCustomers = () => {
                                 component={Paper}
                                 elevation={0}
                                 sx={{
-                                    border: '2px solid #D4AF37',
+                                    border: '2px solid var(--brand-primary)',
                                     borderRadius: '20px',
-                                    background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
+                                    background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                     direction: 'ltr',
                                     overflowX: 'auto',
                                 }}
                             >
                                 <Table sx={{ minWidth: 760 }}>
-                                    <TableHead sx={{ background: 'rgba(212,175,55,0.2)' }}>
+                                    <TableHead sx={{ background: 'rgba(var(--brand-primary-rgb),0.2)' }}>
                                         <TableRow>
-                                            <TableCell align="center" sx={{ width: 60, color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ width: 60, color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 #
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.customer.table.name')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.customer.table.email')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.customer.table.phone')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.customer.table.governorate')}
                                             </TableCell>
-                                            <TableCell align="center" sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                                            <TableCell align="center" sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                                                 {t('admin.customer.table.address')}
                                             </TableCell>
                                         </TableRow>
@@ -220,8 +220,8 @@ const AdminCustomers = () => {
                                                 <TableRow
                                                     key={customer.email + index}
                                                     sx={{
-                                                        '&:hover': { background: 'rgba(212,175,55,0.05)' },
-                                                        borderBottom: '1px solid rgba(212,175,55,0.1)',
+                                                        '&:hover': { background: 'rgba(var(--brand-primary-rgb),0.05)' },
+                                                        borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.1)',
                                                     }}
                                                 >
                                                     <TableCell align="center" sx={{ width: 60 }}>
@@ -231,21 +231,21 @@ const AdminCustomers = () => {
                                                                 height: 32,
                                                                 fontSize: '0.78rem',
                                                                 fontWeight: 700,
-                                                                background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-                                                                color: '#000',
+                                                                background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+                                                                color: 'var(--brand-primary-contrast)',
                                                                 mx: 'auto',
                                                             }}
                                                         >
                                                             {getInitials(customer)}
                                                         </Avatar>
                                                     </TableCell>
-                                                    <TableCell align="center" sx={{ color: '#fff', fontWeight: 600, fontSize: '0.88rem' }}>
+                                                    <TableCell align="center" sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '0.88rem' }}>
                                                         {customer.firstName} {customer.lastName}
                                                     </TableCell>
                                                     <TableCell align="center" sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem' }}>
                                                         {customer.email}
                                                     </TableCell>
-                                                    <TableCell align="center" sx={{ color: '#fff', fontSize: '0.85rem', direction: 'ltr' }}>
+                                                    <TableCell align="center" sx={{ color: 'var(--brand-text)', fontSize: '0.85rem', direction: 'ltr' }}>
                                                         {customer.phoneNumber}
                                                     </TableCell>
                                                     <TableCell align="center">
@@ -285,9 +285,9 @@ const AdminCustomers = () => {
                                         `${formatInt(from)}-${formatInt(to)} ${t('admin.order.table.of')} ${formatInt(count)}`
                                     }
                                     sx={{
-                                        color: '#fff',
-                                        borderTop: '1px solid rgba(212,175,55,0.2)',
-                                        '& .MuiTablePagination-actions button': { color: '#D4AF37' },
+                                        color: 'var(--brand-text)',
+                                        borderTop: '1px solid rgba(var(--brand-primary-rgb),0.2)',
+                                        '& .MuiTablePagination-actions button': { color: 'var(--brand-primary)' },
                                     }}
                                 />
                             </TableContainer>

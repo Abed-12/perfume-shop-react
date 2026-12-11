@@ -47,14 +47,14 @@ const fieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: '10px',
         backgroundColor: 'rgba(255,255,255,0.04)',
-        color: '#FFFFFF',
-        '& input': { color: '#FFFFFF' },
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.3)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37', borderWidth: '2px' },
+        color: 'var(--brand-text)',
+        '& input': { color: 'var(--brand-text)' },
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
         '&.Mui-disabled': {
             '& input, & textarea': { WebkitTextFillColor: 'rgba(255,255,255,0.4)' },
-            '& fieldset': { borderColor: 'rgba(212,175,55,0.1)' },
+            '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.1)' },
         }
     },
 };
@@ -72,14 +72,14 @@ const goldBtnSx = {
     fontWeight: 700,
     fontSize: '0.95rem',
     textTransform: 'none',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 4px 15px rgba(212,175,55,0.3)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.3)',
     transition: 'all 0.3s',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.4)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.4)',
     },
 };
 
@@ -90,26 +90,26 @@ const outlineBtnSx = {
     fontSize: '0.95rem',
     textTransform: 'none',
     background: 'transparent',
-    color: '#D4AF37',
-    border: '1px solid #D4AF37',
+    color: 'var(--brand-primary)',
+    border: '1px solid var(--brand-primary)',
     transition: 'all 0.3s',
     '&:hover': {
-        background: 'rgba(212,175,55,0.1)',
+        background: 'rgba(var(--brand-primary-rgb),0.1)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.2)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.2)',
     },
 };
 
 const selectSx = {
     borderRadius: 2,
     backgroundColor: "rgba(255,255,255,0.05)",
-    color: "#FFFFFF",
-    "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(212,175,55,0.3)" },
-    "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#D4AF37" },
-    "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#D4AF37" },
-    "& .MuiSvgIcon-root": { color: "#D4AF37" },
+    color: "var(--brand-text)",
+    "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(var(--brand-primary-rgb),0.3)" },
+    "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "var(--brand-primary)" },
+    "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "var(--brand-primary)" },
+    "& .MuiSvgIcon-root": { color: "var(--brand-primary)" },
     "&.Mui-disabled": {
-        "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(212,175,55,0.1)" },
+        "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(var(--brand-primary-rgb),0.1)" },
         "& .MuiSelect-select": { WebkitTextFillColor: "rgba(255,255,255,0.4)" },
     }
 };
@@ -117,14 +117,14 @@ const selectSx = {
 const menuProps = {
     PaperProps: {
         sx: {
-            background: "#1a1a1a",
-            border: "1px solid rgba(212,175,55,0.3)",
+            background: "var(--brand-surface)",
+            border: "1px solid rgba(var(--brand-primary-rgb),0.3)",
             "& .MuiMenuItem-root": {
-                color: "#FFF",
-                "&:hover": { backgroundColor: "rgba(212,175,55,0.15)" },
+                color: "var(--brand-text)",
+                "&:hover": { backgroundColor: "rgba(var(--brand-primary-rgb),0.15)" },
                 "&.Mui-selected": {
-                    backgroundColor: "rgba(212,175,55,0.25)",
-                    color: "#D4AF37",
+                    backgroundColor: "rgba(var(--brand-primary-rgb),0.25)",
+                    color: "var(--brand-primary)",
                 },
             },
         },
@@ -154,51 +154,51 @@ const ProfileSkeleton = () => (
     <Paper
         elevation={0}
         sx={{
-            background: 'linear-gradient(145deg, #000 0%, #1a1a1a 100%)',
-            border: '2px solid #D4AF37',
+            background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+            border: '2px solid var(--brand-primary)',
             borderRadius: '20px',
             overflow: 'hidden',
         }}
     >
         {/* Header */}
-        <Box sx={{ p: 3, borderBottom: '1px solid rgba(212,175,55,0.25)', display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Skeleton variant="circular" width={72} height={72} sx={{ bgcolor: 'rgba(212,175,55,0.1)' }} />
+        <Box sx={{ p: 3, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.25)', display: 'flex', alignItems: 'center', gap: 2 }}>
+            <Skeleton variant="circular" width={72} height={72} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)' }} />
             <Box sx={{ flex: 1 }}>
-                <Skeleton variant="text" width="60%" height={28} sx={{ bgcolor: 'rgba(212,175,55,0.1)', mb: 1 }} />
-                <Skeleton variant="rounded" width={100} height={24} sx={{ bgcolor: 'rgba(212,175,55,0.1)', borderRadius: '20px' }} />
+                <Skeleton variant="text" width="60%" height={28} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)', mb: 1 }} />
+                <Skeleton variant="rounded" width={100} height={24} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)', borderRadius: '20px' }} />
             </Box>
         </Box>
 
         {/* Body */}
         <Box sx={{ p: 3 }}>
             {/* Section Title */}
-            <Skeleton variant="text" width="40%" height={20} sx={{ bgcolor: 'rgba(212,175,55,0.08)', mb: 2 }} />
+            <Skeleton variant="text" width="40%" height={20} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', mb: 2 }} />
 
             {/* Name Fields */}
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, mb: 2 }}>
-                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px' }} />
-                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px' }} />
+                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px' }} />
+                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px' }} />
             </Box>
 
             {/* Email */}
-            <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px', mb: 2 }} />
+            <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px', mb: 2 }} />
 
             {/* Phone Numbers */}
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, mb: 2 }}>
-                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px' }} />
-                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px' }} />
+                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px' }} />
+                <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px' }} />
             </Box>
 
             {/* Governorate */}
-            <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px', mb: 2 }} />
+            <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px', mb: 2 }} />
 
             {/* Address */}
-            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px', mb: 3 }} />
+            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px', mb: 3 }} />
 
             {/* Buttons */}
             <Box sx={{ display: 'flex', gap: 2 }}>
-                <Skeleton variant="rounded" height={48} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px', flex: 1 }} />
-                <Skeleton variant="rounded" height={48} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '10px', flex: 1 }} />
+                <Skeleton variant="rounded" height={48} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px', flex: 1 }} />
+                <Skeleton variant="rounded" height={48} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '10px', flex: 1 }} />
             </Box>
         </Box>
     </Paper>
@@ -436,7 +436,7 @@ const CustomerProfile = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -449,7 +449,7 @@ const CustomerProfile = () => {
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%)',
+                    backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb), 0.15) 0%, transparent 50%)',
                     pointerEvents: 'none'
                 }
             }}
@@ -462,10 +462,10 @@ const CustomerProfile = () => {
                             {/* Page Title */}
                             <Slide direction="down" in timeout={1000}>
                                 <Box sx={{ textAlign: 'center', mb: 3 }}>
-                                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#000', '& span': { color: '#D4AF37' } }}>
+                                    <Typography variant="h4" sx={{ fontWeight: 800, color: 'var(--brand-on-light)', '& span': { color: 'var(--brand-primary)' } }}>
                                         <span>{t('customer.profile.profile')}</span>
                                     </Typography>
-                                    <Box sx={{ width: 250, height: 3, background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)', mx: 'auto', mt: 1 }} />
+                                    <Box sx={{ width: 250, height: 3, background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)', mx: 'auto', mt: 1 }} />
                                 </Box>
                             </Slide>
 
@@ -474,7 +474,7 @@ const CustomerProfile = () => {
 
                             {/* Error */}
                             {profileError && !profileLoading && (
-                                <Paper elevation={0} sx={{ background: 'linear-gradient(145deg, #000 0%, #1a1a1a 100%)', border: '2px solid #D4AF37', borderRadius: '20px', p: 4, textAlign: 'center' }}>
+                                <Paper elevation={0} sx={{ background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)', border: '2px solid var(--brand-primary)', borderRadius: '20px', p: 4, textAlign: 'center' }}>
                                     <Typography sx={{ color: 'rgba(255,255,255,0.7)', mb: 2 }}>
                                         {t('customer.profile.loadError')}
                                     </Typography>
@@ -489,31 +489,31 @@ const CustomerProfile = () => {
                                 <Paper
                                     elevation={0}
                                     sx={{
-                                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                                        border: '2px solid #D4AF37',
+                                        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                                        border: '2px solid var(--brand-primary)',
                                         borderRadius: '20px',
                                         overflow: 'hidden',
-                                        boxShadow: '0 20px 60px rgba(0,0,0,0.25), 0 0 40px rgba(212,175,55,0.08)',
+                                        boxShadow: '0 20px 60px rgba(0,0,0,0.25), 0 0 40px rgba(var(--brand-primary-rgb),0.08)',
                                     }}
                                 >
                                     {/* Header */}
-                                    <Box sx={{ p: 3, borderBottom: '1px solid rgba(212,175,55,0.25)', background: 'rgba(212,175,55,0.03)', display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
+                                    <Box sx={{ p: 3, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.25)', background: 'rgba(var(--brand-primary-rgb),0.03)', display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
 
                                         {/* Avatar */}
                                         <Box sx={{ position: 'relative' }}>
                                             <Avatar
                                                 sx={{
                                                     width: 72, height: 72,
-                                                    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-                                                    color: '#000', fontSize: '1.6rem', fontWeight: 800,
-                                                    boxShadow: '0 4px 20px rgba(212,175,55,0.4)',
+                                                    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+                                                    color: 'var(--brand-primary-contrast)', fontSize: '1.6rem', fontWeight: 800,
+                                                    boxShadow: '0 4px 20px rgba(var(--brand-primary-rgb),0.4)',
                                                 }}
                                             />
                                             <Box sx={{
                                                 position: 'absolute', inset: -5, borderRadius: '50%',
                                                 border: '2px solid transparent',
-                                                borderTopColor: '#D4AF37',
-                                                borderRightColor: 'rgba(212,175,55,0.3)',
+                                                borderTopColor: 'var(--brand-primary)',
+                                                borderRightColor: 'rgba(var(--brand-primary-rgb),0.3)',
                                                 animation: 'spin 6s linear infinite',
                                                 '@keyframes spin': { to: { transform: 'rotate(360deg)' } },
                                             }} />
@@ -521,13 +521,13 @@ const CustomerProfile = () => {
 
                                         {/* Name & Role */}
                                         <Box sx={{ flex: 1, minWidth: 0 }}>
-                                            <Typography variant="h6" sx={{ color: '#D4AF37', fontWeight: 700, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                            <Typography variant="h6" sx={{ color: 'var(--brand-primary)', fontWeight: 700, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                                 {profile.firstName} {profile.lastName}
                                             </Typography>
                                             <Chip
                                                 label={t('customer.profile.customerRole')}
                                                 size="small"
-                                                sx={{ mt: 0.5, background: 'rgba(212,175,55,0.12)', border: '1px solid #D4AF37', color: '#D4AF37', fontSize: '0.7rem', fontWeight: 700, height: 24 }}
+                                                sx={{ mt: 0.5, background: 'rgba(var(--brand-primary-rgb),0.12)', border: '1px solid var(--brand-primary)', color: 'var(--brand-primary)', fontSize: '0.7rem', fontWeight: 700, height: 24 }}
                                             />
                                         </Box>
                                     </Box>
@@ -536,8 +536,8 @@ const CustomerProfile = () => {
                                     <Box sx={{ p: 3 }}>
 
                                         {/* Section Label */}
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5, '&::after': { content: '""', flex: 1, height: '1px', background: 'rgba(212,175,55,0.25)' } }}>
-                                            <Typography sx={{ fontSize: '0.9rem', fontWeight: 700, color: '#D4AF37', whiteSpace: 'nowrap' }}>
+                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5, '&::after': { content: '""', flex: 1, height: '1px', background: 'rgba(var(--brand-primary-rgb),0.25)' } }}>
+                                            <Typography sx={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--brand-primary)', whiteSpace: 'nowrap' }}>
                                                 {t('customer.profile.personalData')}
                                             </Typography>
                                         </Box>
@@ -549,7 +549,7 @@ const CustomerProfile = () => {
                                                 <TextField
                                                     fullWidth name="firstName" value={formData.firstName}
                                                     onChange={handleFormChange} disabled={!isEditing} size="small" sx={fieldSx}
-                                                    InputProps={{ startAdornment: <InputAdornment position="start"><PersonIcon sx={{ color: '#D4AF37', fontSize: 18 }} /></InputAdornment> }}
+                                                    InputProps={{ startAdornment: <InputAdornment position="start"><PersonIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} /></InputAdornment> }}
                                                 />
                                             </Box>
                                             <Box>
@@ -557,7 +557,7 @@ const CustomerProfile = () => {
                                                 <TextField
                                                     fullWidth name="lastName" value={formData.lastName}
                                                     onChange={handleFormChange} disabled={!isEditing} size="small" sx={fieldSx}
-                                                    InputProps={{ startAdornment: <InputAdornment position="start"><PersonIcon sx={{ color: '#D4AF37', fontSize: 18 }} /></InputAdornment> }}
+                                                    InputProps={{ startAdornment: <InputAdornment position="start"><PersonIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} /></InputAdornment> }}
                                                 />
                                             </Box>
                                         </Box>
@@ -568,7 +568,7 @@ const CustomerProfile = () => {
                                             <TextField
                                                 fullWidth name="email" type="email" value={formData.email}
                                                 onChange={handleFormChange} disabled={!isEditing} size="small" sx={fieldSx}
-                                                InputProps={{ startAdornment: <InputAdornment position="start"><EmailIcon sx={{ color: '#D4AF37', fontSize: 18 }} /></InputAdornment> }}
+                                                InputProps={{ startAdornment: <InputAdornment position="start"><EmailIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} /></InputAdornment> }}
                                             />
                                         </Box>
 
@@ -601,16 +601,16 @@ const CustomerProfile = () => {
 
                                                                 height: "40px",
                                                                 borderRadius: 2,
-                                                                border: "1px solid rgba(212,175,55,0.3)",
+                                                                border: "1px solid rgba(var(--brand-primary-rgb),0.3)",
                                                                 backgroundColor: "rgba(255,255,255,0.05)"
                                                             }}
                                                         >
-                                                            <Typography sx={{ fontSize: "1rem", color: "#D4AF37" }}>
+                                                            <Typography sx={{ fontSize: "1rem", color: "var(--brand-primary)" }}>
                                                                 🇯🇴
                                                             </Typography>
                                                             <Typography
                                                                 sx={{
-                                                                    color: "#D4AF37",
+                                                                    color: "var(--brand-primary)",
                                                                     fontWeight: 700,
                                                                     fontSize: "0.9rem",
                                                                 }}
@@ -633,7 +633,7 @@ const CustomerProfile = () => {
                                                                 startAdornment: (
                                                                     <InputAdornment position="start">
                                                                         <PhoneAndroidIcon
-                                                                            sx={{ color: "#D4AF37", fontSize: 18 }}
+                                                                            sx={{ color: "var(--brand-primary)", fontSize: 18 }}
                                                                         />
                                                                     </InputAdornment>
                                                                 ),
@@ -660,7 +660,7 @@ const CustomerProfile = () => {
                                                     startAdornment={
                                                         <InputAdornment position="start">
                                                             <LocationOnIcon
-                                                                sx={{ color: "#D4AF37", mr: isRTL ? 2 : 0, ml: isRTL ? -3 : 0, fontSize: 18 }}
+                                                                sx={{ color: "var(--brand-primary)", mr: isRTL ? 2 : 0, ml: isRTL ? -3 : 0, fontSize: 18 }}
                                                             />
                                                         </InputAdornment>
                                                     }
@@ -688,12 +688,12 @@ const CustomerProfile = () => {
                                                 rows={2}
                                                 sx={fieldSx}
                                                 InputProps={{
-                                                    startAdornment: <InputAdornment position="start" sx={{ alignSelf: 'flex-start', mt: 1, ml: isRTL ? 1 : 0 }}><HomeIcon sx={{ color: '#D4AF37', fontSize: 18 }} /></InputAdornment>
+                                                    startAdornment: <InputAdornment position="start" sx={{ alignSelf: 'flex-start', mt: 1, ml: isRTL ? 1 : 0 }}><HomeIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} /></InputAdornment>
                                                 }}
                                             />
                                         </Box>
 
-                                        <Divider sx={{ borderColor: 'rgba(212,175,55,0.2)', mb: 3 }} />
+                                        <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.2)', mb: 3 }} />
 
                                         {/* Buttons */}
                                         {!isEditing ? (
@@ -709,7 +709,7 @@ const CustomerProfile = () => {
                                             <Box sx={{ display: 'flex', gap: 1.5 }}>
                                                 <Button
                                                     fullWidth
-                                                    startIcon={isSaving ? <CircularProgress size={16} sx={{ color: '#000', ml: isRTL ? 1 : 0 }} /> : <SaveIcon sx={{ ml: isRTL ? 1 : 0 }} />}
+                                                    startIcon={isSaving ? <CircularProgress size={16} sx={{ color: 'var(--brand-primary-contrast)', ml: isRTL ? 1 : 0 }} /> : <SaveIcon sx={{ ml: isRTL ? 1 : 0 }} />}
                                                     onClick={handleSaveProfile}
                                                     disabled={isSaving}
                                                     sx={goldBtnSx}
@@ -750,29 +750,29 @@ const CustomerProfile = () => {
                 fullWidth
                 PaperProps={{
                     sx: {
-                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                        border: '2px solid #D4AF37',
+                        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                        border: '2px solid var(--brand-primary)',
                         borderRadius: '20px',
-                        boxShadow: '0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.15)',
+                        boxShadow: '0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(var(--brand-primary-rgb),0.15)',
                     },
                 }}
             >
                 <DialogTitle sx={{ p: 3, pb: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
-                        <Box sx={{ width: 38, height: 38, background: 'linear-gradient(135deg, #D4AF37, #F4D03F)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <VpnKeyIcon sx={{ color: '#000', fontSize: 20 }} />
+                        <Box sx={{ width: 38, height: 38, background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <VpnKeyIcon sx={{ color: 'var(--brand-primary-contrast)', fontSize: 20 }} />
                         </Box>
-                        <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.2rem' }}>
+                        <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.2rem' }}>
                             {t('customer.profile.changePassword')}
                         </Typography>
                     </Box>
                     <IconButton
                         onClick={handleClosePasswordDialog}
                         sx={{
-                            color: '#D4AF37',
+                            color: 'var(--brand-primary)',
                             transition: 'transform 0.4s ease',
                             '&:hover': {
-                                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                                backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
                                 transform: 'rotate(180deg)',
                             },
                         }}
@@ -791,10 +791,10 @@ const CustomerProfile = () => {
                                 fullWidth name="oldPassword" type={showOldPass ? 'text' : 'password'}
                                 value={passwordData.oldPassword} onChange={handlePasswordChange} required size="small" sx={fieldSx}
                                 InputProps={{
-                                    startAdornment: <InputAdornment position="start"><LockIcon sx={{ color: '#D4AF37', fontSize: 18 }} /></InputAdornment>,
+                                    startAdornment: <InputAdornment position="start"><LockIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} /></InputAdornment>,
                                     endAdornment: (
                                         <InputAdornment position="end">
-                                            <IconButton onClick={() => setShowOldPass((p) => !p)} sx={{ color: '#D4AF37', p: 0.5 }}>
+                                            <IconButton onClick={() => setShowOldPass((p) => !p)} sx={{ color: 'var(--brand-primary)', p: 0.5 }}>
                                                 {showOldPass ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
                                             </IconButton>
                                         </InputAdornment>
@@ -810,10 +810,10 @@ const CustomerProfile = () => {
                                 fullWidth name="newPassword" type={showNewPass ? 'text' : 'password'}
                                 value={passwordData.newPassword} onChange={handlePasswordChange} required size="small" sx={fieldSx}
                                 InputProps={{
-                                    startAdornment: <InputAdornment position="start"><LockIcon sx={{ color: '#D4AF37', fontSize: 18 }} /></InputAdornment>,
+                                    startAdornment: <InputAdornment position="start"><LockIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} /></InputAdornment>,
                                     endAdornment: (
                                         <InputAdornment position="end">
-                                            <IconButton onClick={() => setShowNewPass((p) => !p)} sx={{ color: '#D4AF37', p: 0.5 }}>
+                                            <IconButton onClick={() => setShowNewPass((p) => !p)} sx={{ color: 'var(--brand-primary)', p: 0.5 }}>
                                                 {showNewPass ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
                                             </IconButton>
                                         </InputAdornment>
@@ -829,10 +829,10 @@ const CustomerProfile = () => {
                                 fullWidth name="confirmPassword" type={showConfirmPass ? 'text' : 'password'}
                                 value={passwordData.confirmPassword} onChange={handlePasswordChange} required size="small" sx={fieldSx}
                                 InputProps={{
-                                    startAdornment: <InputAdornment position="start"><LockIcon sx={{ color: '#D4AF37', fontSize: 18 }} /></InputAdornment>,
+                                    startAdornment: <InputAdornment position="start"><LockIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} /></InputAdornment>,
                                     endAdornment: (
                                         <InputAdornment position="end">
-                                            <IconButton onClick={() => setShowConfirmPass((p) => !p)} sx={{ color: '#D4AF37', p: 0.5 }}>
+                                            <IconButton onClick={() => setShowConfirmPass((p) => !p)} sx={{ color: 'var(--brand-primary)', p: 0.5 }}>
                                                 {showConfirmPass ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
                                             </IconButton>
                                         </InputAdornment>
@@ -844,7 +844,7 @@ const CustomerProfile = () => {
                         {/* Submit */}
                         <Button
                             type="submit" fullWidth disabled={isChangingPassword}
-                            startIcon={isChangingPassword ? <CircularProgress size={16} sx={{ color: '#000', ml: isRTL ? 1 : 0 }} /> : <SaveIcon sx={{ ml: isRTL ? 1 : 0 }} />}
+                            startIcon={isChangingPassword ? <CircularProgress size={16} sx={{ color: 'var(--brand-primary-contrast)', ml: isRTL ? 1 : 0 }} /> : <SaveIcon sx={{ ml: isRTL ? 1 : 0 }} />}
                             sx={{ ...goldBtnSx, mt: 1, py: 1.4, fontSize: '1rem', textTransform: 'none' }}
                         >
                             {isChangingPassword ? t('customer.profile.saving') : t('customer.profile.saveNewPassword')}

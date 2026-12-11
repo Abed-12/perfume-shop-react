@@ -1,6 +1,5 @@
 {
     "navbar": {
-        "brandName": "Perfume Store",
         "home": "Home",
         "register": "Register",
         "login": "Login",
@@ -16,13 +15,11 @@
         "bottomNav": "Bottom Navigation"
     },
     "footer": {
-        "brandName": "Perfume Store",
         "brandDescription": "Your perfect destination for luxury and authentic perfumes. We offer a wide range of top international brands at the best prices.",
         "quickLinks": "Quick Links",
         "home": "Home",
         "profile": "Profile",
         "contactUs": "Contact Us",
-        "address": "Amman, Jordan",
         "copyright": "All rights reserved"
     },
     "common": {

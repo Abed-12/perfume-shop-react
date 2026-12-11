@@ -1,9 +1,35 @@
 @font-face {
-    font-family: 'Bulgaria';
-    src: url('/fonts/Bulgaria.woff2') format('woff2');
+    font-family: 'Alex Brush';
+    src: url('/fonts/AlexBrush-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
+}
+
+@font-face {
+    font-family: 'Gulzar';
+    src: url('/fonts/Gulzar-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --brand-primary: #D4AF37;
+    --brand-primary-rgb: 212, 175, 55;
+    --brand-primary-contrast: #000000;
+    --brand-primary-dark: #8B6F47;
+    --brand-secondary: #F4D03F;
+    --brand-secondary-rgb: 244, 208, 63;
+    --brand-accent: #F4D03F;
+    --brand-background: #000000;
+    --brand-surface: #1A1A1A;
+    --brand-surface-light: #2C2C2C;
+    --brand-text: #FFFFFF;
+    --brand-light-background: #FFFFFF;
+    --brand-text-muted: rgba(255, 255, 255, 0.65);
+    --brand-border: rgba(212, 175, 55, 0.35);
+    --brand-primary-shadow: rgba(212, 175, 55, 0.45);
 }
 
 * {
@@ -11,7 +37,7 @@
     padding: 0;
     box-sizing: border-box;
     scrollbar-width: thin; 
-    scrollbar-color: #D4AF37 #1a1a1a; 
+    scrollbar-color: var(--brand-primary) var(--brand-surface); 
 }
 
 @keyframes goldShimmer {

@@ -60,36 +60,36 @@ const PerfumeTable = ({
             component={Paper}
             elevation={0}
             sx={{
-                border: '2px solid #D4AF37',
+                border: '2px solid var(--brand-primary)',
                 borderRadius: '20px',
-                background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
+                background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                 direction: 'ltr',
             }}
         >
             <Table>
 
                 {/* Table Head */}
-                <TableHead sx={{ background: 'rgba(212,175,55,0.2)' }}>
+                <TableHead sx={{ background: 'rgba(var(--brand-primary-rgb),0.2)' }}>
                     <TableRow>
-                        <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                        <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                             {t('admin.perfume.table.image')}
                         </TableCell>
-                        <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                        <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                             {t('admin.perfume.table.name')}
                         </TableCell>
-                        <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                        <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                             {t('admin.perfume.table.brand')}
                         </TableCell>
-                        <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                        <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                             {t('admin.perfume.table.lowestPrice')}
                         </TableCell>
-                        <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                        <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                             {t('admin.perfume.table.quantity')}
                         </TableCell>
-                        <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                        <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                             {t('admin.perfume.table.status')}
                         </TableCell>
-                        <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.8rem' }}>
+                        <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.8rem' }}>
                             {t('admin.perfume.table.actions')}
                         </TableCell>
                     </TableRow>
@@ -113,8 +113,8 @@ const PerfumeTable = ({
                             <TableRow
                                 key={perfume.id}
                                 sx={{
-                                    '&:hover': { background: 'rgba(212,175,55,0.05)' },
-                                    borderBottom: '1px solid rgba(212,175,55,0.1)',
+                                    '&:hover': { background: 'rgba(var(--brand-primary-rgb),0.05)' },
+                                    borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.1)',
                                 }}
                             >
                                 {/* Image */}
@@ -125,7 +125,7 @@ const PerfumeTable = ({
                                         alt={perfume.name}
                                         sx={{
                                             borderRadius: '8px',
-                                            border: '2px solid #D4AF37',
+                                            border: '2px solid var(--brand-primary)',
                                             width: '80px',
                                             height: '80px',
                                             objectFit: 'contain',
@@ -137,7 +137,7 @@ const PerfumeTable = ({
                                 </TableCell>
 
                                 {/* Name */}
-                                <TableCell align='center' sx={{ color: '#fff', fontWeight: 600 }}>
+                                <TableCell align='center' sx={{ color: 'var(--brand-text)', fontWeight: 600 }}>
                                     <Box>{perfume.name}</Box>
                                     {perfume.translatedName && (
                                         <Box sx={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)' }}>
@@ -152,12 +152,12 @@ const PerfumeTable = ({
                                 </TableCell>
 
                                 {/* Lowest Price */}
-                                <TableCell align='center' sx={{ color: '#D4AF37', fontWeight: 600 }}>
+                                <TableCell align='center' sx={{ color: 'var(--brand-primary)', fontWeight: 600 }}>
                                     {formattedNumber(perfume.lowestPrice)} {t('admin.perfume.table.currency')}
                                 </TableCell>
 
                                 {/* Quantity */}
-                                <TableCell align='center' sx={{ color: '#fff' }}>
+                                <TableCell align='center' sx={{ color: 'var(--brand-text)' }}>
                                     {formattedNumber(perfume.quantity)}
                                 </TableCell>
 
@@ -182,12 +182,12 @@ const PerfumeTable = ({
                                             size="small"
                                             onClick={() => onView(perfume.id)}
                                             sx={{
-                                                color: '#D4AF37',
+                                                color: 'var(--brand-primary)',
                                                 borderRadius: '6px',
                                                 transition: 'all 0.3s ease',
                                                 '&:hover': {
-                                                    color: '#fff',
-                                                    backgroundColor: '#D4AF37',
+                                                    color: 'var(--brand-text)',
+                                                    backgroundColor: 'var(--brand-primary)',
                                                     transform: 'scale(1.2)',
                                                     boxShadow: '0 4px 8px rgba(0,0,0,0.3)',
                                                 },
@@ -219,9 +219,9 @@ const PerfumeTable = ({
                     `${formattedNumber(from)}-${formattedNumber(to)} ${t('admin.perfume.table.of')} ${formattedNumber(count)}`
                 }
                 sx={{
-                    color: '#fff',
-                    borderTop: '1px solid rgba(212,175,55,0.2)',
-                    '& .MuiTablePagination-actions button': { color: '#D4AF37' },
+                    color: 'var(--brand-text)',
+                    borderTop: '1px solid rgba(var(--brand-primary-rgb),0.2)',
+                    '& .MuiTablePagination-actions button': { color: 'var(--brand-primary)' },
                 }}
             />
         </TableContainer>

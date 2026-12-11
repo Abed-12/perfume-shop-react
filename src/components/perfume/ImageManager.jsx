@@ -110,12 +110,12 @@ const ImageManager = ({
     const PendingCard = ({ preview, isPrimary, onTogglePrimary, onConfirm, onCancel, confirmLabel, title, isLoading }) => (
         <Box sx={{
             p: { xs: 1.5, sm: 2, md: 2.5 },
-            border: '1px solid rgba(244,208,63,0.35)',
+            border: '1px solid rgba(var(--brand-secondary-rgb),0.35)',
             borderRadius: '14px',
-            background: 'rgba(244,208,63,0.03)',
+            background: 'rgba(var(--brand-secondary-rgb),0.03)',
             mb: { xs: 1.5, sm: 2 },
         }}>
-            <Typography sx={{ color: '#F4D03F', fontWeight: 700, fontSize: { xs: '0.74rem', sm: '0.78rem', md: '0.82rem' }, mb: { xs: 1.5, sm: 2 } }}>
+            <Typography sx={{ color: 'var(--brand-secondary)', fontWeight: 700, fontSize: { xs: '0.74rem', sm: '0.78rem', md: '0.82rem' }, mb: { xs: 1.5, sm: 2 } }}>
                 {title}
             </Typography>
 
@@ -124,7 +124,7 @@ const ImageManager = ({
                     width: { xs: 72, sm: 80, md: 90 },
                     height: { xs: 72, sm: 80, md: 90 },
                     borderRadius: '10px', overflow: 'hidden',
-                    border: `2px solid ${isPrimary ? '#D4AF37' : 'rgba(255,255,255,0.15)'}`,
+                    border: `2px solid ${isPrimary ? 'var(--brand-primary)' : 'rgba(255,255,255,0.15)'}`,
                     flexShrink: 0,
                 }}>
                     <img src={preview} alt="preview"
@@ -138,20 +138,20 @@ const ImageManager = ({
                             display: 'flex', alignItems: 'center', gap: { xs: 0.8, sm: 1.2 },
                             cursor: 'pointer', mb: { xs: 1.5, sm: 2 },
                             p: { xs: 1, sm: 1.3 }, borderRadius: '10px',
-                            border: `1px solid ${isPrimary ? 'rgba(212,175,55,0.5)' : 'rgba(255,255,255,0.1)'}`,
-                            background: isPrimary ? 'rgba(212,175,55,0.08)' : 'transparent',
+                            border: `1px solid ${isPrimary ? 'rgba(var(--brand-primary-rgb),0.5)' : 'rgba(255,255,255,0.1)'}`,
+                            background: isPrimary ? 'rgba(var(--brand-primary-rgb),0.08)' : 'transparent',
                             transition: 'all 0.2s',
                             userSelect: 'none',
-                            '&:hover': { background: isPrimary ? 'rgba(212,175,55,0.12)' : 'rgba(255,255,255,0.04)' },
+                            '&:hover': { background: isPrimary ? 'rgba(var(--brand-primary-rgb),0.12)' : 'rgba(255,255,255,0.04)' },
                         }}
                     >
                         {isPrimary
-                            ? <StarIcon sx={{ color: '#D4AF37', fontSize: { xs: 15, sm: 17, md: 19 } }} />
+                            ? <StarIcon sx={{ color: 'var(--brand-primary)', fontSize: { xs: 15, sm: 17, md: 19 } }} />
                             : <StarBorderIcon sx={{ color: 'rgba(255,255,255,0.35)', fontSize: { xs: 15, sm: 17, md: 19 } }} />
                         }
                         <Typography sx={{
                             fontSize: { xs: '0.72rem', sm: '0.76rem', md: '0.8rem' }, fontWeight: 600,
-                            color: isPrimary ? '#D4AF37' : 'rgba(255,255,255,0.45)',
+                            color: isPrimary ? 'var(--brand-primary)' : 'rgba(255,255,255,0.45)',
                         }}>
                             {isPrimary
                                 ? t('admin.perfume.image.setAsPrimary')
@@ -164,19 +164,19 @@ const ImageManager = ({
                         <Button
                             size="small"
                             startIcon={isLoading
-                                ? <CircularProgress size={11} sx={{ color: '#000', ml: isRTL ? 1 : 0 }} />
+                                ? <CircularProgress size={11} sx={{ color: 'var(--brand-primary-contrast)', ml: isRTL ? 1 : 0 }} />
                                 : <CheckCircleIcon sx={{ ml: isRTL ? 1 : 0, mr: isRTL ? -1 : 0, fontSize: { xs: '0.9rem', sm: '1rem' } }} />
                             }
                             onClick={onConfirm}
                             disabled={isLoading}
                             sx={{
-                                background: 'linear-gradient(135deg, #D4AF37, #F4D03F)',
-                                color: '#000', fontWeight: 700,
+                                background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))',
+                                color: 'var(--brand-primary-contrast)', fontWeight: 700,
                                 textTransform: 'none', borderRadius: '8px',
                                 fontSize: { xs: '0.7rem', sm: '0.74rem', md: '0.78rem' },
                                 px: { xs: 0.8, sm: 1 },
-                                '&:hover': { background: 'linear-gradient(135deg, #F4D03F, #D4AF37)' },
-                                '&.Mui-disabled': { background: 'rgba(212,175,55,0.25)', color: 'rgba(0,0,0,0.4)' },
+                                '&:hover': { background: 'linear-gradient(135deg, var(--brand-secondary), var(--brand-primary))' },
+                                '&.Mui-disabled': { background: 'rgba(var(--brand-primary-rgb),0.25)', color: 'rgba(0,0,0,0.4)' },
                             }}
                         >
                             {isLoading ? t('admin.perfume.image.uploading') : confirmLabel}
@@ -222,13 +222,13 @@ const ImageManager = ({
                                 py: { xs: 1.3, sm: 1.6, md: 2 },
                                 mb: { xs: 2, sm: 2.5, md: 3 },
                                 fontSize: { xs: '0.78rem', sm: '0.84rem', md: '0.9rem' },
-                                border: '2px dashed rgba(212,175,55,0.5)',
+                                border: '2px dashed rgba(var(--brand-primary-rgb),0.5)',
                                 borderRadius: '15px',
-                                color: '#D4AF37',
-                                background: 'rgba(212,175,55,0.05)',
-                                '&:hover': { background: 'rgba(212,175,55,0.1)', borderColor: '#D4AF37' },
+                                color: 'var(--brand-primary)',
+                                background: 'rgba(var(--brand-primary-rgb),0.05)',
+                                '&:hover': { background: 'rgba(var(--brand-primary-rgb),0.1)', borderColor: 'var(--brand-primary)' },
                                 '&.Mui-disabled': {
-                                    color: 'rgba(212,175,55,0.5)',
+                                    color: 'rgba(var(--brand-primary-rgb),0.5)',
                                 },
                             }}
                             disabled={(images.length + pendingNewImages.length) >= MAX_IMAGES}
@@ -242,7 +242,7 @@ const ImageManager = ({
             {/* Pending New Images */}
             {pendingNewImages.length > 0 && (
                 <>
-                    <Typography sx={{ color: '#F4D03F', fontWeight: 700, fontSize: { xs: '0.74rem', sm: '0.78rem', md: '0.82rem' }, mb: { xs: 1, sm: 1.5 } }}>
+                    <Typography sx={{ color: 'var(--brand-secondary)', fontWeight: 700, fontSize: { xs: '0.74rem', sm: '0.78rem', md: '0.82rem' }, mb: { xs: 1, sm: 1.5 } }}>
                         ✨ {t('admin.perfume.image.pendingNew')}
                     </Typography>
                     {pendingNewImages.map((img, index) => (
@@ -258,7 +258,7 @@ const ImageManager = ({
                             title={`🖼️ ${t('admin.perfume.image.newImageTitle')} ${fmtInt(index + 1)}`}
                         />
                     ))}
-                    <Divider sx={{ borderColor: 'rgba(212,175,55,0.15)', my: { xs: 1.5, sm: 2, md: 2.5 } }} />
+                    <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.15)', my: { xs: 1.5, sm: 2, md: 2.5 } }} />
                 </>
             )}
 
@@ -275,7 +275,7 @@ const ImageManager = ({
                         confirmLabel={t('admin.perfume.image.confirmBtn')}
                         title={`🔄 ${t('admin.perfume.image.confirmReplace')}`}
                     />
-                    <Divider sx={{ borderColor: 'rgba(212,175,55,0.15)', my: { xs: 1.5, sm: 2, md: 2.5 } }} />
+                    <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.15)', my: { xs: 1.5, sm: 2, md: 2.5 } }} />
                 </>
             )}
 
@@ -300,7 +300,7 @@ const ImageManager = ({
                         {images.map((image, index) => (
                             <Box key={image.id || index} sx={{
                                 position: 'relative', borderRadius: { xs: '10px', sm: '11px', md: '12px' }, overflow: 'hidden',
-                                border: image.isPrimary ? '3px solid #D4AF37' : '2px solid rgba(212,175,55,0.2)',
+                                border: image.isPrimary ? '3px solid var(--brand-primary)' : '2px solid rgba(var(--brand-primary-rgb),0.2)',
                                 aspectRatio: '1',
                             }}>
                                 <img src={image.url} alt={`Image ${index + 1}`}
@@ -317,10 +317,10 @@ const ImageManager = ({
                                                 left: { xs: 4, sm: 5, md: 6 },
                                                 width: { xs: 22, sm: 24, md: 28 },
                                                 height: { xs: 22, sm: 24, md: 28 },
-                                                background: 'rgba(244,208,63,0.92)',
-                                                '&:hover': { background: '#F4D03F' },
+                                                background: 'rgba(var(--brand-secondary-rgb),0.92)',
+                                                '&:hover': { background: 'var(--brand-secondary)' },
                                             }}>
-                                            <SwapHorizIcon sx={{ color: '#000', fontSize: { xs: 13, sm: 15, md: 17 } }} />
+                                            <SwapHorizIcon sx={{ color: 'var(--brand-primary-contrast)', fontSize: { xs: 13, sm: 15, md: 17 } }} />
                                         </IconButton>
                                     </Tooltip>
                                 )}
@@ -350,7 +350,7 @@ const ImageManager = ({
                                                         '&.Mui-disabled': { background: 'rgba(231,76,60,0.3)' },
                                                     }}
                                                 >
-                                                    <DeleteIcon sx={{ color: '#fff', fontSize: { xs: 13, sm: 15, md: 17 } }} />
+                                                    <DeleteIcon sx={{ color: 'var(--brand-text)', fontSize: { xs: 13, sm: 15, md: 17 } }} />
                                                 </IconButton>
                                             </span>
                                         </Tooltip>
@@ -361,7 +361,7 @@ const ImageManager = ({
                                     position: 'absolute',
                                     bottom: { xs: 4, sm: 5, md: 6 },
                                     left: { xs: 4, sm: 5, md: 6 },
-                                    background: 'rgba(0,0,0,0.72)', color: '#D4AF37',
+                                    background: 'rgba(0,0,0,0.72)', color: 'var(--brand-primary)',
                                     borderRadius: '50%',
                                     width: { xs: 18, sm: 20, md: 22 },
                                     height: { xs: 18, sm: 20, md: 22 },
@@ -376,7 +376,7 @@ const ImageManager = ({
                                         position: 'absolute',
                                         bottom: { xs: 4, sm: 5, md: 6 },
                                         right: { xs: 4, sm: 5, md: 6 },
-                                        background: 'rgba(212,175,55,0.92)', color: '#000',
+                                        background: 'rgba(var(--brand-primary-rgb),0.92)', color: 'var(--brand-primary-contrast)',
                                         px: { xs: 0.6, sm: 0.8, md: 1 },
                                         py: { xs: 0.2, sm: 0.25, md: 0.3 },
                                         borderRadius: '8px',
@@ -398,11 +398,11 @@ const ImageManager = ({
                 <Box sx={{
                     textAlign: 'center',
                     py: { xs: 4, sm: 5, md: 6 },
-                    border: '2px dashed rgba(212,175,55,0.3)',
+                    border: '2px dashed rgba(var(--brand-primary-rgb),0.3)',
                     borderRadius: '15px',
-                    background: 'rgba(212,175,55,0.03)',
+                    background: 'rgba(var(--brand-primary-rgb),0.03)',
                 }}>
-                    <AddPhotoAlternateIcon sx={{ fontSize: { xs: 44, sm: 52, md: 60 }, color: 'rgba(212,175,55,0.3)', mb: { xs: 1, sm: 1.5, md: 2 } }} />
+                    <AddPhotoAlternateIcon sx={{ fontSize: { xs: 44, sm: 52, md: 60 }, color: 'rgba(var(--brand-primary-rgb),0.3)', mb: { xs: 1, sm: 1.5, md: 2 } }} />
                     <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: { xs: '0.8rem', sm: '0.88rem', md: '0.95rem' } }}>
                         {t('admin.perfume.image.noImages')}
                     </Typography>

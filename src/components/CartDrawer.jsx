@@ -36,23 +36,23 @@ const drawerMotionSx = {
         '50%': { transform: 'translateY(-8px)' },
     },
     '@keyframes headerGlow': {
-        '0%, 100%': { boxShadow: '0 4px 12px rgba(212, 175, 55, 0.35)' },
-        '50%': { boxShadow: '0 6px 20px rgba(212, 175, 55, 0.55)' },
+        '0%, 100%': { boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.35)' },
+        '50%': { boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb), 0.55)' },
     },
 };
 
 const getDrawerPaperSx = (anchor) => ({
     width: { xs: '100%', sm: 420 },
     maxWidth: '100%',
-    background: 'linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 50%, #1a1a1a 100%)',
+    background: 'linear-gradient(180deg, var(--brand-surface) 0%, var(--brand-background) 50%, var(--brand-surface) 100%)',
     boxSizing: 'border-box',
     ...(anchor === 'right'
         ? {
-            borderLeft: { xs: 'none', sm: '2px solid rgba(212, 175, 55, 0.35)' },
+            borderLeft: { xs: 'none', sm: '2px solid rgba(var(--brand-primary-rgb), 0.35)' },
             boxShadow: '-8px 0 32px rgba(0,0,0,0.45)',
         }
         : {
-            borderRight: { xs: 'none', sm: '2px solid rgba(212, 175, 55, 0.35)' },
+            borderRight: { xs: 'none', sm: '2px solid rgba(var(--brand-primary-rgb), 0.35)' },
             boxShadow: '8px 0 32px rgba(0,0,0,0.45)',
         }),
 });
@@ -64,14 +64,14 @@ const goldBtnSx = {
     fontFamily: "'Montserrat', sans-serif",
     fontSize: '0.95rem',
     borderRadius: '12px',
-    color: '#000',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    boxShadow: '0 4px 18px rgba(212,175,55,0.35)',
+    color: 'var(--brand-primary-contrast)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    boxShadow: '0 4px 18px rgba(var(--brand-primary-rgb),0.35)',
     transition: 'all 0.3s ease',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 8px 24px rgba(212,175,55,0.45)',
+        boxShadow: '0 8px 24px rgba(var(--brand-primary-rgb),0.45)',
     },
     '&:active': {
         transform: 'translateY(0)',
@@ -159,8 +159,8 @@ const CartDrawer = ({ open, onClose }) => {
                 <Box
                     sx={{
                         p: 2,
-                        borderBottom: '2px solid rgba(212, 175, 55, 0.3)',
-                        background: 'rgba(212, 175, 55, 0.05)',
+                        borderBottom: '2px solid rgba(var(--brand-primary-rgb), 0.3)',
+                        background: 'rgba(var(--brand-primary-rgb), 0.05)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
@@ -175,8 +175,8 @@ const CartDrawer = ({ open, onClose }) => {
                                 borderRadius: '12px',
                                 display: 'grid',
                                 placeItems: 'center',
-                                bgcolor: '#D4AF37',
-                                color: '#000',
+                                bgcolor: 'var(--brand-primary)',
+                                color: 'var(--brand-primary-contrast)',
                                 animation: 'headerGlow 3s ease-in-out infinite',
                             }}
                         >
@@ -185,7 +185,7 @@ const CartDrawer = ({ open, onClose }) => {
                         <Box>
                             <Typography
                                 sx={{
-                                    color: '#D4AF37',
+                                    color: 'var(--brand-primary)',
                                     fontWeight: 800,
                                     fontSize: { xs: '1rem', sm: '1.05rem' },
                                     letterSpacing: 0.3,
@@ -224,10 +224,10 @@ const CartDrawer = ({ open, onClose }) => {
                         <IconButton
                             onClick={onClose}
                             sx={{
-                                color: '#D4AF37',
+                                color: 'var(--brand-primary)',
                                 transition: 'transform 0.4s ease',
                                 '&:hover': {
-                                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                                    backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
                                     transform: 'rotate(180deg)',
                                 },
                             }}
@@ -263,11 +263,11 @@ const CartDrawer = ({ open, onClose }) => {
                             <ShoppingBagOutlinedIcon
                                 sx={{
                                     fontSize: { xs: 48, sm: 56 },
-                                    color: 'rgba(212,175,55,0.35)',
+                                    color: 'rgba(var(--brand-primary-rgb),0.35)',
                                     animation: 'bagFloat 2.8s ease-in-out infinite',
                                 }}
                             />
-                            <Typography sx={{ color: '#fff', fontWeight: 700 }}>
+                            <Typography sx={{ color: 'var(--brand-text)', fontWeight: 700 }}>
                                 {t('cart.emptyTitle')}
                             </Typography>
                             <Typography
@@ -300,7 +300,7 @@ const CartDrawer = ({ open, onClose }) => {
                                         gap: { xs: 1, sm: 1.25 },
                                         p: { xs: 1, sm: 1.25 },
                                         borderRadius: '14px',
-                                        border: '1px solid rgba(212,175,55,0.22)',
+                                        border: '1px solid rgba(var(--brand-primary-rgb),0.22)',
                                         background:
                                             'linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.2) 100%)',
                                         opacity: removingId === item.id ? 0.45 : 1,
@@ -311,8 +311,8 @@ const CartDrawer = ({ open, onClose }) => {
                                         '&:hover': {
                                             transform: 'translateY(-3px)',
                                             boxShadow:
-                                                '0 8px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(212,175,55,0.25)',
-                                            borderColor: 'rgba(212,175,55,0.45)',
+                                                '0 8px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(var(--brand-primary-rgb),0.25)',
+                                            borderColor: 'rgba(var(--brand-primary-rgb),0.45)',
                                         },
                                     }}
                                 >
@@ -326,7 +326,7 @@ const CartDrawer = ({ open, onClose }) => {
                                             objectFit: 'contain',
                                             borderRadius: '10px',
                                             bgcolor: 'rgba(0,0,0,0.35)',
-                                            border: '1px solid rgba(212,175,55,0.15)',
+                                            border: '1px solid rgba(var(--brand-primary-rgb),0.15)',
                                             transition: 'transform 0.35s ease',
                                             '&:hover': { transform: 'scale(1.03)' },
                                         }}
@@ -334,7 +334,7 @@ const CartDrawer = ({ open, onClose }) => {
                                     <Box sx={{ minWidth: 0 }}>
                                         <Typography
                                             sx={{
-                                                color: '#fff',
+                                                color: 'var(--brand-text)',
                                                 fontWeight: 800,
                                                 fontSize: { xs: '0.85rem', sm: '0.92rem' },
                                                 lineHeight: 1.35,
@@ -367,7 +367,7 @@ const CartDrawer = ({ open, onClose }) => {
                                                     display: 'inline-flex',
                                                     alignItems: 'center',
                                                     borderRadius: '10px',
-                                                    border: '1px solid rgba(212,175,55,0.35)',
+                                                    border: '1px solid rgba(var(--brand-primary-rgb),0.35)',
                                                     overflow: 'hidden',
                                                 }}
                                             >
@@ -375,11 +375,11 @@ const CartDrawer = ({ open, onClose }) => {
                                                     size="small"
                                                     onClick={() => handleQty(item, -1)}
                                                     sx={{
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                         borderRadius: 0,
                                                         transition: 'background-color 0.2s ease, transform 0.2s ease',
                                                         '&:hover': {
-                                                            bgcolor: 'rgba(212,175,55,0.12)',
+                                                            bgcolor: 'rgba(var(--brand-primary-rgb),0.12)',
                                                             transform: 'scale(1.08)',
                                                         },
                                                         '&:active': { transform: 'scale(0.95)' },
@@ -391,7 +391,7 @@ const CartDrawer = ({ open, onClose }) => {
                                                     sx={{
                                                         minWidth: 28,
                                                         textAlign: 'center',
-                                                        color: '#fff',
+                                                        color: 'var(--brand-text)',
                                                         fontWeight: 800,
                                                         fontSize: '0.85rem',
                                                     }}
@@ -402,11 +402,11 @@ const CartDrawer = ({ open, onClose }) => {
                                                     size="small"
                                                     onClick={() => handleQty(item, 1)}
                                                     sx={{
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                         borderRadius: 0,
                                                         transition: 'background-color 0.2s ease, transform 0.2s ease',
                                                         '&:hover': {
-                                                            bgcolor: 'rgba(212,175,55,0.12)',
+                                                            bgcolor: 'rgba(var(--brand-primary-rgb),0.12)',
                                                             transform: 'scale(1.08)',
                                                         },
                                                         '&:active': { transform: 'scale(0.95)' },
@@ -418,7 +418,7 @@ const CartDrawer = ({ open, onClose }) => {
                                             <Box sx={{ textAlign: 'right' }}>
                                                 <Typography
                                                     sx={{
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                         fontWeight: 800,
                                                         fontSize: { xs: '0.82rem', sm: '0.9rem' },
                                                     }}
@@ -459,7 +459,7 @@ const CartDrawer = ({ open, onClose }) => {
 
                 {!empty && (
                     <>
-                        <Divider sx={{ borderColor: 'rgba(212, 175, 55, 0.25)' }} />
+                        <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb), 0.25)' }} />
                         <Box sx={{ p: { xs: 1.5, sm: 2 }, pt: 1.5 }}>
                             <Box
                                 sx={{
@@ -476,7 +476,7 @@ const CartDrawer = ({ open, onClose }) => {
                                 </Typography>
                                 <Typography
                                     sx={{
-                                        color: '#D4AF37',
+                                        color: 'var(--brand-primary)',
                                         fontWeight: 900,
                                         fontSize: { xs: '1.05rem', sm: '1.15rem' },
                                     }}
@@ -501,8 +501,8 @@ const CartDrawer = ({ open, onClose }) => {
                                     py: 0.75,
                                     borderRadius: '10px',
                                     '&:hover': {
-                                        color: '#D4AF37',
-                                        bgcolor: 'rgba(212, 175, 55, 0.08)',
+                                        color: 'var(--brand-primary)',
+                                        bgcolor: 'rgba(var(--brand-primary-rgb), 0.08)',
                                     },
                                 }}
                             >
