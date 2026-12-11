@@ -56,15 +56,15 @@ const fieldSx = () => ({
     "& .MuiOutlinedInput-root": {
         borderRadius: 2,
         backgroundColor: "rgba(255,255,255,0.05)",
-        "& input, & textarea": { color: "#FFFFFF" },
+        "& input, & textarea": { color: "var(--brand-text)" },
         "& fieldset": {
-            borderColor: "rgba(212,175,55,0.3)",
+            borderColor: "rgba(var(--brand-primary-rgb),0.3)",
         },
         "&:hover fieldset": {
-            borderColor: "#D4AF37",
+            borderColor: "var(--brand-primary)",
         },
         "&.Mui-focused fieldset": {
-            borderColor: "#D4AF37",
+            borderColor: "var(--brand-primary)",
         },
     },
     "& .MuiFormHelperText-root": {
@@ -79,24 +79,24 @@ const fieldSx = () => ({
 const selectSx = {
     borderRadius: 2,
     backgroundColor: "rgba(255,255,255,0.05)",
-    color: "#FFFFFF",
-    "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(212,175,55,0.3)" },
-    "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#D4AF37" },
-    "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#D4AF37" },
-    "& .MuiSvgIcon-root": { color: "#D4AF37" },
+    color: "var(--brand-text)",
+    "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(var(--brand-primary-rgb),0.3)" },
+    "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "var(--brand-primary)" },
+    "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "var(--brand-primary)" },
+    "& .MuiSvgIcon-root": { color: "var(--brand-primary)" },
 };
 
 const menuProps = {
     PaperProps: {
         sx: {
-            background: "#1a1a1a",
-            border: "1px solid rgba(212,175,55,0.3)",
+            background: "var(--brand-surface)",
+            border: "1px solid rgba(var(--brand-primary-rgb),0.3)",
             "& .MuiMenuItem-root": {
-                color: "#FFF",
-                "&:hover": { backgroundColor: "rgba(212,175,55,0.15)" },
+                color: "var(--brand-text)",
+                "&:hover": { backgroundColor: "rgba(var(--brand-primary-rgb),0.15)" },
                 "&.Mui-selected": {
-                    backgroundColor: "rgba(212,175,55,0.25)",
-                    color: "#D4AF37",
+                    backgroundColor: "rgba(var(--brand-primary-rgb),0.25)",
+                    color: "var(--brand-primary)",
                 },
             },
         },
@@ -247,7 +247,7 @@ const CustomerRegister = () => {
             sx={{
                 minHeight: "100vh",
                 background:
-                    "linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)",
+                    "linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -260,7 +260,7 @@ const CustomerRegister = () => {
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%)',
+                    backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb), 0.15) 0%, transparent 50%)',
                     pointerEvents: 'none'
                 }
             }}
@@ -273,9 +273,9 @@ const CustomerRegister = () => {
                             sx={{
                                 p: { xs: 3, sm: 4 },
                                 borderRadius: 4,
-                                border: "2px solid #D4AF37",
-                                boxShadow: "0 8px 32px rgba(212,175,55,0.3)",
-                                background: "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+                                border: "2px solid var(--brand-primary)",
+                                boxShadow: "0 8px 32px rgba(var(--brand-primary-rgb),0.3)",
+                                background: "linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)",
                             }}
                         >
                             {/* Header */}
@@ -287,14 +287,14 @@ const CustomerRegister = () => {
                                             height: 72,
                                             margin: "0 auto 16px",
                                             background:
-                                                "linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)",
-                                            boxShadow: "0 8px 24px rgba(212,175,55,0.4)",
+                                                "linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)",
+                                            boxShadow: "0 8px 24px rgba(var(--brand-primary-rgb),0.4)",
                                         }}
                                     />
                                 </Slide>
                                 <Typography
                                     variant="h4"
-                                    sx={{ fontWeight: 700, color: "#D4AF37", mb: 0.5 }}
+                                    sx={{ fontWeight: 700, color: "var(--brand-primary)", mb: 0.5 }}
                                 >
                                     {t("auth.register.title")}
                                 </Typography>
@@ -313,7 +313,7 @@ const CustomerRegister = () => {
                                         <Typography
                                             variant="body1"
                                             sx={{
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                                 m: 1,
                                                 fontWeight: 600,
                                                 fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -333,7 +333,7 @@ const CustomerRegister = () => {
                                                 startAdornment: (
                                                     <InputAdornment position="start">
                                                         <PersonIcon
-                                                            sx={{ color: "#D4AF37", fontSize: 20, mr: isRTL ? 2 : 0 }}
+                                                            sx={{ color: "var(--brand-primary)", fontSize: 20, mr: isRTL ? 2 : 0 }}
                                                         />
                                                     </InputAdornment>
                                                 ),
@@ -344,7 +344,7 @@ const CustomerRegister = () => {
                                         <Typography
                                             variant="body1"
                                             sx={{
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                                 m: 1,
                                                 fontWeight: 600,
                                                 fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -364,7 +364,7 @@ const CustomerRegister = () => {
                                                 startAdornment: (
                                                     <InputAdornment position="start">
                                                         <PersonIcon
-                                                            sx={{ color: "#D4AF37", fontSize: 20, mr: isRTL ? 2 : 0 }}
+                                                            sx={{ color: "var(--brand-primary)", fontSize: 20, mr: isRTL ? 2 : 0 }}
                                                         />
                                                     </InputAdornment>
                                                 ),
@@ -379,7 +379,7 @@ const CustomerRegister = () => {
                                         <Typography
                                             variant="body1"
                                             sx={{
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                                 m: 1,
                                                 fontWeight: 600,
                                                 fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -401,7 +401,7 @@ const CustomerRegister = () => {
                                                     <InputAdornment position="start">
                                                         <EmailIcon
                                                             sx={{
-                                                                color: "#D4AF37",
+                                                                color: "var(--brand-primary)",
                                                                 fontSize: 20,
                                                                 mr: isRTL ? 2 : 0,
                                                             }}
@@ -415,7 +415,7 @@ const CustomerRegister = () => {
                                         <Typography
                                             variant="body1"
                                             sx={{
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                                 m: 1,
                                                 fontWeight: 600,
                                                 fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -435,7 +435,7 @@ const CustomerRegister = () => {
                                                 startAdornment={
                                                     <InputAdornment position="start">
                                                         <LocationOnIcon
-                                                            sx={{ color: "#D4AF37", mr: isRTL ? 2 : 0, fontSize: 20 }}
+                                                            sx={{ color: "var(--brand-primary)", mr: isRTL ? 2 : 0, fontSize: 20 }}
                                                         />
                                                     </InputAdornment>
                                                 }
@@ -468,7 +468,7 @@ const CustomerRegister = () => {
                                             <Typography
                                                 variant="body1"
                                                 sx={{
-                                                    color: '#FFFFFF',
+                                                    color: 'var(--brand-text)',
                                                     m: 1,
                                                     fontWeight: 600,
                                                     fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -487,16 +487,16 @@ const CustomerRegister = () => {
                                                         p: 1,
                                                         height: "40px",
                                                         borderRadius: 2,
-                                                        border: "1px solid rgba(212,175,55,0.3)",
+                                                        border: "1px solid rgba(var(--brand-primary-rgb),0.3)",
                                                         backgroundColor: "rgba(255,255,255,0.05)"
                                                     }}
                                                 >
-                                                    <Typography sx={{ fontSize: "1rem", color: "#D4AF37" }}>
+                                                    <Typography sx={{ fontSize: "1rem", color: "var(--brand-primary)" }}>
                                                         🇯🇴
                                                     </Typography>
                                                     <Typography
                                                         sx={{
-                                                            color: "#D4AF37",
+                                                            color: "var(--brand-primary)",
                                                             fontWeight: 700,
                                                             fontSize: "0.9rem",
                                                         }}
@@ -520,7 +520,7 @@ const CustomerRegister = () => {
                                                         startAdornment: (
                                                             <InputAdornment position="start">
                                                                 <PhoneAndroidIcon
-                                                                    sx={{ color: "#D4AF37", fontSize: 20 }}
+                                                                    sx={{ color: "var(--brand-primary)", fontSize: 20 }}
                                                                 />
                                                             </InputAdornment>
                                                         ),
@@ -537,7 +537,7 @@ const CustomerRegister = () => {
                                         <Typography
                                                 variant="body1"
                                                 sx={{
-                                                    color: '#FFFFFF',
+                                                    color: 'var(--brand-text)',
                                                     m: 1,
                                                     fontWeight: 600,
                                                     fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -559,7 +559,7 @@ const CustomerRegister = () => {
                                                     <InputAdornment position="start">
                                                         <LockIcon
                                                             sx={{
-                                                                color: "#D4AF37",
+                                                                color: "var(--brand-primary)",
                                                                 fontSize: 20,
                                                                 ml: isRTL ? 2 : 0,
                                                             }}
@@ -570,7 +570,7 @@ const CustomerRegister = () => {
                                                     <InputAdornment position="end">
                                                         <IconButton
                                                             onClick={() => setShowPassword((p) => !p)}
-                                                            sx={{ color: "#D4AF37" }}
+                                                            sx={{ color: "var(--brand-primary)" }}
                                                         >
                                                             {showPassword ? (
                                                                 <VisibilityOff fontSize="small" />
@@ -587,7 +587,7 @@ const CustomerRegister = () => {
                                         <Typography
                                             variant="body1"
                                             sx={{
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                                 m: 1,
                                                 fontWeight: 600,
                                                 fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -607,14 +607,14 @@ const CustomerRegister = () => {
                                             InputProps={{
                                                 startAdornment: (
                                                     <InputAdornment position="start">
-                                                        <LockIcon sx={{ color: "#D4AF37", fontSize: 20, ml: isRTL ? 2 : 0 }} />
+                                                        <LockIcon sx={{ color: "var(--brand-primary)", fontSize: 20, ml: isRTL ? 2 : 0 }} />
                                                     </InputAdornment>
                                                 ),
                                                 endAdornment: (
                                                     <InputAdornment position="end">
                                                         <IconButton
                                                             onClick={() => setShowConfirmPassword((p) => !p)}
-                                                            sx={{ color: "#D4AF37" }}
+                                                            sx={{ color: "var(--brand-primary)" }}
                                                         >
                                                             {showConfirmPassword ? (
                                                                 <VisibilityOff fontSize="small" />
@@ -633,7 +633,7 @@ const CustomerRegister = () => {
                                 <Typography
                                     variant="body1"
                                     sx={{
-                                        color: '#FFFFFF',
+                                        color: 'var(--brand-text)',
                                         m: 1,
                                         fontWeight: 600,
                                         fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -654,13 +654,13 @@ const CustomerRegister = () => {
                                         "& .MuiOutlinedInput-root": {
                                             borderRadius: 2,
                                             backgroundColor: "rgba(255,255,255,0.05)",
-                                            "& textarea": { color: "#FFFFFF" },
-                                            "& fieldset": { borderColor: "rgba(212,175,55,0.3)" },
-                                            "&:hover fieldset": { borderColor: "#D4AF37" },
-                                            "&.Mui-focused fieldset": { borderColor: "#D4AF37" },
+                                            "& textarea": { color: "var(--brand-text)" },
+                                            "& fieldset": { borderColor: "rgba(var(--brand-primary-rgb),0.3)" },
+                                            "&:hover fieldset": { borderColor: "var(--brand-primary)" },
+                                            "&.Mui-focused fieldset": { borderColor: "var(--brand-primary)" },
                                         },
                                         "& .MuiInputLabel-root": { color: "rgba(255,255,255,0.5)" },
-                                        "& .MuiInputLabel-root.Mui-focused": { color: "#D4AF37" },
+                                        "& .MuiInputLabel-root.Mui-focused": { color: "var(--brand-primary)" },
                                     }}
                                     InputProps={{
                                         startAdornment: (
@@ -668,7 +668,7 @@ const CustomerRegister = () => {
                                                 position="start"
                                                 sx={{ alignSelf: 'flex-start', mt: 1, ml: isRTL ? 1 : 0 }}
                                             >
-                                                <HomeIcon sx={{ color: "#D4AF37", fontSize: 20 }} />
+                                                <HomeIcon sx={{ color: "var(--brand-primary)", fontSize: 20 }} />
                                             </InputAdornment>
                                         ),
                                     }}
@@ -688,26 +688,26 @@ const CustomerRegister = () => {
                                         fontWeight: 600,
                                         textTransform: "none",
                                         background:
-                                            "linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)",
-                                        color: "#000",
-                                        boxShadow: "0 4px 15px rgba(212,175,55,0.4)",
+                                            "linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)",
+                                        color: 'var(--brand-primary-contrast)',
+                                        boxShadow: "0 4px 15px rgba(var(--brand-primary-rgb),0.4)",
                                         transition: "all 0.3s ease",
                                         "&:hover": {
                                             background:
-                                                "linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)",
-                                            boxShadow: "0 6px 20px rgba(212,175,55,0.5)",
+                                                "linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)",
+                                            boxShadow: "0 6px 20px rgba(var(--brand-primary-rgb),0.5)",
                                             transform: "translateY(-2px)",
                                         },
                                         "&:active": { transform: "translateY(0)" },
                                         "&.Mui-disabled": {
-                                            background: "rgba(212,175,55,0.3)",
+                                            background: "rgba(var(--brand-primary-rgb),0.3)",
                                             color: "rgba(0,0,0,0.5)",
                                         },
                                     }}
                                 >
                                     {isLoading ? (
                                         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                                            <CircularProgress size={20} sx={{ color: "#000" }} />
+                                            <CircularProgress size={20} sx={{ color: 'var(--brand-primary-contrast)' }} />
                                             <span>{t("auth.register.registering")}</span>
                                         </Box>
                                     ) : (
@@ -727,9 +727,9 @@ const CustomerRegister = () => {
                                         href="/login"
                                         underline="hover"
                                         sx={{
-                                            color: "#D4AF37",
+                                            color: "var(--brand-primary)",
                                             fontWeight: 600,
-                                            "&:hover": { color: "#B8941E" },
+                                            "&:hover": { color: "var(--brand-primary-dark)" },
                                         }}
                                     >
                                         {t("auth.register.loginButton")}

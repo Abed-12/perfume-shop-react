@@ -45,9 +45,12 @@ import LanguageSwitcher from './LanguageSwitcher';
 import TrackOrderDialog from './TrackOrderDialog';
 import NotificationBell from './NotificationBell';
 import SearchIcon from '@mui/icons-material/Search';
+import { useBranding } from '../branding/BrandingContext';
 
 const Navbar = ({ liveNotifications = [] }) => {
   const { t, i18n } = useTranslation();
+  const { branding } = useBranding();
+  const logoUrl = branding.logoUrl || branding.faviconUrl || '/images/favicon.png';
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [profileAnchor, setProfileAnchor] = useState(null);
@@ -182,7 +185,7 @@ const Navbar = ({ liveNotifications = [] }) => {
   const drawerContent = (
     <Box
       sx={{
-        background: 'linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)',
+        background: 'linear-gradient(180deg, var(--brand-surface) 0%, var(--brand-surface-light) 50%, var(--brand-surface) 100%)',
         height: '100%',
         display: 'flex',
         flexDirection: 'column'
@@ -192,45 +195,45 @@ const Navbar = ({ liveNotifications = [] }) => {
       {/* Drawer Header */}
       <Box sx={{
         p: 1,
-        borderBottom: '2px solid rgba(212, 175, 55, 0.3)',
-        background: 'rgba(212, 175, 55, 0.05)',
+        borderBottom: '2px solid rgba(var(--brand-primary-rgb), 0.3)',
+        background: 'rgba(var(--brand-primary-rgb), 0.05)',
       }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <Avatar
                 sx={{
-                  bgcolor: '#0a0a0c',
+                  bgcolor: 'var(--brand-background)',
                   width: 32,
                   height: 32,
-                  border: '1.5px solid #D4AF37',
-                  boxShadow: '0 4px 12px rgba(212, 175, 55, 0.3)',
+                  border: '1.5px solid var(--brand-primary)',
+                  boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.3)',
                   '& img': { objectFit: 'contain', padding: '3px' },
                 }}
-                src="/images/favicon.png"
-                alt="logo"
+                src={logoUrl}
+                alt={branding.name}
               />
 
             <Box>
               <Typography
                 variant="h6"
                 sx={{
-                  color: '#D4AF37',
+                  color: 'var(--brand-primary)',
                   fontWeight: 700,
                   letterSpacing: '0.5px',
                   fontSize: isRTL ? '1.30rem' : '1rem'
                 }}
               >
-                {t('navbar.brandName')}
+                {branding.name}
               </Typography>
             </Box>
           </Box>
           <IconButton
             onClick={toggleDrawer(false)}
             sx={{
-              color: '#D4AF37',
+              color: 'var(--brand-primary)',
               transition: 'transform 0.4s ease',
               '&:hover': {
-                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
                 transform: 'rotate(180deg)',
               },
             }}
@@ -276,24 +279,24 @@ const Navbar = ({ liveNotifications = [] }) => {
                 borderRadius: '12px',
                 transition: 'all 0.3s ease',
                 '&:hover': {
-                  backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                  backgroundColor: 'rgba(var(--brand-primary-rgb), 0.2)',
                   transform: 'translateX(8px)',
-                  boxShadow: '0 4px 12px rgba(212, 175, 55, 0.2)',
+                  boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.2)',
                 },
                 '&.Mui-selected': {
-                  backgroundColor: 'rgba(212, 175, 55, 0.18)',
-                  boxShadow: '0 0 14px rgba(212, 175, 55, 0.35)',
-                  '&:hover': { backgroundColor: 'rgba(212, 175, 55, 0.25)' },
+                  backgroundColor: 'rgba(var(--brand-primary-rgb), 0.18)',
+                  boxShadow: '0 0 14px rgba(var(--brand-primary-rgb), 0.35)',
+                  '&:hover': { backgroundColor: 'rgba(var(--brand-primary-rgb), 0.25)' },
                 },
               }}
             >
               <ListItemIcon
                 sx={{
-                  color: isActivePath(item.path) ? '#F4D03F' : '#FFFFFF',
+                  color: isActivePath(item.path) ? 'var(--brand-secondary)' : 'var(--brand-text)',
                   minWidth: 40,
                   '& .MuiSvgIcon-root': {
                     fontSize: 24,
-                    filter: isActivePath(item.path) ? 'drop-shadow(0 0 6px rgba(212,175,55,0.8))' : 'none',
+                    filter: isActivePath(item.path) ? 'drop-shadow(0 0 6px rgba(var(--brand-primary-rgb),0.8))' : 'none',
                   },
                 }}
               >
@@ -303,7 +306,7 @@ const Navbar = ({ liveNotifications = [] }) => {
                 primary={item.text}
                 sx={{
                   '& .MuiTypography-root': {
-                    color: isActivePath(item.path) ? '#F4D03F' : '#FFFFFF',
+                    color: isActivePath(item.path) ? 'var(--brand-secondary)' : 'var(--brand-text)',
                     fontWeight: 700,
                     fontSize: '1rem',
                   },
@@ -313,11 +316,11 @@ const Navbar = ({ liveNotifications = [] }) => {
           ))}
       </List>
 
-      <Divider sx={{ borderColor: 'rgba(212, 175, 55, 0.3)' }} />
+      <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb), 0.3)' }} />
 
       {/* Bottom Nav Toggle */}
       <Box sx={{ px: 2, pt: 0.5, pb: 0.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography sx={{ color: '#FFFFFF', fontWeight: 600, fontSize: '0.85rem' }}>
+        <Typography sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '0.85rem' }}>
           {t('navbar.bottomNav')}
         </Typography>
         <Switch
@@ -330,10 +333,10 @@ const Navbar = ({ liveNotifications = [] }) => {
           }}
           sx={{
             '& .MuiSwitch-switchBase.Mui-checked': {
-              color: '#D4AF37',
+              color: 'var(--brand-primary)',
             },
             '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
-              backgroundColor: '#D4AF37',
+              backgroundColor: 'var(--brand-primary)',
             },
           }}
         />
@@ -351,7 +354,7 @@ const Navbar = ({ liveNotifications = [] }) => {
       <AppBar
         position="sticky"
         sx={{
-          background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d2d2d 100%)',
+          background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 50%, var(--brand-surface-light) 100%)',
           boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
           '&::after': {
             content: '""',
@@ -360,7 +363,7 @@ const Navbar = ({ liveNotifications = [] }) => {
             left: 0,
             right: 0,
             height: '2px',
-            background: 'linear-gradient(90deg, transparent 0%, #D4AF37 20%, #F4D03F 50%, #D4AF37 80%, transparent 100%)',
+            background: 'linear-gradient(90deg, transparent 0%, var(--brand-primary) 20%, var(--brand-secondary) 50%, var(--brand-primary) 80%, transparent 100%)',
             backgroundSize: '200% 100%',
             animation: 'goldShimmer 5s ease-in-out infinite',
           },
@@ -382,11 +385,11 @@ const Navbar = ({ liveNotifications = [] }) => {
                   size="small"
                   onClick={toggleDrawer(true)}
                   sx={{
-                    color: '#D4AF37',
-                    bgcolor: 'rgba(212, 175, 55, 0.1)',
-                    border: '1px solid rgba(212, 175, 55, 0.3)',
+                    color: 'var(--brand-primary)',
+                    bgcolor: 'rgba(var(--brand-primary-rgb), 0.1)',
+                    border: '1px solid rgba(var(--brand-primary-rgb), 0.3)',
                     '&:hover': {
-                      backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                      backgroundColor: 'rgba(var(--brand-primary-rgb), 0.2)',
                       transform: 'scale(1.05)',
                     },
                     transition: 'all 0.3s ease',
@@ -403,20 +406,20 @@ const Navbar = ({ liveNotifications = [] }) => {
               >
                 <Avatar
                   sx={{
-                    bgcolor: '#0a0a0c',
+                    bgcolor: 'var(--brand-background)',
                     width: { xs: 30, sm: 34 },
                     height: { xs: 30, sm: 34 },
-                    border: '1.5px solid #D4AF37',
-                    boxShadow: '0 4px 12px rgba(212, 175, 55, 0.4)',
+                    border: '1.5px solid var(--brand-primary)',
+                    boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.4)',
                     '& img': { objectFit: 'contain', padding: '3px' },
                   }}
-                  src="/images/favicon.png"
-                  alt="logo"
+                  src={logoUrl}
+                  alt={branding.name}
                 />
                 <Typography
                   component="div"
                   sx={{
-                    color: '#D4AF37',
+                    color: 'var(--brand-primary)',
                     fontWeight: 700,
                     letterSpacing: '0.5px',
                     fontSize: { xs: '1rem', sm: '1.1rem' },
@@ -424,7 +427,7 @@ const Navbar = ({ liveNotifications = [] }) => {
                     textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)',
                   }}
                 >
-                  {t('navbar.brandName')}
+                  {branding.name}
                 </Typography>
               </Box>
             </Box>
@@ -452,22 +455,22 @@ const Navbar = ({ liveNotifications = [] }) => {
                         else navigate(item.path);
                       }}
                       sx={{
-                        color: isActivePath(item.path) ? '#F4D03F' : '#FFFFFF',
+                        color: isActivePath(item.path) ? 'var(--brand-secondary)' : 'var(--brand-text)',
                         borderRadius: '22px',
                         transition: 'all 0.3s ease',
-                        background: isActivePath(item.path) ? 'rgba(212, 175, 55, 0.18)' : 'rgba(255, 255, 255, 0.05)',
+                        background: isActivePath(item.path) ? 'rgba(var(--brand-primary-rgb), 0.18)' : 'rgba(255, 255, 255, 0.05)',
                         border: '1px solid',
-                        borderColor: isActivePath(item.path) ? '#D4AF37' : 'transparent',
-                        boxShadow: isActivePath(item.path) ? '0 0 14px rgba(212, 175, 55, 0.45)' : 'none',
+                        borderColor: isActivePath(item.path) ? 'var(--brand-primary)' : 'transparent',
+                        boxShadow: isActivePath(item.path) ? '0 0 14px rgba(var(--brand-primary-rgb), 0.45)' : 'none',
                         px: isCompact ? 0.75 : 1.25,
                         py: 0.55,
                         gap: isCompact ? 0 : 0.6,
                         '&:hover': {
-                          backgroundColor: 'rgba(212, 175, 55, 0.15)',
-                          borderColor: '#D4AF37',
+                          backgroundColor: 'rgba(var(--brand-primary-rgb), 0.15)',
+                          borderColor: 'var(--brand-primary)',
                           transform: 'translateY(-2px)',
-                          boxShadow: '0 4px 12px rgba(212, 175, 55, 0.3)',
-                          color: '#D4AF37',
+                          boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.3)',
+                          color: 'var(--brand-primary)',
                         },
                       }}
                     >
@@ -496,7 +499,7 @@ const Navbar = ({ liveNotifications = [] }) => {
                     size="small"
                     onClick={() => setTrackOrderOpen(true)}
                     sx={{
-                      color: '#FFFFFF',
+                      color: 'var(--brand-text)',
                       borderRadius: '22px',
                       transition: 'all 0.3s ease',
                       background: 'rgba(255, 255, 255, 0.05)',
@@ -504,11 +507,11 @@ const Navbar = ({ liveNotifications = [] }) => {
                       px: 0.75,
                       py: 0.6,
                       '&:hover': {
-                        backgroundColor: 'rgba(212, 175, 55, 0.15)',
-                        borderColor: '#D4AF37',
+                        backgroundColor: 'rgba(var(--brand-primary-rgb), 0.15)',
+                        borderColor: 'var(--brand-primary)',
                         transform: 'translateY(-2px)',
-                        boxShadow: '0 4px 12px rgba(212, 175, 55, 0.3)',
-                        color: '#D4AF37',
+                        boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.3)',
+                        color: 'var(--brand-primary)',
                       },
                     }}
                   >
@@ -521,7 +524,7 @@ const Navbar = ({ liveNotifications = [] }) => {
                   size="small"
                   onClick={() => setCartOpen(true)}
                   sx={{
-                    color: '#FFFFFF',
+                    color: 'var(--brand-text)',
                     borderRadius: '22px',
                     transition: 'all 0.3s ease',
                     background: 'rgba(255, 255, 255, 0.05)',
@@ -529,11 +532,11 @@ const Navbar = ({ liveNotifications = [] }) => {
                     px: 0.75,
                     py: 0.6,
                     '&:hover': {
-                      backgroundColor: 'rgba(212, 175, 55, 0.15)',
-                      borderColor: '#D4AF37',
+                      backgroundColor: 'rgba(var(--brand-primary-rgb), 0.15)',
+                      borderColor: 'var(--brand-primary)',
                       transform: 'translateY(-2px)',
-                      boxShadow: '0 4px 12px rgba(212, 175, 55, 0.3)',
-                      color: '#D4AF37',
+                      boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.3)',
+                      color: 'var(--brand-primary)',
                     },
                   }}
                 >
@@ -542,8 +545,8 @@ const Navbar = ({ liveNotifications = [] }) => {
                     color="warning"
                     sx={{
                       '& .MuiBadge-badge': {
-                        bgcolor: '#D4AF37',
-                        color: '#000',
+                        bgcolor: 'var(--brand-primary)',
+                        color: 'var(--brand-primary-contrast)',
                         fontWeight: 800,
                         fontSize: '0.75rem',
                         minWidth: 20,
@@ -569,13 +572,13 @@ const Navbar = ({ liveNotifications = [] }) => {
                         sx={{
                           width: 34,
                           height: 34,
-                          bgcolor: 'rgba(212, 175, 55, 0.12)',
-                          border: '2px solid #D4AF37',
-                          color: '#F4D03F',
-                          boxShadow: '0 0 12px rgba(212, 175, 55, 0.4)',
+                          bgcolor: 'rgba(var(--brand-primary-rgb), 0.12)',
+                          border: '2px solid var(--brand-primary)',
+                          color: 'var(--brand-secondary)',
+                          boxShadow: '0 0 12px rgba(var(--brand-primary-rgb), 0.4)',
                           transition: 'all 0.3s ease',
                           '&:hover': {
-                            boxShadow: '0 0 18px rgba(212, 175, 55, 0.7)',
+                            boxShadow: '0 0 18px rgba(var(--brand-primary-rgb), 0.7)',
                             transform: 'scale(1.06)',
                           },
                         }}
@@ -584,40 +587,42 @@ const Navbar = ({ liveNotifications = [] }) => {
                       </Avatar>
                     </IconButton>
                   </Tooltip>
-                  <Menu
-                    anchorEl={profileAnchor}
-                    open={Boolean(profileAnchor)}
-                    onClose={() => setProfileAnchor(null)}
-                    disableScrollLock
-                    anchorOrigin={{ vertical: 'bottom', horizontal: isRTL ? 'left' : 'right' }}
-                    transformOrigin={{ vertical: 'top', horizontal: isRTL ? 'left' : 'right' }}
-                    PaperProps={{
-                      sx: {
-                        mt: 1.2,
-                        minWidth: 200,
-                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                        border: '1px solid rgba(212, 175, 55, 0.4)',
-                        borderRadius: '14px',
-                        boxShadow: '0 12px 32px rgba(0,0,0,0.6), 0 0 16px rgba(212,175,55,0.15)',
-                        overflow: 'hidden',
-                      },
-                    }}
-                  >
+                  {Boolean(profileAnchor) && (
+                    <Menu
+                      anchorEl={profileAnchor}
+                      open={Boolean(profileAnchor)}
+                      onClose={() => setProfileAnchor(null)}
+                      disableScrollLock
+                      transitionDuration={0}
+                      anchorOrigin={{ vertical: 'bottom', horizontal: isRTL ? 'left' : 'right' }}
+                      transformOrigin={{ vertical: 'top', horizontal: isRTL ? 'left' : 'right' }}
+                      PaperProps={{
+                        sx: {
+                          mt: 1.2,
+                          minWidth: 200,
+                          background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                          border: '1px solid rgba(var(--brand-primary-rgb), 0.4)',
+                          borderRadius: '14px',
+                          boxShadow: '0 12px 32px rgba(0,0,0,0.6), 0 0 16px rgba(var(--brand-primary-rgb),0.15)',
+                          overflow: 'hidden',
+                        },
+                      }}
+                    >
                     <MenuItem
                       onClick={() => {
                         setProfileAnchor(null);
                         navigate(userRole === 'ADMIN' ? '/admin-panel/profile' : '/profile');
                       }}
                       sx={{
-                        color: '#FFFFFF',
+                        color: 'var(--brand-text)',
                         fontWeight: 600,
                         fontSize: '0.88rem',
                         py: 1.2,
                         gap: 1.5,
-                        '&:hover': { bgcolor: 'rgba(212, 175, 55, 0.12)', color: '#F4D03F' },
+                        '&:hover': { bgcolor: 'rgba(var(--brand-primary-rgb), 0.12)', color: 'var(--brand-secondary)' },
                       }}
                     >
-                      <PersonIcon sx={{ fontSize: 20, color: '#D4AF37' }} />
+                      <PersonIcon sx={{ fontSize: 20, color: 'var(--brand-primary)' }} />
                       {t('navbar.profile')}
                     </MenuItem>
                     {userRole === 'ADMIN' && (
@@ -627,15 +632,15 @@ const Navbar = ({ liveNotifications = [] }) => {
                           navigate('/admin-panel/devices');
                         }}
                         sx={{
-                          color: '#FFFFFF',
+                          color: 'var(--brand-text)',
                           fontWeight: 600,
                           fontSize: '0.88rem',
                           py: 1.2,
                           gap: 1.5,
-                          '&:hover': { bgcolor: 'rgba(212, 175, 55, 0.12)', color: '#F4D03F' },
+                          '&:hover': { bgcolor: 'rgba(var(--brand-primary-rgb), 0.12)', color: 'var(--brand-secondary)' },
                         }}
                       >
-                        <DevicesIcon sx={{ fontSize: 20, color: '#D4AF37' }} />
+                        <DevicesIcon sx={{ fontSize: 20, color: 'var(--brand-primary)' }} />
                         {t('navbar.devices')}
                       </MenuItem>
                     )}
@@ -650,7 +655,7 @@ const Navbar = ({ liveNotifications = [] }) => {
                         fontSize: '0.88rem',
                         py: 1.2,
                         gap: 1.5,
-                        borderTop: '1px solid rgba(212, 175, 55, 0.2)',
+                        borderTop: '1px solid rgba(var(--brand-primary-rgb), 0.2)',
                         '&:hover': { bgcolor: 'rgba(231, 76, 60, 0.1)' },
                       }}
                     >
@@ -658,6 +663,7 @@ const Navbar = ({ liveNotifications = [] }) => {
                       {t('navbar.logout')}
                     </MenuItem>
                   </Menu>
+                  )}
                 </>
               )}
             </Box>

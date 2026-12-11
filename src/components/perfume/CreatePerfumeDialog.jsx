@@ -35,14 +35,14 @@ const fieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: '10px',
         backgroundColor: 'rgba(255,255,255,0.04)',
-        color: '#FFFFFF',
-        '& input, & textarea': { color: '#FFFFFF' },
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.3)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37', borderWidth: '2px' },
+        color: 'var(--brand-text)',
+        '& input, & textarea': { color: 'var(--brand-text)' },
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
     },
-    '& .MuiInputLabel-root.Mui-focused': { color: '#D4AF37' },
-    '& .MuiSelect-icon': { color: '#D4AF37' },
+    '& .MuiInputLabel-root.Mui-focused': { color: 'var(--brand-primary)' },
+    '& .MuiSelect-icon': { color: 'var(--brand-primary)' },
     '& input[type=number]::-webkit-inner-spin-button, & input[type=number]::-webkit-outer-spin-button': {
         WebkitAppearance: 'none',
     },
@@ -55,9 +55,9 @@ const goldBtnSx = {
     fontWeight: 700,
     textTransform: 'none',
     fontSize: '0.95rem',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 6px 30px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 6px 30px rgba(var(--brand-primary-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
     transition: 'all 0.3s',
     position: 'relative',
     overflow: 'hidden',
@@ -72,14 +72,14 @@ const goldBtnSx = {
         transition: 'left 0.7s',
     },
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 8px 35px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
+        boxShadow: '0 8px 35px rgba(var(--brand-primary-rgb), 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
         '&::before': { left: '100%' },
     },
     '&:active': { transform: 'translateY(-1px)' },
     '&.Mui-disabled': {
-        background: 'rgba(212,175,55,0.3)',
+        background: 'rgba(var(--brand-primary-rgb),0.3)',
         color: 'rgba(0,0,0,0.5)',
         cursor: 'not-allowed',
         transform: 'none',
@@ -90,14 +90,14 @@ const goldBtnSx = {
 const menuProps = {
     PaperProps: {
         sx: {
-            background: "#1a1a1a",
-            border: "1px solid rgba(212,175,55,0.3)",
+            background: "var(--brand-surface)",
+            border: "1px solid rgba(var(--brand-primary-rgb),0.3)",
             "& .MuiMenuItem-root": {
-                color: "#FFF",
-                "&:hover": { backgroundColor: "rgba(212,175,55,0.15)" },
+                color: "var(--brand-text)",
+                "&:hover": { backgroundColor: "rgba(var(--brand-primary-rgb),0.15)" },
                 "&.Mui-selected": {
-                    backgroundColor: "rgba(212,175,55,0.25)",
-                    color: "#D4AF37",
+                    backgroundColor: "rgba(var(--brand-primary-rgb),0.25)",
+                    color: "var(--brand-primary)",
                 },
             },
         },
@@ -332,8 +332,8 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
             disableScrollLock
             PaperProps={{
                 sx: {
-                    background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                    border: '2px solid #D4AF37',
+                    background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                    border: '2px solid var(--brand-primary)',
                     borderRadius: '20px',
                     maxHeight: '90vh',
                     mx: { xs: 1, sm: 2, md: 'auto' },
@@ -341,7 +341,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                         content: '""',
                         position: 'absolute',
                         top: 0, left: 0, right: 0, bottom: 0,
-                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%)',
+                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb), 0.15) 0%, transparent 50%)',
                         pointerEvents: 'none',
                     },
                 },
@@ -349,16 +349,16 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
         >
             {/* Title */}
             <DialogTitle sx={{ p: { xs: 2, sm: 3 }, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: { xs: '1.1rem', sm: '1.3rem' } }}>
+                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: { xs: '1.1rem', sm: '1.3rem' } }}>
                     {t('admin.perfume.create.createNew')}
                 </Typography>
                 <IconButton
                     onClick={handleClose}
                     disabled={isLoading}
                     sx={{
-                        color: '#D4AF37',
+                        color: 'var(--brand-primary)',
                         transition: 'transform 0.4s ease',
-                        '&:hover': { backgroundColor: 'rgba(212, 175, 55, 0.1)', transform: 'rotate(180deg)' },
+                        '&:hover': { backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)', transform: 'rotate(180deg)' },
                     }}
                 >
                     <CloseIcon />
@@ -401,7 +401,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                                         ? <span style={{ color: 'rgba(255,255,255,0.3)' }}>—</span>
                                         : <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                                             {selected.map((value) => (
-                                                <Chip key={value} label={t(`admin.perfume.create.${value.toLowerCase()}`)} size="small" sx={{ color: '#D4AF37', height: 20, fontSize: '0.7rem' }} />
+                                                <Chip key={value} label={t(`admin.perfume.create.${value.toLowerCase()}`)} size="small" sx={{ color: 'var(--brand-primary)', height: 20, fontSize: '0.7rem' }} />
                                             ))}
                                         </Box>
                                     }
@@ -420,14 +420,14 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
                             <Typography sx={{ ...labelSx, mb: 0 }}>{t('admin.perfume.create.translations')}</Typography>
                             {formData.translations.length < LOCALES.length && (
-                                <Button size="small" startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0 }} />} onClick={addTranslation} sx={{ color: '#D4AF37', textTransform: 'none' }}>
+                                <Button size="small" startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0 }} />} onClick={addTranslation} sx={{ color: 'var(--brand-primary)', textTransform: 'none' }}>
                                     {t('admin.perfume.create.addTranslation')}
                                 </Button>
                             )}
                         </Box>
 
                         {formData.translations.map((tr, index) => (
-                            <Box key={index} sx={{ mb: 2, p: { xs: 1.5, sm: 2 }, border: '1px solid rgba(212,175,55,0.15)', borderRadius: '10px' }}>
+                            <Box key={index} sx={{ mb: 2, p: { xs: 1.5, sm: 2 }, border: '1px solid rgba(var(--brand-primary-rgb),0.15)', borderRadius: '10px' }}>
                                 <Grid container spacing={2} alignItems="flex-start">
                                     <Grid size={{ xs: 4, sm: 2 }}>
                                         <FormControl fullWidth size="small" sx={fieldSx}>
@@ -472,7 +472,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
                             <Typography sx={{ ...labelSx, mb: 0 }}>{t('admin.perfume.create.prices')}</Typography>
                             {formData.prices.length < PERFUME_SIZES.length && (
-                                <Button size="small" startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0 }} />} onClick={addPrice} sx={{ color: '#D4AF37', textTransform: 'none' }}>
+                                <Button size="small" startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0 }} />} onClick={addPrice} sx={{ color: 'var(--brand-primary)', textTransform: 'none' }}>
                                     {t('admin.perfume.create.addSize')}
                                 </Button>
                             )}
@@ -507,7 +507,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                                         InputProps={{
                                             endAdornment: (
                                                 <InputAdornment position="end">
-                                                    <span style={{ color: '#D4AF37', fontWeight: 700 }}>{t(`admin.perfume.create.currency`)}</span>
+                                                    <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>{t(`admin.perfume.create.currency`)}</span>
                                                 </InputAdornment>
                                             )
                                         }}
@@ -534,9 +534,9 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                         {formData.images.length < MAX_IMAGES && (
                             <Button component="label" fullWidth startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0 }} />}
                                 sx={{
-                                    py: 2, border: '2px dashed rgba(212,175,55,0.5)', borderRadius: '10px',
-                                    color: '#D4AF37', textTransform: 'none',
-                                    '&:hover': { borderColor: '#D4AF37', background: 'rgba(212,175,55,0.05)' },
+                                    py: 2, border: '2px dashed rgba(var(--brand-primary-rgb),0.5)', borderRadius: '10px',
+                                    color: 'var(--brand-primary)', textTransform: 'none',
+                                    '&:hover': { borderColor: 'var(--brand-primary)', background: 'rgba(var(--brand-primary-rgb),0.05)' },
                                 }}
                             >
                                 {t('admin.perfume.create.uploadImages')}
@@ -565,7 +565,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                                         sx={{
                                             position: 'relative', cursor: 'pointer', flexShrink: 0,
                                             width: { xs: 65, sm: 80 }, height: { xs: 65, sm: 80 },
-                                            border: index === formData.primaryImageIndex ? '2px solid #D4AF37' : '1px solid rgba(212,175,55,0.3)',
+                                            border: index === formData.primaryImageIndex ? '2px solid var(--brand-primary)' : '1px solid rgba(var(--brand-primary-rgb),0.3)',
                                             borderRadius: '8px', overflow: 'hidden',
                                         }}
                                     >
@@ -573,10 +573,10 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                                         <IconButton size="small" onClick={(e) => { e.stopPropagation(); removeImage(index); }}
                                             sx={{ position: 'absolute', top: 2, right: 2, background: 'rgba(231,76,60,0.9)', p: '2px', '&:hover': { background: '#e74c3c' } }}
                                         >
-                                            <DeleteIcon sx={{ color: '#fff', fontSize: 14 }} />
+                                            <DeleteIcon sx={{ color: 'var(--brand-text)', fontSize: 14 }} />
                                         </IconButton>
                                         {index === formData.primaryImageIndex && (
-                                            <Box sx={{ position: 'absolute', bottom: 2, left: 2, background: '#D4AF37', color: '#000', px: 0.5, py: 0.1, borderRadius: '4px', fontSize: '0.55rem', fontWeight: 700 }}>
+                                            <Box sx={{ position: 'absolute', bottom: 2, left: 2, background: 'var(--brand-primary)', color: 'var(--brand-primary-contrast)', px: 0.5, py: 0.1, borderRadius: '4px', fontSize: '0.55rem', fontWeight: 700 }}>
                                                 ⭐
                                             </Box>
                                         )}
@@ -592,7 +592,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
             {/* Actions */}
             <DialogActions sx={{ p: { xs: 2, sm: 3 }, pt: 0 }}>
                 <Button fullWidth onClick={handleSubmit} disabled={isLoading}
-                    startIcon={isLoading ? <CircularProgress size={16} sx={{ color: '#000', ml: isRTL ? 1 : 0 }} /> : <SaveIcon sx={{ ml: isRTL ? 1 : 0 }} />}
+                    startIcon={isLoading ? <CircularProgress size={16} sx={{ color: 'var(--brand-primary-contrast)', ml: isRTL ? 1 : 0 }} /> : <SaveIcon sx={{ ml: isRTL ? 1 : 0 }} />}
                     sx={goldBtnSx}
                 >
                     {isLoading ? t('admin.perfume.create.creating') : t('admin.perfume.create.create')}

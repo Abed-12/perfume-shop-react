@@ -41,18 +41,18 @@ const PerfumeCard = ({ perfume, index }) => {
                         flexDirection: 'column',
                         borderRadius: { xs: '15px', md: '20px' },
                         overflow: 'hidden',
-                        background: '#0A0A0A',
+                        background: 'var(--brand-background)',
                         transition: 'transform .38s cubic-bezier(0.23,1,0.32,1), box-shadow .38s ease',
                         boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.4)',
 
                         '&:hover': {
                             transform: { xs: 'translateY(-4px)', md: 'translateY(-7px)' },
                             boxShadow: `
-                                inset 0 1px 0 rgba(212,175,55,0.18),
+                                inset 0 1px 0 rgba(var(--brand-primary-rgb),0.18),
                                 0 20px 50px rgba(0,0,0,0.6),
-                                0 8px 32px rgba(212,175,55,0.10),
-                                0 0 0 3px gold,  
-                                0 0 10px 4px rgba(212,175,55,0.3)
+                                0 8px 32px rgba(var(--brand-primary-rgb),0.10),
+                                0 0 0 3px var(--brand-primary),  
+                                0 0 10px 4px rgba(var(--brand-primary-rgb),0.3)
                             `,
                         },
                     }}
@@ -61,14 +61,14 @@ const PerfumeCard = ({ perfume, index }) => {
                     <Box sx={{
                         position: 'relative',
                         height: { xs: 140, sm: 170, md: 190, lg: 210 },   
-                        background: 'radial-gradient(ellipse at 50% 80%, rgba(212,175,55,0.10) 0%, transparent 70%)',
+                        background: 'radial-gradient(ellipse at 50% 80%, rgba(var(--brand-primary-rgb),0.10) 0%, transparent 70%)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         p: { xs: 1.5, md: 2 },
                         overflow: 'hidden',
                         '&::after': {
                             content: '""', position: 'absolute',
                             bottom: 0, left: '8%', right: '8%', height: '1px',
-                            background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.22), transparent)',
+                            background: 'linear-gradient(90deg, transparent, rgba(var(--brand-primary-rgb),0.22), transparent)',
                         },
                     }}>
                         <Box
@@ -78,7 +78,7 @@ const PerfumeCard = ({ perfume, index }) => {
                             sx={{
                                 width: '100%', height: '100%', objectFit: 'contain',
                                 transition: 'transform .5s cubic-bezier(0.23,1,0.32,1)',
-                                filter: 'drop-shadow(0 8px 24px rgba(212,175,55,0.15))',
+                                filter: 'drop-shadow(0 8px 24px rgba(var(--brand-primary-rgb),0.15))',
                             }}
                         />
 
@@ -109,12 +109,12 @@ const PerfumeCard = ({ perfume, index }) => {
                             py: { xs: 0.4, md: 0.5 },
                             borderRadius: '100px',
                             background: 'rgba(0,0,0,0.7)',
-                            border: '1px solid rgba(212,175,55,0.22)',
+                            border: '1px solid rgba(var(--brand-primary-rgb),0.22)',
                             fontSize: { xs: 8, md: 10 },
                             fontWeight: 800,
                             letterSpacing: '0.12em',
                             textTransform: 'uppercase',
-                            color: '#D4AF37',
+                            color: 'var(--brand-primary)',
                             fontFamily: "'Montserrat', sans-serif",
                             backdropFilter: 'blur(8px)',
                         }}>
@@ -178,7 +178,7 @@ const PerfumeCard = ({ perfume, index }) => {
                                         fontSize: { xs: '1rem', sm: '1.1rem', md: '1.3rem' },
                                         fontWeight: 900,
                                         fontFamily: "'Montserrat', sans-serif",
-                                        background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
+                                        background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
                                         WebkitBackgroundClip: 'text',
                                         WebkitTextFillColor: 'transparent',
                                         lineHeight: 1,
@@ -200,8 +200,8 @@ const PerfumeCard = ({ perfume, index }) => {
                                 px: { xs: 1.2, sm: 1.5, md: 2 },
                                 py: { xs: 0.65, md: 0.9 },
                                 borderRadius: '100px',
-                                background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-                                color: '#0A0A0A',
+                                background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+                                color: 'var(--brand-background)',
                                 display: 'flex', alignItems: 'center',
                                 gap: { xs: 0.4, md: 0.6 },
                                 fontSize: { xs: 9.5, sm: 10.5, md: 12 },
@@ -209,12 +209,12 @@ const PerfumeCard = ({ perfume, index }) => {
                                 fontFamily: "'Montserrat', sans-serif",
                                 letterSpacing: '0.04em',
                                 whiteSpace: 'nowrap', flexShrink: 0,
-                                boxShadow: '0 4px 16px rgba(212,175,55,0.40)',
+                                boxShadow: '0 4px 16px rgba(var(--brand-primary-rgb),0.40)',
                                 transition: 'all 0.25s ease',
                                 '&:hover': {
-                                    boxShadow: '0 6px 22px rgba(212,175,55,0.35)',
+                                    boxShadow: '0 6px 22px rgba(var(--brand-primary-rgb),0.35)',
                                     transform: 'scale(1.04)',
-                                    background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+                                    background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
                                 },
                             }}>
                                 <LocalOfferIcon sx={{ fontSize: { xs: 11, md: 13 } }} />

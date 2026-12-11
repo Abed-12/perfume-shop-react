@@ -126,7 +126,7 @@ const MobileBottomNav = () => {
         transition: 'bottom 0.3s ease',
         borderTopLeftRadius: '20px',
         borderTopRightRadius: '20px',
-        background: 'linear-gradient(180deg, #000000 0%, #1a1a1a 100%)',
+        background: 'linear-gradient(180deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
         boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.5)',
         overflow: 'hidden',
         '&::before': {
@@ -136,7 +136,7 @@ const MobileBottomNav = () => {
           left: 0,
           right: 0,
           height: '2px',
-          background: 'linear-gradient(90deg, transparent 0%, #D4AF37 20%, #F4D03F 50%, #D4AF37 80%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, var(--brand-primary) 20%, var(--brand-secondary) 50%, var(--brand-primary) 80%, transparent 100%)',
           backgroundSize: '200% 100%',
           animation: 'goldShimmer 5s ease-in-out infinite',
         },
@@ -157,15 +157,15 @@ const MobileBottomNav = () => {
             padding: '6px 0',
             transition: 'all 0.3s ease',
             '&.Mui-selected': {
-              color: '#D4AF37',
+              color: 'var(--brand-primary)',
               '& .MuiSvgIcon-root': {
                 transform: 'scale(1.15)',
-                filter: 'drop-shadow(0 2px 4px rgba(212, 175, 55, 0.5))',
+                filter: 'drop-shadow(0 2px 4px rgba(var(--brand-primary-rgb), 0.5))',
               },
             },
             '&:hover': {
-              color: '#D4AF37',
-              backgroundColor: 'rgba(212, 175, 55, 0.1)',
+              color: 'var(--brand-primary)',
+              backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
             },
           },
           '& .MuiBottomNavigationAction-label': {

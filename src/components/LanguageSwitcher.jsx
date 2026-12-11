@@ -17,19 +17,19 @@ const LanguageSwitcher = ({ isMobile, isDrawer }) => {
           size="small"
           onClick={() => changeLanguage(currentLang === 'ar' ? 'en' : 'ar')}
           sx={{
-            color: '#000',
+            color: 'var(--brand-primary-contrast)',
             fontWeight: 700,
             fontSize: '0.8rem',
             borderRadius: '22px',
             px: 0.75,
             py: 0.6,
             transition: 'all 0.3s ease',
-            background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-            boxShadow: '0 4px 12px rgba(212, 175, 55, 0.4)',
+            background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+            boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.4)',
             '&:hover': {
-              background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+              background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
               transform: 'translateY(-2px)',
-              boxShadow: '0 6px 16px rgba(212, 175, 55, 0.5)',
+              boxShadow: '0 6px 16px rgba(var(--brand-primary-rgb), 0.5)',
             },
           }}
         >
@@ -55,24 +55,24 @@ const LanguageSwitcher = ({ isMobile, isDrawer }) => {
           textTransform: 'none',
           ...(currentLang === 'ar'
             ? {
-                background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-                color: '#000000',
+                background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+                color: 'var(--brand-primary-contrast)',
                 border: 'none',
-                boxShadow: '0 4px 12px rgba(212, 175, 55, 0.4)',
+                boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.4)',
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+                  background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
                   transform: 'translateY(-2px)',
-                  boxShadow: '0 6px 16px rgba(212, 175, 55, 0.5)',
+                  boxShadow: '0 6px 16px rgba(var(--brand-primary-rgb), 0.5)',
                 },
               }
             : {
-                borderColor: 'rgba(212, 175, 55, 0.5)',
-                color: '#FFFFFF',
+                borderColor: 'rgba(var(--brand-primary-rgb), 0.5)',
+                color: 'var(--brand-text)',
                 backgroundColor: 'transparent',
                 '&:hover': {
-                  borderColor: '#D4AF37',
-                  backgroundColor: 'rgba(212, 175, 55, 0.1)',
-                  color: '#D4AF37',
+                  borderColor: 'var(--brand-primary)',
+                  backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
+                  color: 'var(--brand-primary)',
                 },
               }),
           transition: 'all 0.3s ease',
@@ -94,24 +94,24 @@ const LanguageSwitcher = ({ isMobile, isDrawer }) => {
           textTransform: 'none',
           ...(currentLang === 'en'
             ? {
-                background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-                color: '#000000',
+                background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+                color: 'var(--brand-primary-contrast)',
                 border: 'none',
-                boxShadow: '0 4px 12px rgba(212, 175, 55, 0.4)',
+                boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.4)',
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+                  background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
                   transform: 'translateY(-2px)',
-                  boxShadow: '0 6px 16px rgba(212, 175, 55, 0.5)',
+                  boxShadow: '0 6px 16px rgba(var(--brand-primary-rgb), 0.5)',
                 },
               }
             : {
-                borderColor: 'rgba(212, 175, 55, 0.5)',
-                color: '#FFFFFF',
+                borderColor: 'rgba(var(--brand-primary-rgb), 0.5)',
+                color: 'var(--brand-text)',
                 backgroundColor: 'transparent',
                 '&:hover': {
-                  borderColor: '#D4AF37',
-                  backgroundColor: 'rgba(212, 175, 55, 0.1)',
-                  color: '#D4AF37',
+                  borderColor: 'var(--brand-primary)',
+                  backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
+                  color: 'var(--brand-primary)',
                 },
               }),
           transition: 'all 0.3s ease',

@@ -20,7 +20,10 @@ i18n
     .init({
         resources,
         fallbackLng: 'en',
+        // Normalize regional codes (e.g. ar-JO -> ar) so bundled resources match.
+        load: 'languageOnly',
         detection: {
+            // A saved choice always wins; new visitors follow their browser language.
             order: ['localStorage', 'navigator'],
             caches: ['localStorage']
         }

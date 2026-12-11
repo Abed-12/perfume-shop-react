@@ -47,13 +47,13 @@ const submitBtnSx = {
     fontSize: '1rem',
     fontWeight: 600,
     textTransform: 'none',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 4px 15px rgba(212,175,55,0.4)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.4)',
     transition: 'all 0.3s ease',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.5)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.5)',
         transform: 'translateY(-2px)',
     },
     '&:active': { transform: 'translateY(0)' },
@@ -67,11 +67,11 @@ const outlineBtnSx = {
     fontWeight: 600,
     textTransform: 'none',
     background: 'transparent',
-    color: '#D4AF37',
-    border: '2px solid #D4AF37',
+    color: 'var(--brand-primary)',
+    border: '2px solid var(--brand-primary)',
     transition: 'all 0.3s ease',
     '&:hover': {
-        background: 'rgba(212,175,55,0.1)',
+        background: 'rgba(var(--brand-primary-rgb),0.1)',
         transform: 'translateY(-2px)',
     },
     '&:active': { transform: 'translateY(0)' },
@@ -156,7 +156,7 @@ const OrderSuccess = () => {
             <Box
                 sx={{
                     minHeight: '100vh',
-                    background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                    background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -166,7 +166,7 @@ const OrderSuccess = () => {
                         content: '""',
                         position: 'absolute',
                         inset: 0,
-                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15) 0%, transparent 50%)',
+                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb),0.15) 0%, transparent 50%)',
                         pointerEvents: 'none',
                     },
                 }}
@@ -177,14 +177,14 @@ const OrderSuccess = () => {
                             sx={{
                                 p: 6,
                                 borderRadius: 4,
-                                border: '2px solid #D4AF37',
-                                boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                border: '2px solid var(--brand-primary)',
+                                boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                 textAlign: 'center',
                             }}
                         >
-                            <CircularProgress sx={{ color: '#D4AF37', mb: 3 }} />
-                            <Typography sx={{ color: '#FFFFFF', fontSize: '1.1rem' }}>
+                            <CircularProgress sx={{ color: 'var(--brand-primary)', mb: 3 }} />
+                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '1.1rem' }}>
                                 {t('orderSuccess.loading')}
                             </Typography>
                         </Paper>
@@ -200,7 +200,7 @@ const OrderSuccess = () => {
             <Box
                 sx={{
                     minHeight: '100vh',
-                    background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                    background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -210,7 +210,7 @@ const OrderSuccess = () => {
                         content: '""',
                         position: 'absolute',
                         inset: 0,
-                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15) 0%, transparent 50%)',
+                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb),0.15) 0%, transparent 50%)',
                         pointerEvents: 'none',
                     },
                 }}
@@ -221,13 +221,13 @@ const OrderSuccess = () => {
                             sx={{
                                 p: 6,
                                 borderRadius: 4,
-                                border: '2px solid #D4AF37',
-                                boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                border: '2px solid var(--brand-primary)',
+                                boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                 textAlign: 'center',
                             }}
                         >
-                            <Typography variant="h6" sx={{ color: '#D4AF37', fontWeight: 700, mb: 2 }}>
+                            <Typography variant="h6" sx={{ color: 'var(--brand-primary)', fontWeight: 700, mb: 2 }}>
                                 {t('orderSuccess.error')}
                             </Typography>
                             <Button onClick={refetch} sx={submitBtnSx}>
@@ -247,7 +247,7 @@ const OrderSuccess = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 position: 'relative',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 },
@@ -263,12 +263,12 @@ const OrderSuccess = () => {
                                     onClick={() => navigate('/perfumes')}
                                     size="small"
                                     sx={{
-                                        color: '#000',
+                                        color: 'var(--brand-on-light)',
                                         padding: { xs: '4px', sm: '5px', md: '6px' },
                                         transition: 'all 0.3s ease',
                                         flexShrink: 0,
                                         '&:hover svg': {
-                                            color: '#D4AF37',
+                                            color: 'var(--brand-primary)',
                                             transform: isRTL ? 'scale(1.2) rotate(10deg)' : 'scale(1.2) rotate(-10deg)',
                                         },
                                     }}
@@ -284,13 +284,13 @@ const OrderSuccess = () => {
                                         variant="h4"
                                         sx={{
                                             fontWeight: 800,
-                                            color: '#000',
+                                            color: 'var(--brand-on-light)',
                                             fontSize: { xs: '1.1rem', sm: '1.35rem', md: '1.6rem' },
                                             fontFamily: isRTL ? "'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif" : "'Montserrat', sans-serif",
                                         }}
                                     >
                                         {t('orderSuccess.title')}{' '}
-                                        <Box component="span" sx={{ color: '#D4AF37' }}>
+                                        <Box component="span" sx={{ color: 'var(--brand-primary)' }}>
                                             {t('orderSuccess.titleHighlight')}
                                         </Box>
                                     </Typography>
@@ -299,7 +299,7 @@ const OrderSuccess = () => {
                                         marginLeft: isRTL ? 'auto' : 0,
                                         marginRight: isRTL ? 0 : 'auto',
                                         height: { xs: 2, md: 3 },
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         transform: isRTL ? 'scaleX(-1)' : 'none',
                                         mt: { xs: 0.75, md: 1 },
                                         borderRadius: 1,
@@ -314,16 +314,16 @@ const OrderSuccess = () => {
                                 sx={{
                                     p: { xs: 3, sm: 4, md: 5 },
                                     borderRadius: 4,
-                                    border: '2px solid #D4AF37',
-                                    boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                    background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                    border: '2px solid var(--brand-primary)',
+                                    boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                    background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                     position: 'relative',
                                     overflow: 'hidden',
                                     '&::before': {
                                         content: '""',
                                         position: 'absolute',
                                         inset: 0,
-                                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212,175,55,0.12) 0%, transparent 55%)',
+                                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb),0.12) 0%, transparent 55%)',
                                         pointerEvents: 'none',
                                     },
                                 }}
@@ -338,7 +338,7 @@ const OrderSuccess = () => {
                                             boxShadow: '0 4px 20px rgba(76, 175, 80, 0.4)',
                                         }}
                                     >
-                                        <CheckCircleIcon sx={{ fontSize: 48, color: '#FFF' }} />
+                                        <CheckCircleIcon sx={{ fontSize: 48, color: 'var(--brand-text)' }} />
                                     </Avatar>
                                 </Box>
 
@@ -347,14 +347,14 @@ const OrderSuccess = () => {
                                     <Typography
                                         variant="h4"
                                         sx={{
-                                            color: '#FFFFFF',
+                                            color: 'var(--brand-text)',
                                             fontWeight: 800,
                                             fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2rem' },
                                             mb: 1,
                                         }}
                                     >
                                         {t('orderSuccess.title')}{' '}
-                                        <Box component="span" sx={{ color: '#D4AF37' }}>
+                                        <Box component="span" sx={{ color: 'var(--brand-primary)' }}>
                                             {t('orderSuccess.titleHighlight')}
                                         </Box>
                                     </Typography>
@@ -363,19 +363,19 @@ const OrderSuccess = () => {
                                     </Typography>
                                 </Box>
 
-                                <Divider sx={{ borderColor: 'rgba(212,175,55,0.3)', my: 3 }} />
+                                <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.3)', my: 3 }} />
 
                                 {/* Order Details */}
                                 <Grid container spacing={3} sx={{ mb: 4 }}>
                                     {/* Order Number */}
                                     <Grid size={{ xs: 12, sm: 6 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                            <ShoppingBagIcon sx={{ color: '#D4AF37', fontSize: 28 }} />
+                                            <ShoppingBagIcon sx={{ color: 'var(--brand-primary)', fontSize: 28 }} />
                                             <Box>
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', fontWeight: 600 }}>
                                                     {t('orderSuccess.orderNumber')}
                                                 </Typography>
-                                                <Typography sx={{ color: '#FFFFFF', fontSize: '1.1rem', fontWeight: 700 }}>
+                                                <Typography sx={{ color: 'var(--brand-text)', fontSize: '1.1rem', fontWeight: 700 }}>
                                                     {orderData.orderNumber}
                                                 </Typography>
                                             </Box>
@@ -385,12 +385,12 @@ const OrderSuccess = () => {
                                     {/* Order Date */}
                                     <Grid size={{ xs: 12, sm: 6 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                            <CalendarTodayIcon sx={{ color: '#D4AF37', fontSize: 28 }} />
+                                            <CalendarTodayIcon sx={{ color: 'var(--brand-primary)', fontSize: 28 }} />
                                             <Box>
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', fontWeight: 600 }}>
                                                     {t('orderSuccess.orderDate')}
                                                 </Typography>
-                                                <Typography sx={{ color: '#FFFFFF', fontSize: '1rem', fontWeight: 600 }}>
+                                                <Typography sx={{ color: 'var(--brand-text)', fontSize: '1rem', fontWeight: 600 }}>
                                                     {formatDate(orderData.orderDate)}
                                                 </Typography>
                                             </Box>
@@ -400,7 +400,7 @@ const OrderSuccess = () => {
                                     {/* Status */}
                                     <Grid size={{ xs: 12, sm: 6 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                            <LocalShippingIcon sx={{ color: '#D4AF37', fontSize: 28 }} />
+                                            <LocalShippingIcon sx={{ color: 'var(--brand-primary)', fontSize: 28 }} />
                                             <Box>
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', fontWeight: 600 }}>
                                                     {t('orderSuccess.statusLabel')}
@@ -409,9 +409,9 @@ const OrderSuccess = () => {
                                                     label={t(`orderSuccess.status.${orderData.status?.toLowerCase()}`, { defaultValue: orderData.status })}
                                                     size="small"
                                                     sx={{
-                                                        background: 'rgba(212,175,55,0.15)',
-                                                        border: '1px solid #D4AF37',
-                                                        color: '#D4AF37',
+                                                        background: 'rgba(var(--brand-primary-rgb),0.15)',
+                                                        border: '1px solid var(--brand-primary)',
+                                                        color: 'var(--brand-primary)',
                                                         fontSize: '0.85rem',
                                                         fontWeight: 700,
                                                         height: 28,
@@ -424,14 +424,14 @@ const OrderSuccess = () => {
                                     {/* Total */}
                                     <Grid size={{ xs: 12, sm: 6 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                            <Avatar sx={{ width: 28, height: 28, background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)' }}>
-                                                <MonetizationOnIcon sx={{ fontSize: 18, color: '#000' }} />
+                                            <Avatar sx={{ width: 28, height: 28, background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)' }}>
+                                                <MonetizationOnIcon sx={{ fontSize: 18, color: 'var(--brand-primary-contrast)' }} />
                                             </Avatar>
                                             <Box>
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', fontWeight: 600 }}>
                                                     {t('orderSuccess.total')}
                                                 </Typography>
-                                                <Typography sx={{ color: '#FFFFFF', fontSize: '1.1rem', fontWeight: 700 }}>
+                                                <Typography sx={{ color: 'var(--brand-text)', fontSize: '1.1rem', fontWeight: 700 }}>
                                                     {formatCurrency(orderData.pricing.totalPrice)} {t('orderSuccess.currency')}
                                                 </Typography>
                                             </Box>
@@ -439,14 +439,14 @@ const OrderSuccess = () => {
                                     </Grid>
                                 </Grid>
 
-                                <Divider sx={{ borderColor: 'rgba(212,175,55,0.3)', my: 3 }} />
+                                <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.3)', my: 3 }} />
 
                                 {/* Email Notification */}
-                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, mb: 4, p: 2, borderRadius: 2, background: 'rgba(212,175,55,0.08)' }}>
-                                    <EmailIcon sx={{ color: '#D4AF37', fontSize: 32 }} />
+                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, mb: 4, p: 2, borderRadius: 2, background: 'rgba(var(--brand-primary-rgb),0.08)' }}>
+                                    <EmailIcon sx={{ color: 'var(--brand-primary)', fontSize: 32 }} />
                                     <Box sx={{ textAlign: isRTL ? 'right' : 'left' }}>
                                         <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>
-                                            {t('orderSuccess.emailSent')} <strong style={{ color: '#D4AF37' }}>{userEmail}</strong>
+                                            {t('orderSuccess.emailSent')} <strong style={{ color: 'var(--brand-primary)' }}>{userEmail}</strong>
                                         </Typography>
                                         <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem' }}>
                                             {t('orderSuccess.checkEmail')}
@@ -465,16 +465,16 @@ const OrderSuccess = () => {
                                             cursor: showCollapseArrow ? 'pointer' : 'default',
                                             mb: 2,
                                             pb: 1,
-                                            borderBottom: '1px solid rgba(212,175,55,0.2)',
+                                            borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.2)',
                                         }}
                                     >
-                                        <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.1rem' }}>
+                                        <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.1rem' }}>
                                             {t('orderConfirm.orderSummary')}
                                         </Typography>
                                         {showCollapseArrow && (
                                             <ExpandMoreIcon
                                                 sx={{
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     transition: 'transform 0.3s ease',
                                                     transform: isOrderSummaryCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
                                                 }}
@@ -498,8 +498,8 @@ const OrderSuccess = () => {
                                                         mb: 1,
                                                         borderRadius: 2,
                                                         background: 'rgba(255,255,255,0.03)',
-                                                        border: '1px solid rgba(212,175,55,0.1)',
-                                                        '&:hover': { background: 'rgba(212,175,55,0.05)' },
+                                                        border: '1px solid rgba(var(--brand-primary-rgb),0.1)',
+                                                        '&:hover': { background: 'rgba(var(--brand-primary-rgb),0.05)' },
                                                         flexDirection: 'row-reverse',
                                                     }}
                                                 >
@@ -507,7 +507,7 @@ const OrderSuccess = () => {
                                                         <Avatar
                                                             src={getImageUrl(item.primaryImageUrl)}
                                                             imgProps={{ onError: (e) => { e.target.src = null; } }}
-                                                            sx={{ width: 80, height: 80, border: '1px solid rgba(212,175,55,0.3)' }}
+                                                            sx={{ width: 80, height: 80, border: '1px solid rgba(var(--brand-primary-rgb),0.3)' }}
                                                         >
                                                             {!getImageUrl(item.primaryImageUrl) && <ShoppingBagIcon />}
                                                         </Avatar>
@@ -517,7 +517,7 @@ const OrderSuccess = () => {
                                                         primaryTypographyProps={{ component: 'div' }}
                                                         secondaryTypographyProps={{ component: 'div' }}
                                                         primary={
-                                                            <Typography sx={{ color: '#FFFFFF', fontWeight: 600, fontSize: '1rem' }}>
+                                                            <Typography sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '1rem' }}>
                                                                 {item.translatedName?.[i18n.language] || item.name}
                                                             </Typography>
                                                         }
@@ -537,7 +537,7 @@ const OrderSuccess = () => {
                                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', mt: 0.5 }}>
                                                                     {t('orderConfirm.qty')}: {formatInt(item.quantity)}
                                                                 </Typography>
-                                                                <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.9rem', mt: 0.5 }}>
+                                                                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.9rem', mt: 0.5 }}>
                                                                     {formatCurrency(item.subtotal)} {t('orderSuccess.currency')}
                                                                 </Typography>
                                                                 {(item.unitPrice ?? (item.quantity ? item.subtotal / item.quantity : null)) != null && (
@@ -555,14 +555,14 @@ const OrderSuccess = () => {
                                 </Box>
 
                                 {/* Pricing Details */}
-                                <Box sx={{ mb: 4, p: 3, borderRadius: 2, background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.15)' }}>
-                                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.1rem', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+                                <Box sx={{ mb: 4, p: 3, borderRadius: 2, background: 'rgba(var(--brand-primary-rgb),0.05)', border: '1px solid rgba(var(--brand-primary-rgb),0.15)' }}>
+                                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.1rem', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
                                         <ReceiptIcon /> {t('orderConfirm.pricing')}
                                     </Typography>
                                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                                             <Typography sx={{ color: 'rgba(255,255,255,0.7)' }}>{t('orderConfirm.subtotal')}</Typography>
-                                            <Typography sx={{ color: '#FFFFFF' }}>{formatCurrency(orderData.pricing.subtotal)} {t('orderSuccess.currency')}</Typography>
+                                            <Typography sx={{ color: 'var(--brand-text)' }}>{formatCurrency(orderData.pricing.subtotal)} {t('orderSuccess.currency')}</Typography>
                                         </Box>
                                         {orderData.pricing.discountAmount > 0 && (
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -572,30 +572,30 @@ const OrderSuccess = () => {
                                         )}
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                                             <Typography sx={{ color: 'rgba(255,255,255,0.7)' }}>{t('orderConfirm.shippingFee')}</Typography>
-                                            <Typography sx={{ color: '#FFFFFF' }}>{formatCurrency(orderData.pricing.shippingFee)} {t('orderSuccess.currency')}</Typography>
+                                            <Typography sx={{ color: 'var(--brand-text)' }}>{formatCurrency(orderData.pricing.shippingFee)} {t('orderSuccess.currency')}</Typography>
                                         </Box>
-                                        <Divider sx={{ borderColor: 'rgba(212,175,55,0.3)' }} />
+                                        <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.3)' }} />
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                            <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.1rem' }}>{t('orderConfirm.total')}</Typography>
-                                            <Typography sx={{ color: '#D4AF37', fontWeight: 800, fontSize: '1.3rem' }}>{formatCurrency(orderData.pricing.totalPrice)} {t('orderSuccess.currency')}</Typography>
+                                            <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.1rem' }}>{t('orderConfirm.total')}</Typography>
+                                            <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 800, fontSize: '1.3rem' }}>{formatCurrency(orderData.pricing.totalPrice)} {t('orderSuccess.currency')}</Typography>
                                         </Box>
                                     </Box>
                                 </Box>
 
                                 {/* Shipping Info */}
                                 <Box sx={{ mb: 4 }}>
-                                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.1rem', mb: 2, pb: 1, borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
+                                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.1rem', mb: 2, pb: 1, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.2)' }}>
                                         {t('orderConfirm.deliverySection')}
                                     </Typography>
                                     <Grid container spacing={2}>
                                         <Grid size={{ xs: 12, sm: 6 }}>
                                             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                                                <LocationOnIcon sx={{ color: '#D4AF37', fontSize: 20, mt: 0.3 }} />
+                                                <LocationOnIcon sx={{ color: 'var(--brand-primary)', fontSize: 20, mt: 0.3 }} />
                                                 <Box>
                                                     <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                         {t('governorates.' + orderData.shippingInfo.governorate, { defaultValue: orderData.shippingInfo.governorate })}
                                                     </Typography>
-                                                    <Typography sx={{ color: '#FFFFFF', fontSize: '0.95rem' }}>
+                                                    <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.95rem' }}>
                                                         {orderData.shippingInfo.address}
                                                     </Typography>
                                                 </Box>
@@ -603,12 +603,12 @@ const OrderSuccess = () => {
                                         </Grid>
                                         <Grid size={{ xs: 12, sm: 6 }}>
                                             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                                                <PhoneIcon sx={{ color: '#D4AF37', fontSize: 20, mt: 0.3 }} />
+                                                <PhoneIcon sx={{ color: 'var(--brand-primary)', fontSize: 20, mt: 0.3 }} />
                                                 <Box>
                                                     <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                         {t('orderConfirm.phoneNumber')}
                                                     </Typography>
-                                                    <Typography sx={{ color: '#FFFFFF', fontSize: '0.95rem', direction: 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
+                                                    <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.95rem', direction: 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
                                                         {orderData.shippingInfo.phoneNumber}
                                                     </Typography>
                                                     {orderData.shippingInfo.alternativePhoneNumber && (
@@ -626,13 +626,13 @@ const OrderSuccess = () => {
                                         </Grid>
                                     </Grid>
                                     {orderData.notes && (
-                                        <Box sx={{ mt: 2, display: 'flex', alignItems: 'flex-start', gap: 1.5, p: 2, borderRadius: 2, background: 'rgba(212,175,55,0.05)' }}>
-                                            <NoteIcon sx={{ color: '#D4AF37', fontSize: 20, mt: 0.3 }} />
+                                        <Box sx={{ mt: 2, display: 'flex', alignItems: 'flex-start', gap: 1.5, p: 2, borderRadius: 2, background: 'rgba(var(--brand-primary-rgb),0.05)' }}>
+                                            <NoteIcon sx={{ color: 'var(--brand-primary)', fontSize: 20, mt: 0.3 }} />
                                             <Box>
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                     {t('orderConfirm.notes')}
                                                 </Typography>
-                                                <Typography sx={{ color: '#FFFFFF', fontSize: '0.9rem' }}>
+                                                <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.9rem' }}>
                                                     {orderData.notes}
                                                 </Typography>
                                             </Box>
@@ -642,7 +642,7 @@ const OrderSuccess = () => {
 
                                 {/* Customer/Guest Info */}
                                 <Box sx={{ mb: 4 }}>
-                                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.1rem', mb: 2, pb: 1, borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
+                                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.1rem', mb: 2, pb: 1, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.2)' }}>
                                         {isGuest ? t('orderConfirm.guestSection') : t('customer.profile.personalData')}
                                     </Typography>
                                     <Grid container spacing={2}>
@@ -650,12 +650,12 @@ const OrderSuccess = () => {
                                             <>
                                                 <Grid size={{ xs: 12, sm: 6 }}>
                                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                        <PersonIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                        <PersonIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                         <Box>
                                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                                 {t('orderConfirm.fullName')}
                                                             </Typography>
-                                                            <Typography sx={{ color: '#FFFFFF', fontSize: '0.95rem' }}>
+                                                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.95rem' }}>
                                                                 {orderData.guestInfo?.username}
                                                             </Typography>
                                                         </Box>
@@ -663,12 +663,12 @@ const OrderSuccess = () => {
                                                 </Grid>
                                                 <Grid size={{ xs: 12, sm: 6 }}>
                                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                        <EmailIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                        <EmailIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                         <Box>
                                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                                 {t('orderConfirm.email')}
                                                             </Typography>
-                                                            <Typography sx={{ color: '#FFFFFF', fontSize: '0.95rem' }}>
+                                                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.95rem' }}>
                                                                 {orderData.guestInfo?.email}
                                                             </Typography>
                                                         </Box>
@@ -679,12 +679,12 @@ const OrderSuccess = () => {
                                             <>
                                                 <Grid size={{ xs: 12, sm: 6 }}>
                                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                        <PersonIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                        <PersonIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                         <Box>
                                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                                 {t('customer.profile.firstName')}
                                                             </Typography>
-                                                            <Typography sx={{ color: '#FFFFFF', fontSize: '0.95rem' }}>
+                                                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.95rem' }}>
                                                                 {orderData.customerInfo?.firstName} {orderData.customerInfo?.lastName}
                                                             </Typography>
                                                         </Box>
@@ -692,12 +692,12 @@ const OrderSuccess = () => {
                                                 </Grid>
                                                 <Grid size={{ xs: 12, sm: 6 }}>
                                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                        <EmailIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                        <EmailIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                         <Box>
                                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontWeight: 600 }}>
                                                                 {t('customer.profile.email')}
                                                             </Typography>
-                                                            <Typography sx={{ color: '#FFFFFF', fontSize: '0.95rem' }}>
+                                                            <Typography sx={{ color: 'var(--brand-text)', fontSize: '0.95rem' }}>
                                                                 {orderData.customerInfo?.email}
                                                             </Typography>
                                                         </Box>

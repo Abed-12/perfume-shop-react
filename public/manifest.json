@@ -1,6 +1,6 @@
 {
   "short_name": "Perfume Shop",
-  "name": "Perfume Shop App",
+  "name": "Perfume Shop",
   "description": "Luxury perfumes with lasting scents",
   "icons": [
     {
@@ -11,6 +11,6 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#050507",
-  "background_color": "#050507"
+  "theme_color": "#000000",
+  "background_color": "#000000"
 }

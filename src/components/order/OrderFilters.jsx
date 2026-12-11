@@ -7,20 +7,20 @@ import FilterListIcon from '@mui/icons-material/FilterList';
 
 const selectSx = {
     borderRadius: '10px',
-    backgroundColor: '#fff',
-    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(212,175,55,0.3)' },
-    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37' },
-    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37', borderWidth: '2px' },
+    backgroundColor: 'var(--brand-light-background)',
+    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)' },
+    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
 };
 
 const menuProps = {
     PaperProps: {
         sx: {
             '& .MuiMenuItem-root': {
-                '&:hover': { backgroundColor: 'rgba(212,175,55,0.15)' },
+                '&:hover': { backgroundColor: 'rgba(var(--brand-primary-rgb),0.15)' },
                 '&.Mui-selected': {
-                    backgroundColor: 'rgba(212,175,55,0.25)',
-                    color: '#D4AF37',
+                    backgroundColor: 'rgba(var(--brand-primary-rgb),0.25)',
+                    color: 'var(--brand-primary)',
                 },
             },
         },

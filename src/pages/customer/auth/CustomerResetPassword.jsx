@@ -109,7 +109,7 @@ const CustomerResetPassword = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -122,7 +122,7 @@ const CustomerResetPassword = () => {
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%)',
+                    backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(var(--brand-primary-rgb), 0.15) 0%, transparent 50%)',
                     pointerEvents: 'none'
                 }
             }}
@@ -136,9 +136,9 @@ const CustomerResetPassword = () => {
                             sx={{
                                 p: { xs: 2, sm: 2 },
                                 borderRadius: 4,
-                                border: '2px solid #D4AF37',
-                                boxShadow: '0 8px 32px 0 rgba(212, 175, 55, 0.3)',
-                                background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                border: '2px solid var(--brand-primary)',
+                                boxShadow: '0 8px 32px 0 rgba(var(--brand-primary-rgb), 0.3)',
+                                background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                             }}
                         >
                             {/* ===== Header ===== */}
@@ -149,11 +149,11 @@ const CustomerResetPassword = () => {
                                             width: { xs: 60, sm: 80 },
                                             height: { xs: 60, sm: 80 },
                                             margin: '0 auto 20px',
-                                            background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-                                            boxShadow: '0 8px 24px rgba(212, 175, 55, 0.4)',
+                                            background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+                                            boxShadow: '0 8px 24px rgba(var(--brand-primary-rgb), 0.4)',
                                         }}
                                     >
-                                        <VpnKeyIcon sx={{ fontSize: { xs: 30, sm: 40 }, color: '#000000' }} />
+                                        <VpnKeyIcon sx={{ fontSize: { xs: 30, sm: 40 }, color: 'var(--brand-primary-contrast)' }} />
                                     </Avatar>
                                 </Slide>
 
@@ -161,7 +161,7 @@ const CustomerResetPassword = () => {
                                     variant="h4"
                                     sx={{
                                         fontWeight: 700,
-                                        color: '#D4AF37',
+                                        color: 'var(--brand-primary)',
                                         mb: 1,
                                         fontSize: { xs: '1.75rem', sm: '2.125rem' }
                                     }}
@@ -172,7 +172,7 @@ const CustomerResetPassword = () => {
                                 <Typography
                                     variant="body1"
                                     sx={{ 
-                                        color: '#FFFFFF',
+                                        color: 'var(--brand-text)',
                                         opacity: 0.9,
                                         fontSize: { xs: '0.9rem', sm: '1rem' }
                                     }}
@@ -187,7 +187,7 @@ const CustomerResetPassword = () => {
                                 <Typography
                                     variant="body1"
                                     sx={{
-                                        color: '#FFFFFF',
+                                        color: 'var(--brand-text)',
                                         fontWeight: 600,
                                         m: 1,
                                         fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -209,10 +209,10 @@ const CustomerResetPassword = () => {
                                             borderRadius: 2,
                                             backgroundColor: 'rgba(255, 255, 255, 0.05)',
                                             '& input': {
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                             },
                                             '& fieldset': {
-                                                borderColor: 'rgba(212, 175, 55, 0.3)',
+                                                borderColor: 'rgba(var(--brand-primary-rgb), 0.3)',
                                             },
                                             '&.Mui-disabled': {
                                                 '& input': {
@@ -226,7 +226,7 @@ const CustomerResetPassword = () => {
                                     InputProps={{
                                         startAdornment: (
                                             <InputAdornment  position="start" >
-                                                <VpnKeyIcon sx={{ mr: isRTL ? 2 : 0, color: '#D4AF37'}} />
+                                                <VpnKeyIcon sx={{ mr: isRTL ? 2 : 0, color: 'var(--brand-primary)'}} />
                                             </InputAdornment>
                                         )
                                     }}
@@ -236,7 +236,7 @@ const CustomerResetPassword = () => {
                                 <Typography
                                     variant="body1"
                                     sx={{
-                                        color: '#FFFFFF',
+                                        color: 'var(--brand-text)',
                                         fontWeight: 600,
                                         m: 1,
                                         fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -258,16 +258,16 @@ const CustomerResetPassword = () => {
                                             borderRadius: 2,
                                             backgroundColor: 'rgba(255, 255, 255, 0.05)',
                                             '& input': {
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                             },
                                             '& fieldset': {
-                                                borderColor: 'rgba(212, 175, 55, 0.3)',
+                                                borderColor: 'rgba(var(--brand-primary-rgb), 0.3)',
                                             },
                                             '&:hover fieldset': {
-                                                borderColor: '#D4AF37',
+                                                borderColor: 'var(--brand-primary)',
                                             },
                                             '&.Mui-focused fieldset': {
-                                                borderColor: '#D4AF37',
+                                                borderColor: 'var(--brand-primary)',
                                             }
                                         },
                                     }}
@@ -275,14 +275,14 @@ const CustomerResetPassword = () => {
                                     InputProps={{
                                         startAdornment: (
                                             <InputAdornment position="start">
-                                                <LockIcon sx={{ mr: isRTL ? 2 : 0, color: '#D4AF37' }} />
+                                                <LockIcon sx={{ mr: isRTL ? 2 : 0, color: 'var(--brand-primary)' }} />
                                             </InputAdornment>
                                         ),
                                         endAdornment: (
                                             <InputAdornment position="end">
                                                 <IconButton
                                                     onClick={() => setShowPassword(!showPassword)}
-                                                    sx={{ color: '#D4AF37' }}
+                                                    sx={{ color: 'var(--brand-primary)' }}
                                                 >
                                                     {showPassword ? <VisibilityOff /> : <Visibility />}
                                                 </IconButton>
@@ -294,7 +294,7 @@ const CustomerResetPassword = () => {
                                 {/* Confirm Password */}
                                 <Typography 
                                     sx={{ 
-                                        color: '#FFFFFF', 
+                                        color: 'var(--brand-text)', 
                                         fontWeight: 600,
                                         m: 1,
                                         fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -316,16 +316,16 @@ const CustomerResetPassword = () => {
                                             borderRadius: 2,
                                             backgroundColor: 'rgba(255, 255, 255, 0.05)',
                                             '& input': {
-                                                color: '#FFFFFF',
+                                                color: 'var(--brand-text)',
                                             },
                                             '& fieldset': {
-                                                borderColor: 'rgba(212, 175, 55, 0.3)',
+                                                borderColor: 'rgba(var(--brand-primary-rgb), 0.3)',
                                             },
                                             '&:hover fieldset': {
-                                                borderColor: '#D4AF37',
+                                                borderColor: 'var(--brand-primary)',
                                             },
                                             '&.Mui-focused fieldset': {
-                                                borderColor: '#D4AF37',
+                                                borderColor: 'var(--brand-primary)',
                                             }
                                         },
                                     }}
@@ -333,14 +333,14 @@ const CustomerResetPassword = () => {
                                     InputProps={{
                                         startAdornment: (
                                             <InputAdornment position="start">
-                                                <LockIcon sx={{ ml: isRTL ? 2 : 0, color: '#D4AF37' }} />
+                                                <LockIcon sx={{ ml: isRTL ? 2 : 0, color: 'var(--brand-primary)' }} />
                                             </InputAdornment>
                                         ),
                                         endAdornment: (
                                             <InputAdornment position="end">
                                                 <IconButton
                                                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                                    sx={{ color: '#D4AF37' }}
+                                                    sx={{ color: 'var(--brand-primary)' }}
                                                 >
                                                     {showConfirmPassword ? <VisibilityOff /> : <Visibility />}
                                                 </IconButton>
@@ -361,27 +361,27 @@ const CustomerResetPassword = () => {
                                         fontSize: '1rem',
                                         fontWeight: 600,
                                         textTransform: 'none',
-                                        background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-                                        color: '#000000',
-                                        boxShadow: '0 4px 15px rgba(212, 175, 55, 0.4)',
+                                        background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+                                        color: 'var(--brand-primary-contrast)',
+                                        boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb), 0.4)',
                                         transition: 'all 0.3s ease',
                                         '&:hover': {
-                                            background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
-                                            boxShadow: '0 6px 20px rgba(212, 175, 55, 0.5)',
+                                            background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
+                                            boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb), 0.5)',
                                             transform: 'translateY(-2px)',
                                         },
                                         '&:active': {
                                             transform: 'translateY(0)',
                                         },
                                         '&.Mui-disabled': {
-                                            background: 'rgba(212, 175, 55, 0.3)',
+                                            background: 'rgba(var(--brand-primary-rgb), 0.3)',
                                             color: 'rgba(0, 0, 0, 0.5)',
                                         },
                                     }}
                                 >
                                     {isLoading ? (
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                            <CircularProgress size={20} sx={{ color: '#000000' }} />
+                                            <CircularProgress size={20} sx={{ color: 'var(--brand-primary-contrast)' }} />
                                             <span>{t('auth.resetPassword.resetting')}</span>
                                         </Box>
                                     ) : (
@@ -393,17 +393,17 @@ const CustomerResetPassword = () => {
                                 {/* Login Redirect */}
                                 <Typography
                                     variant="body2"
-                                    sx={{ color: "#FFFFFF", opacity: 0.8, mt: 2, textAlign: 'center' }}
+                                    sx={{ color: "var(--brand-text)", opacity: 0.8, mt: 2, textAlign: 'center' }}
                                 >
                                     {t("auth.resetPassword.rememberPassword")}{" "}
                                     <Link
                                         href="/login"
                                         underline="hover"
                                         sx={{
-                                            color: "#D4AF37",
+                                            color: "var(--brand-primary)",
                                             fontWeight: 700,
                                             "&:hover": {
-                                                color: "#F4D03F",
+                                                color: "var(--brand-secondary)",
                                             },
                                         }}
                                     >

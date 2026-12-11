@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useParams, useLocation } from 'react-router-dom';
+import { useNavigate, useParams, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
     useGetGuestOrderDetailsQuery,
@@ -50,22 +50,22 @@ const statusConfig = {
 
 const DetailsSkeleton = () => (
     <Paper elevation={0} sx={{
-        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-        border: '2px solid #D4AF37',
+        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+        border: '2px solid var(--brand-primary)',
         borderRadius: { xs: '14px', md: '20px' },
         overflow: 'hidden',
     }}>
         <Box sx={{ p: 3 }}>
-            <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(212,175,55,0.1)', borderRadius: '10px', mb: 2 }} />
+            <Skeleton variant="rounded" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)', borderRadius: '10px', mb: 2 }} />
             <Grid container spacing={3}>
                 <Grid size={{ xs: 12, md: 6 }}>
                     {[...Array(5)].map((_, i) => (
-                        <Skeleton key={i} variant="rounded" height={50} sx={{ bgcolor: 'rgba(212,175,55,0.07)', borderRadius: '10px', mb: 1.5 }} />
+                        <Skeleton key={i} variant="rounded" height={50} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.07)', borderRadius: '10px', mb: 1.5 }} />
                     ))}
                 </Grid>
                 <Grid size={{ xs: 12, md: 6 }}>
                     {[...Array(5)].map((_, i) => (
-                        <Skeleton key={i} variant="rounded" height={50} sx={{ bgcolor: 'rgba(212,175,55,0.07)', borderRadius: '10px', mb: 1.5 }} />
+                        <Skeleton key={i} variant="rounded" height={50} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.07)', borderRadius: '10px', mb: 1.5 }} />
                     ))}
                 </Grid>
             </Grid>
@@ -77,9 +77,9 @@ const InfoBlock = ({ icon, label, children }) => (
     <Box sx={{
         display: 'flex', alignItems: 'flex-start', gap: 1.5,
         py: 1.2,
-        borderBottom: '1px solid rgba(212,175,55,0.07)',
+        borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.07)',
     }}>
-        <Box sx={{ color: '#D4AF37', mt: 0.15, flexShrink: 0, opacity: 0.8, '& svg': { fontSize: '17px' } }}>
+        <Box sx={{ color: 'var(--brand-primary)', mt: 0.15, flexShrink: 0, opacity: 0.8, '& svg': { fontSize: '17px' } }}>
             {icon}
         </Box>
         <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -94,10 +94,10 @@ const InfoBlock = ({ icon, label, children }) => (
 const SectionTitle = ({ children, sx }) => (
     <Box sx={{
         display: 'flex', alignItems: 'center', gap: 1.5, my: 2,
-        '&::after': { content: '""', flex: 1, height: '1px', background: 'rgba(212,175,55,0.18)' },
+        '&::after': { content: '""', flex: 1, height: '1px', background: 'rgba(var(--brand-primary-rgb),0.18)' },
         ...sx,
     }}>
-        <Typography sx={{ fontSize: '0.85rem', fontWeight: 700, color: '#D4AF37', whiteSpace: 'nowrap' }}>
+        <Typography sx={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--brand-primary)', whiteSpace: 'nowrap' }}>
             {children}
         </Typography>
     </Box>
@@ -108,17 +108,17 @@ const fieldSx = () => ({
         borderRadius: 2,
         backgroundColor: 'rgba(255,255,255,0.05)',
         '& input, & textarea': {
-            color: '#FFFFFF',
+            color: 'var(--brand-text)',
             py: 1.5,
         },
         '& fieldset': {
-            borderColor: 'rgba(212,175,55,0.3)',
+            borderColor: 'rgba(var(--brand-primary-rgb),0.3)',
         },
         '&:hover fieldset': {
-            borderColor: '#D4AF37',
+            borderColor: 'var(--brand-primary)',
         },
         '&.Mui-focused fieldset': {
-            borderColor: '#D4AF37',
+            borderColor: 'var(--brand-primary)',
         },
     },
 });
@@ -126,19 +126,20 @@ const fieldSx = () => ({
 const AdminOrderDetails = () => {
     const { orderNumber } = useParams();
     const location = useLocation();
+    const [searchParams] = useSearchParams();
     const { t, i18n } = useTranslation();
     const isRTL = i18n.language === 'ar';
     const navigate = useNavigate();
 
     const isGuest = orderNumber?.startsWith('GST-');
-    const email = location.state?.email;
+    const email = location.state?.email || searchParams.get('email') || '';
     const fromTab = location.state?.tab || 'guest';
 
     const [itemsExpanded, setItemsExpanded] = useState(true);
 
     const { data: guestResponse, isLoading: isGuestLoading } = useGetGuestOrderDetailsQuery(
         { orderNumber, email },
-        { skip: !isGuest }
+        { skip: !isGuest || !email }
     );
 
     const { data: customerResponse, isLoading: isCustomerLoading } = useGetCustomerOrderDetailsQuery(
@@ -236,7 +237,7 @@ const AdminOrderDetails = () => {
 
     if (isLoading) {
         return (
-            <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)', py: 4, px: 2 }}>
+            <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)', py: 4, px: 2 }}>
                 <Container maxWidth="lg"><DetailsSkeleton /></Container>
             </Box>
         );
@@ -244,9 +245,9 @@ const AdminOrderDetails = () => {
 
     if (!order) {
         return (
-            <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)', py: 4, px: 2 }}>
+            <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)', py: 4, px: 2 }}>
                 <Container maxWidth="lg">
-                    <Paper elevation={0} sx={{ p: 4, textAlign: 'center', background: 'linear-gradient(145deg, #000 0%, #1a1a1a 100%)', border: '2px solid #D4AF37', borderRadius: '20px' }}>
+                    <Paper elevation={0} sx={{ p: 4, textAlign: 'center', background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)', border: '2px solid var(--brand-primary)', borderRadius: '20px' }}>
                         <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '1.1rem' }}>
                             {t('admin.order.detail.notFound')}
                         </Typography>
@@ -264,7 +265,7 @@ const AdminOrderDetails = () => {
     return (
         <Box sx={{
             minHeight: '100vh',
-            background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+            background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
             py: { xs: 2, sm: 3, md: 4 },
             px: { xs: 1, sm: 2 },
         }}>
@@ -278,9 +279,9 @@ const AdminOrderDetails = () => {
                                     onClick={() => navigate(`/admin-panel/orders?tab=${fromTab}`)}
                                     size="small"
                                     sx={{
-                                        color: '#000',
+                                        color: 'var(--brand-on-light)',
                                         '&:hover svg': {
-                                            color: '#D4AF37',
+                                            color: 'var(--brand-primary)',
                                             transform: isRTL ? 'scale(1.2) rotate(10deg)' : 'scale(1.2) rotate(-10deg)',
                                         },
                                     }}
@@ -292,16 +293,16 @@ const AdminOrderDetails = () => {
                                 </IconButton>
                                 <Box>
                                     <Typography variant="h5" sx={{
-                                        fontWeight: 800, color: '#000', lineHeight: 1.1,
+                                        fontWeight: 800, color: 'var(--brand-on-light)', lineHeight: 1.1,
                                         fontSize: { xs: '1rem', sm: '1.2rem', md: '1.5rem' },
                                     }}>
                                         {t('admin.order.detail.title')}{' '}
-                                        <span style={{ color: '#D4AF37' }}>{order.orderNumber}</span>
+                                        <span style={{ color: 'var(--brand-primary)' }}>{order.orderNumber}</span>
                                     </Typography>
                                     <Box sx={{
                                         width: { xs: '100%', sm: 400 },
                                         height: 3,
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: 1,
                                     }} />
                                 </Box>
@@ -311,18 +312,18 @@ const AdminOrderDetails = () => {
                         {/* Main Card */}
                         <Slide direction="up" in timeout={1000}>
                             <Paper elevation={0} sx={{
-                                background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                                border: { xs: '1.5px solid #D4AF37', md: '2px solid #D4AF37' },
+                                background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                                border: { xs: '1.5px solid var(--brand-primary)', md: '2px solid var(--brand-primary)' },
                                 borderRadius: { xs: '14px', md: '20px' },
                                 overflow: 'hidden',
-                                boxShadow: '0 20px 60px rgba(0,0,0,0.18), 0 0 40px rgba(212,175,55,0.05)',
+                                boxShadow: '0 20px 60px rgba(0,0,0,0.18), 0 0 40px rgba(var(--brand-primary-rgb),0.05)',
                             }}>
 
                                 {/* Card Header */}
                                 <Box sx={{
                                     p: { xs: 2, sm: 3 },
-                                    borderBottom: '1px solid rgba(212,175,55,0.18)',
-                                    background: 'rgba(212,175,55,0.025)',
+                                    borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.18)',
+                                    background: 'rgba(var(--brand-primary-rgb),0.025)',
                                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                     flexWrap: 'wrap', gap: 2,
                                 }}>
@@ -336,7 +337,7 @@ const AdminOrderDetails = () => {
                                             {st.icon}
                                         </Box>
                                         <Box>
-                                            <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1rem' }}>
+                                            <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem' }}>
                                                 {order.orderNumber}
                                             </Typography>
                                             <Chip
@@ -484,13 +485,13 @@ const AdminOrderDetails = () => {
                                         sx={{
                                             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                             cursor: showCollapseArrow ? 'pointer' : 'default',
-                                            mb: 2, pb: 1, borderBottom: '1px solid rgba(212,175,55,0.15)',
+                                            mb: 2, pb: 1, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.15)',
                                         }}
                                     >
                                         <SectionTitle sx={{ mb: 0, pb: 0, borderBottom: 'none' }}>{t('admin.order.detail.items')}</SectionTitle>
                                         {showCollapseArrow && (
                                             <ExpandMoreIcon sx={{
-                                                color: '#D4AF37',
+                                                color: 'var(--brand-primary)',
                                                 transition: 'transform 0.3s ease',
                                                 transform: itemsExpanded ? 'rotate(0deg)' : 'rotate(-90deg)',
                                                 mb: -2
@@ -508,16 +509,16 @@ const AdminOrderDetails = () => {
                                             <Box key={item.itemId} sx={{
                                                 display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2 },
                                                 p: { xs: 1.5, sm: 2 },
-                                                background: 'rgba(212,175,55,0.03)',
-                                                border: '1px solid rgba(212,175,55,0.12)',
+                                                background: 'rgba(var(--brand-primary-rgb),0.03)',
+                                                border: '1px solid rgba(var(--brand-primary-rgb),0.12)',
                                                 borderRadius: '14px',
                                                 transition: 'all 0.4s cubic-bezier(0.4,0,0.2,1)',
                                                 transitionDelay: itemsExpanded ? `${index * 0.08}s` : '0s',
                                                 transform: itemsExpanded ? 'translateY(0)' : 'translateY(-12px)',
                                                 opacity: itemsExpanded ? 1 : 0,
                                                 '&:hover': {
-                                                    background: 'rgba(212,175,55,0.06)',
-                                                    borderColor: 'rgba(212,175,55,0.25)',
+                                                    background: 'rgba(var(--brand-primary-rgb),0.06)',
+                                                    borderColor: 'rgba(var(--brand-primary-rgb),0.25)',
                                                 },
                                             }}>
                                                 <Box
@@ -528,14 +529,14 @@ const AdminOrderDetails = () => {
                                                         width: { xs: 60, sm: 75 },
                                                         height: { xs: 60, sm: 75 },
                                                         borderRadius: '10px',
-                                                        border: '1.5px solid rgba(212,175,55,0.3)',
+                                                        border: '1.5px solid rgba(var(--brand-primary-rgb),0.3)',
                                                         objectFit: 'contain',
                                                         backgroundColor: '#fafafa',
                                                         flexShrink: 0,
                                                     }}
                                                 />
                                                 <Box sx={{ flex: 1, minWidth: 0 }}>
-                                                    <Typography sx={{ color: '#fff', fontWeight: 600, fontSize: { xs: '0.88rem', sm: '0.95rem' } }}>
+                                                    <Typography sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: { xs: '0.88rem', sm: '0.95rem' } }}>
                                                         {displayItemName(item)}
                                                     </Typography>
                                                     {item.brand && (
@@ -548,9 +549,9 @@ const AdminOrderDetails = () => {
                                                             label={t(`perfumeDetails.enums.sizes.${item.size}`, { defaultValue: SIZE_LABELS[item.size] || item.size })}
                                                             size="small"
                                                             sx={{
-                                                                background: 'rgba(212,175,55,0.1)',
-                                                                border: '1px solid rgba(212,175,55,0.25)',
-                                                                color: '#D4AF37',
+                                                                background: 'rgba(var(--brand-primary-rgb),0.1)',
+                                                                border: '1px solid rgba(var(--brand-primary-rgb),0.25)',
+                                                                color: 'var(--brand-primary)',
                                                                 fontSize: '0.68rem', fontWeight: 700, height: 22,
                                                             }}
                                                         />
@@ -566,7 +567,7 @@ const AdminOrderDetails = () => {
                                                     </Box>
                                                 </Box>
                                                 <Box sx={{ textAlign: 'right', flexShrink: 0 }}>
-                                                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: { xs: '0.88rem', sm: '0.95rem' } }}>
+                                                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: { xs: '0.88rem', sm: '0.95rem' } }}>
                                                         {formattedNumber(item.subtotal)} {t('admin.order.table.currency')}
                                                     </Typography>
                                                     <Typography sx={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.72rem', mt: 0.3 }}>
@@ -578,7 +579,7 @@ const AdminOrderDetails = () => {
                                     </Box>
 
                                     {/* Pricing */}
-                                    <Divider sx={{ borderColor: 'rgba(212,175,55,0.15)', my: 3 }} />
+                                    <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.15)', my: 3 }} />
                                     <Box sx={{ maxWidth: 350, ml: 'auto' }}>
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1.2 }}>
                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.88rem' }}>
@@ -606,12 +607,12 @@ const AdminOrderDetails = () => {
                                                 {formattedNumber(order.pricing?.shippingFee)} {t('admin.order.table.currency')}
                                             </Typography>
                                         </Box>
-                                        <Divider sx={{ borderColor: 'rgba(212,175,55,0.2)', mb: 1.5 }} />
+                                        <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.2)', mb: 1.5 }} />
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                                            <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.05rem' }}>
+                                            <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.05rem' }}>
                                                 {t('admin.order.detail.total')}
                                             </Typography>
-                                            <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.05rem' }}>
+                                            <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.05rem' }}>
                                                 {formattedNumber(order.pricing?.totalPrice)} {t('admin.order.table.currency')}
                                             </Typography>
                                         </Box>
@@ -626,7 +627,7 @@ const AdminOrderDetails = () => {
                                             flexWrap: 'wrap',
                                             mt: 3,
                                             pt: 3,
-                                            borderTop: '1px solid rgba(212,175,55,0.15)',
+                                            borderTop: '1px solid rgba(var(--brand-primary-rgb),0.15)',
                                         }}>
                                             {forwardTransition && (
                                                 <Button
@@ -646,7 +647,7 @@ const AdminOrderDetails = () => {
                                                         transition: 'all 0.3s ease',
                                                         '&:hover': {
                                                             background: forwardColor.main,
-                                                            color: '#000',
+                                                            color: 'var(--brand-primary-contrast)',
                                                             transform: 'translateY(-2px)',
                                                             boxShadow: `0 6px 16px ${forwardColor.shadow}`,
                                                         },
@@ -676,7 +677,7 @@ const AdminOrderDetails = () => {
                                                         transition: 'all 0.3s ease',
                                                         '&:hover': {
                                                             background: '#f44336',
-                                                            color: '#FFFFFF',
+                                                            color: 'var(--brand-text)',
                                                             transform: 'translateY(-2px)',
                                                             boxShadow: '0 6px 16px rgba(244,67,54,0.4)',
                                                         },
@@ -734,7 +735,7 @@ const AdminOrderDetails = () => {
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start" sx={{ alignSelf: 'flex-start', mt: 1.5, ml: isRTL ? 1 : 0 }}>
-                                <NoteIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                <NoteIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                             </InputAdornment>
                         ),
                     }}

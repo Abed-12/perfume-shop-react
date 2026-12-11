@@ -23,15 +23,15 @@ const goldBtnSx = {
     fontWeight: 700,
     textTransform: 'none',
     fontSize: { xs: '0.75rem', sm: '0.85rem', md: '0.95rem' },
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 4px 15px rgba(212,175,55,0.3)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.3)',
     transition: 'all 0.3s',
     whiteSpace: 'nowrap',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.4)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.4)',
     },
 };
 
@@ -132,7 +132,7 @@ const AdminPerfumes = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 },
             }}
@@ -162,12 +162,12 @@ const AdminPerfumes = () => {
                                             mx: 1,
                                         }}
                                     >
-                                        {t('admin.perfume.title')} <span style={{ color: '#D4AF37' }}>{t('admin.perfume.titleHighlight')}</span>
+                                        {t('admin.perfume.title')} <span style={{ color: 'var(--brand-primary)' }}>{t('admin.perfume.titleHighlight')}</span>
                                     </Typography>
                                     <Box sx={{
                                         width: { xs: '100%', sm: isRTL ? 160 : 350 },
                                         height: 3,
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: 1
                                     }} />
                                 </Box>

@@ -43,8 +43,8 @@ const bellAnimations = {
         '100%': { transform: 'rotate(0deg)' },
     },
     '@keyframes pulseGlow': {
-        '0%, 100%': { boxShadow: '0 0 4px rgba(212,175,55,0.3)' },
-        '50%': { boxShadow: '0 0 16px rgba(212,175,55,0.6)' },
+        '0%, 100%': { boxShadow: '0 0 4px rgba(var(--brand-primary-rgb),0.3)' },
+        '50%': { boxShadow: '0 0 16px rgba(var(--brand-primary-rgb),0.6)' },
     },
     '@keyframes glowPulse': {
         '0%, 100%': { boxShadow: '0 0 4px rgba(231,76,60,0.4)' },
@@ -210,24 +210,24 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
     };
 
     const bellBtnSx = {
-        color: open ? '#D4AF37' : '#FFFFFF',
+        color: open ? 'var(--brand-primary)' : 'var(--brand-text)',
         borderRadius: '22px',
         transition: 'all 0.3s ease',
-        background: open ? 'rgba(212, 175, 55, 0.15)' : 'rgba(255, 255, 255, 0.05)',
+        background: open ? 'rgba(var(--brand-primary-rgb), 0.15)' : 'rgba(255, 255, 255, 0.05)',
         border: '1px solid',
-        borderColor: open ? '#D4AF37' : 'transparent',
+        borderColor: open ? 'var(--brand-primary)' : 'transparent',
         px: 0.75,
         py: 0.6,
         transform: open ? 'translateY(-2px)' : 'translateY(0)',
-        boxShadow: open ? '0 4px 12px rgba(212, 175, 55, 0.3)' : 'none',
+        boxShadow: open ? '0 4px 12px rgba(var(--brand-primary-rgb), 0.3)' : 'none',
         animation: hasUnread ? 'pulseGlow 2s ease-in-out infinite' : 'none',
         ...bellAnimations,
         '&:hover': {
-            backgroundColor: 'rgba(212, 175, 55, 0.15)',
-            borderColor: '#D4AF37',
+            backgroundColor: 'rgba(var(--brand-primary-rgb), 0.15)',
+            borderColor: 'var(--brand-primary)',
             transform: 'translateY(-2px)',
-            boxShadow: '0 4px 12px rgba(212, 175, 55, 0.3)',
-            color: '#D4AF37',
+            boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.3)',
+            color: 'var(--brand-primary)',
         },
     };
 
@@ -265,11 +265,13 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                 )}
             </Box>
 
+            {open && (
             <Popover
                 open={open}
                 anchorEl={anchorEl}
                 onClose={handleClose}
                 disableScrollLock
+                transitionDuration={0}
                 anchorOrigin={{ vertical: 'bottom', horizontal: isRTL ? 'left' : 'right' }}
                 transformOrigin={{ vertical: 'top', horizontal: isRTL ? 'left' : 'right' }}
                 slotProps={{
@@ -279,9 +281,9 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                             width: { xs: 340, sm: 420 },
                             maxHeight: 'calc(100vh - 100px)',
                             borderRadius: 4,
-                            border: '1px solid rgba(212,175,55,0.25)',
-                            background: 'linear-gradient(180deg, #111111 0%, #0a0a0a 50%, #111111 100%)',
-                            boxShadow: '0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(212,175,55,0.1), inset 0 1px 0 rgba(212,175,55,0.1)',
+                            border: '1px solid rgba(var(--brand-primary-rgb),0.25)',
+                            background: 'linear-gradient(180deg, var(--brand-background) 0%, var(--brand-background) 50%, var(--brand-background) 100%)',
+                            boxShadow: '0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(var(--brand-primary-rgb),0.1), inset 0 1px 0 rgba(var(--brand-primary-rgb),0.1)',
                             overflow: 'hidden',
                             direction: i18n.language === 'ar' ? 'rtl' : 'ltr',
                             ...bellAnimations,
@@ -296,8 +298,8 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    borderBottom: '1px solid rgba(212,175,55,0.15)',
-                    background: 'linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.02) 100%)',
+                    borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.15)',
+                    background: 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.08) 0%, rgba(var(--brand-primary-rgb),0.02) 100%)',
                     position: 'relative',
                     '&::after': {
                         content: '""',
@@ -306,7 +308,7 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                         left: '10%',
                         right: '10%',
                         height: '1px',
-                        background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent)',
+                        background: 'linear-gradient(90deg, transparent, rgba(var(--brand-primary-rgb),0.4), transparent)',
                     },
                 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -314,17 +316,17 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                             width: 32,
                             height: 32,
                             borderRadius: '10px',
-                            background: 'linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.05))',
-                            border: '1px solid rgba(212,175,55,0.2)',
+                            background: 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.2), rgba(var(--brand-primary-rgb),0.05))',
+                            border: '1px solid rgba(var(--brand-primary-rgb),0.2)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                         }}>
-                            <NotificationsNoneIcon sx={{ color: '#D4AF37', fontSize: 18 }} />
+                            <NotificationsNoneIcon sx={{ color: 'var(--brand-primary)', fontSize: 18 }} />
                         </Box>
                         <Box>
                             <Typography sx={{
-                                color: '#D4AF37',
+                                color: 'var(--brand-primary)',
                                 fontWeight: 700,
                                 fontSize: '1rem',
                                 fontFamily: isRTL ? "'Noto Sans Arabic', sans-serif" : "'Montserrat', sans-serif",
@@ -399,7 +401,7 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                 <Box sx={{ overflowY: 'auto', maxHeight: 420, px: 0.5 }}>
                     {notifLoading ? (
                         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8, gap: 2 }}>
-                            <CircularProgress size={36} sx={{ color: '#D4AF37' }} />
+                            <CircularProgress size={36} sx={{ color: 'var(--brand-primary)' }} />
                             <Typography sx={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.85rem' }}>
                                 {t('common.loading')}
                             </Typography>
@@ -416,8 +418,8 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                                 width: 72,
                                 height: 72,
         borderRadius: '22px',
-                                background: 'linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02))',
-                                border: '1px solid rgba(212,175,55,0.1)',
+                                background: 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.08), rgba(var(--brand-primary-rgb),0.02))',
+                                border: '1px solid rgba(var(--brand-primary-rgb),0.1)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -425,7 +427,7 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                                 animation: 'emptyFloat 3s ease-in-out infinite',
                                 ...bellAnimations,
                             }}>
-                                <NotificationsOffOutlinedIcon sx={{ fontSize: 32, color: 'rgba(212,175,55,0.3)' }} />
+                                <NotificationsOffOutlinedIcon sx={{ fontSize: 32, color: 'rgba(var(--brand-primary-rgb),0.3)' }} />
                             </Box>
                             <Typography sx={{
                                 color: 'rgba(255,255,255,0.4)',
@@ -456,16 +458,16 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                                         borderRadius: 2.5,
                                         transition: 'all 0.25s ease',
                                         background: !notif.seen
-                                            ? 'linear-gradient(135deg, rgba(212,175,55,0.06) 0%, rgba(212,175,55,0.02) 100%)'
+                                            ? 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.06) 0%, rgba(var(--brand-primary-rgb),0.02) 100%)'
                                             : 'transparent',
                                         border: '1px solid',
-                                        borderColor: !notif.seen ? 'rgba(212,175,55,0.1)' : 'transparent',
+                                        borderColor: !notif.seen ? 'rgba(var(--brand-primary-rgb),0.1)' : 'transparent',
                                         cursor: 'pointer',
                                         animation: `rowSlideIn 0.3s ease ${index * 0.05}s both`,
                                         ...bellAnimations,
                                         '&:hover': {
-                                            background: 'linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(212,175,55,0.04) 100%)',
-                                            borderColor: 'rgba(212,175,55,0.2)',
+                                            background: 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.1) 0%, rgba(var(--brand-primary-rgb),0.04) 100%)',
+                                            borderColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                             transform: 'translateX(4px)',
                                         },
                                     }}
@@ -476,15 +478,15 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                                         height: 36,
                                         borderRadius: '12px',
                                         background: !notif.seen
-                                            ? 'linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.05))'
+                                            ? 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.2), rgba(var(--brand-primary-rgb),0.05))'
                                             : 'rgba(255,255,255,0.03)',
                                         border: '1px solid',
-                                        borderColor: !notif.seen ? 'rgba(212,175,55,0.2)' : 'rgba(255,255,255,0.05)',
+                                        borderColor: !notif.seen ? 'rgba(var(--brand-primary-rgb),0.2)' : 'rgba(255,255,255,0.05)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         flexShrink: 0,
-                                        color: !notif.seen ? '#D4AF37' : 'rgba(255,255,255,0.25)',
+                                        color: !notif.seen ? 'var(--brand-primary)' : 'rgba(255,255,255,0.25)',
                                         transition: 'all 0.3s ease',
                                     }}>
                                         {getNotifIcon(notif)}
@@ -498,13 +500,13 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                                                     width: 6,
                                                     height: 6,
                                                     borderRadius: '50%',
-                                                    background: 'linear-gradient(135deg, #D4AF37, #F4D03F)',
-                                                    boxShadow: '0 0 6px rgba(212,175,55,0.5)',
+                                                    background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))',
+                                                    boxShadow: '0 0 6px rgba(var(--brand-primary-rgb),0.5)',
                                                     flexShrink: 0,
                                                 }} />
                                             )}
                                             <Typography sx={{
-                                                color: !notif.seen ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
+                                                color: !notif.seen ? 'var(--brand-text)' : 'rgba(255,255,255,0.5)',
                                                 fontSize: '0.85rem',
                                                 fontWeight: !notif.seen ? 600 : 400,
                                                 lineHeight: 1.4,
@@ -561,6 +563,7 @@ const NotificationBell = ({ isRTL, liveNotifications = [] }) => {
                     )}
                 </Box>
             </Popover>
+            )}
         </>
     );
 };

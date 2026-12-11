@@ -28,6 +28,9 @@ import $ from 'jquery';
 import 'jquery.ripples';
 
 import { selectIsAuthenticated, selectIsAdmin } from '../redux/slices/authSlice';
+import { useBranding } from '../branding/BrandingContext';
+import { defaultBranding } from '../branding/defaultBranding';
+import { withAlpha } from '../branding/applyBranding';
 
 /* Floating Rose, Petal, and Leaf images from existing project assets */
 const BLOOM_IMGS = [
@@ -254,7 +257,9 @@ const FloatingPetals = ({ items }) => {
 };
 
 /* Creates high-res procedural dark gold refraction texture for WebGL ripples */
-const createWaterTexture = (w, h) => {
+const createWaterTexture = (w, h, palette = {}) => {
+  const background = palette.background || defaultBranding.colors.background;
+  const primary = palette.primary || defaultBranding.colors.primary;
   if (typeof document === 'undefined' || !w || !h) return '';
   const k = Math.min(1, 1400 / Math.max(w, h));
   const cw = Math.max(2, Math.round(w * k));
@@ -269,7 +274,7 @@ const createWaterTexture = (w, h) => {
   lin.addColorStop(0, '#040405');
   lin.addColorStop(0.4, '#08080a');
   lin.addColorStop(0.8, '#0d0d12');
-  lin.addColorStop(1, '#050507');
+  lin.addColorStop(1, background);
   g.fillStyle = lin;
   g.fillRect(0, 0, cw, ch);
 
@@ -289,9 +294,9 @@ const createWaterTexture = (w, h) => {
     g.restore();
   };
 
-  glow(0.5, 0.3, 1000, 680, 'rgba(212, 175, 55, 0.28)', 0.65);
-  glow(0.8, 0.65, 850, 650, 'rgba(180, 130, 20, 0.22)', 0.6);
-  glow(0.2, 0.75, 750, 550, 'rgba(146, 64, 14, 0.25)', 0.6);
+  glow(0.5, 0.3, 1000, 680, withAlpha(primary, 0.28), 0.65);
+  glow(0.8, 0.65, 850, 650, withAlpha(primary, 0.18), 0.6);
+  glow(0.2, 0.75, 750, 550, withAlpha(primary, 0.22), 0.6);
   return c.toDataURL('image/png');
 };
 
@@ -299,6 +304,9 @@ const createWaterTexture = (w, h) => {
 const WaterLayer = forwardRef((_, ref) => {
   const hostRef = useRef(null);
   const apiRef = useRef(null);
+  const { branding } = useBranding();
+  const background = branding.colors?.background || defaultBranding.colors.background;
+  const primary = branding.colors?.primary || defaultBranding.colors.primary;
 
   useImperativeHandle(ref, () => ({
     node: hostRef.current,
@@ -324,7 +332,7 @@ const WaterLayer = forwardRef((_, ref) => {
         const ew = host.clientWidth || window.innerWidth;
         const eh = host.clientHeight || window.innerHeight;
         $el.ripples({
-          imageUrl: createWaterTexture(ew, eh),
+          imageUrl: createWaterTexture(ew, eh, { background, primary }),
           dropRadius: 25,
           perturbance: 0.038,
           resolution: ew < 768 ? 160 : 288,
@@ -365,7 +373,7 @@ const WaterLayer = forwardRef((_, ref) => {
         /* noop */
       }
     };
-  }, []);
+  }, [background, primary]);
 
   return (
     <div
@@ -478,7 +486,7 @@ const QuoteCarousel = ({ t }) => {
             fontWeight: 700,
             fontSize: { xs: '1.9rem', sm: '2.8rem', md: '3.6rem' },
             lineHeight: 1.5,
-            color: '#FFFFFF',
+            color: 'var(--brand-text)',
             textShadow: '0 6px 30px rgba(0,0,0,0.8)',
           }}
         >
@@ -539,7 +547,7 @@ const CraftStage = ({ t, isRTL }) => {
                 width: { xs: 250, md: 330 },
                 height: { xs: 250, md: 330 },
                 borderRadius: '50%',
-                background: 'conic-gradient(from 0deg, transparent 0%, rgba(244,208,63,0.35) 12%, transparent 26%, transparent 55%, rgba(212,175,55,0.28) 68%, transparent 82%)',
+                background: 'conic-gradient(from 0deg, transparent 0%, rgba(var(--brand-secondary-rgb),0.35) 12%, transparent 26%, transparent 55%, rgba(var(--brand-primary-rgb),0.28) 68%, transparent 82%)',
                 filter: 'blur(22px)',
                 animation: 'spinRing 9s linear infinite',
               }}
@@ -563,8 +571,8 @@ const CraftStage = ({ t, isRTL }) => {
                   width: p.s,
                   height: p.s,
                   borderRadius: '50%',
-                  background: 'radial-gradient(circle, #FFF6DC, #D4AF37)',
-                  boxShadow: '0 0 10px rgba(244,208,63,0.9)',
+                  background: 'radial-gradient(circle, var(--brand-text), var(--brand-primary))',
+                  boxShadow: '0 0 10px rgba(var(--brand-secondary-rgb),0.9)',
                   animation: 'floatSlow 5s ease-in-out infinite',
                   animationDuration: `${p.t}s`,
                   animationDelay: `${p.d}s`,
@@ -585,10 +593,10 @@ const CraftStage = ({ t, isRTL }) => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: 'linear-gradient(150deg, #23232c 0%, #0a0a0c 70%)',
-                  border: '1px solid rgba(212, 175, 55, 0.6)',
-                  boxShadow: '0 24px 70px rgba(0,0,0,0.75), 0 0 54px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255,246,220,0.25), inset 0 -8px 18px rgba(212,175,55,0.12)',
-                  color: '#F4D03F',
+                  background: 'linear-gradient(150deg, var(--brand-surface) 0%, var(--brand-background) 70%)',
+                  border: '1px solid rgba(var(--brand-primary-rgb), 0.6)',
+                  boxShadow: '0 24px 70px rgba(0,0,0,0.75), 0 0 54px rgba(var(--brand-primary-rgb), 0.35), inset 0 1px 0 rgba(255,246,220,0.25), inset 0 -8px 18px rgba(var(--brand-primary-rgb),0.12)',
+                  color: 'var(--brand-secondary)',
                   overflow: 'hidden',
                   '&::after': {
                     content: '""',
@@ -602,7 +610,7 @@ const CraftStage = ({ t, isRTL }) => {
                     animation: 'sheenMove 4.5s ease-in-out infinite',
                     pointerEvents: 'none',
                   },
-                  '& svg': { fontSize: { xs: 60, md: 74 }, filter: 'drop-shadow(0 4px 14px rgba(212,175,55,0.8))' },
+                  '& svg': { fontSize: { xs: 60, md: 74 }, filter: 'drop-shadow(0 4px 14px rgba(var(--brand-primary-rgb),0.8))' },
                 }}
               >
                 {[<Spa key="0" />, <HourglassEmpty key="1" />, <Handyman key="2" />][activeCraft]}
@@ -634,7 +642,7 @@ const CraftStage = ({ t, isRTL }) => {
                 fontSize: { xs: '2.1rem', md: '3.2rem' },
                 fontFamily: `'Playfair Display', 'Amiri', serif`,
                 letterSpacing: isRTL ? '0' : '0.01em',
-                filter: 'drop-shadow(0 4px 22px rgba(212,175,55,0.35))',
+                filter: 'drop-shadow(0 4px 22px rgba(var(--brand-primary-rgb),0.35))',
                 mb: 1.5,
                 mt: 3,
               }}
@@ -669,8 +677,8 @@ const CraftStage = ({ t, isRTL }) => {
                     style={{
                       transformOrigin: isRTL ? 'right center' : 'left center',
                       height: '100%',
-                      background: 'linear-gradient(90deg, #AA7C11, #F4D03F, #FFF6DC)',
-                      boxShadow: '0 0 12px rgba(244,208,63,0.8)',
+                      background: 'linear-gradient(90deg, var(--brand-primary-dark), var(--brand-secondary), var(--brand-text))',
+                      boxShadow: '0 0 12px rgba(var(--brand-secondary-rgb),0.8)',
                     }}
                   />
                 )}
@@ -685,6 +693,7 @@ const CraftStage = ({ t, isRTL }) => {
 
 const Landing = () => {
   const { t, i18n } = useTranslation();
+  const { branding } = useBranding();
   const isRTL = i18n.language === 'ar';
   const navigate = useNavigate();
   const isAuthenticated = useSelector(selectIsAuthenticated);
@@ -847,8 +856,8 @@ const Landing = () => {
   return (
     <Box
       sx={{
-        bgcolor: '#050507',
-        color: '#FFFFFF',
+        bgcolor: 'var(--brand-background)',
+        color: 'var(--brand-text)',
         fontFamily: `'Outfit', 'Amiri', 'Georgia', sans-serif`,
         overflowX: 'hidden',
         position: 'relative',
@@ -864,7 +873,7 @@ const Landing = () => {
           50% { opacity: 0.75; filter: blur(85px); transform: scale(1.12); }
         }
         .luxury-gold-gradient {
-          background: linear-gradient(135deg, #FFF6DC 0%, #F4D03F 25%, #D4AF37 45%, #9A7B24 60%, #F4D03F 80%, #FFF6DC 100%);
+          background: linear-gradient(135deg, var(--brand-text) 0%, var(--brand-secondary) 25%, var(--brand-primary) 45%, var(--brand-primary-dark) 60%, var(--brand-secondary) 80%, var(--brand-text) 100%);
           background-size: 220% auto;
           -webkit-background-clip: text;
           background-clip: text;
@@ -881,7 +890,7 @@ const Landing = () => {
           letter-spacing: 0.06em;
           white-space: nowrap;
           color: transparent;
-          -webkit-text-stroke: 1px rgba(212, 175, 55, 0.11);
+          -webkit-text-stroke: 1px rgba(var(--brand-primary-rgb), 0.11);
           user-select: none;
           animation: watermarkDrift 30s ease-in-out infinite alternate;
         }
@@ -955,7 +964,7 @@ const Landing = () => {
             width: { xs: 320, md: 680 },
             height: { xs: 320, md: 680 },
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(146, 64, 14, 0.08) 50%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(var(--brand-primary-rgb), 0.22) 0%, rgba(146, 64, 14, 0.08) 50%, transparent 70%)',
             pointerEvents: 'none',
             zIndex: 0,
             animation: 'goldGlowPulse 7s ease-in-out infinite',
@@ -980,7 +989,7 @@ const Landing = () => {
             pointerEvents: 'none',
           }}
         >
-          <span className="hero-watermark-word">{t('navbar.brandName')}</span>
+          <span className="hero-watermark-word">{branding.name}</span>
         </Box>
 
         {/* Campaign photo backdrop — masked edges keep center clean for text */}
@@ -1101,7 +1110,7 @@ const Landing = () => {
                 textShadow: '0 8px 28px rgba(0,0,0,0.8)',
               }}
             >
-              <span style={{ color: '#FFFFFF' }}>{t('landing.hero.title1')} </span>
+              <span style={{ color: 'var(--brand-text)' }}>{t('landing.hero.title1')} </span>
               <span className="luxury-gold-gradient">{t('landing.hero.title2')}</span>
             </Typography>
           </Motion.div>
@@ -1168,9 +1177,9 @@ const Landing = () => {
                     fontWeight: 600,
                     width: '100%',
                     height: '100%',
-                    color: '#0a0a0c',
-                    background: 'linear-gradient(135deg, #FFF6DC 0%, #F4D03F 30%, #D4AF37 75%, #AA7C11 100%)',
-                    boxShadow: '0 10px 35px rgba(212, 175, 55, 0.4)',
+                    color: 'var(--brand-background)',
+                    background: 'linear-gradient(135deg, var(--brand-text) 0%, var(--brand-secondary) 30%, var(--brand-primary) 75%, var(--brand-primary-dark) 100%)',
+                    boxShadow: '0 10px 35px rgba(var(--brand-primary-rgb), 0.4)',
                     border: '1px solid rgba(255,255,255,0.4)',
                     transition: 'all 0.3s ease',
                     position: 'relative',
@@ -1188,9 +1197,9 @@ const Landing = () => {
                       pointerEvents: 'none',
                     },
                     '&:hover': {
-                      color: '#0a0a0c',
-                      boxShadow: '0 16px 45px rgba(212, 175, 55, 0.6)',
-                      background: 'linear-gradient(135deg, #FFFFFF 0%, #F4D03F 40%, #D4AF37 100%)',
+                      color: 'var(--brand-background)',
+                      boxShadow: '0 16px 45px rgba(var(--brand-primary-rgb), 0.6)',
+                      background: 'linear-gradient(135deg, var(--brand-text) 0%, var(--brand-secondary) 40%, var(--brand-primary) 100%)',
                     },
                   }}
                 >
@@ -1214,14 +1223,14 @@ const Landing = () => {
                     fontWeight: 600,
                     width: '100%',
                     height: '100%',
-                    color: '#FFF6DC',
-                    borderColor: 'rgba(212, 175, 55, 0.45)',
-                    bgcolor: 'rgba(212, 175, 55, 0.05)',
+                    color: 'var(--brand-text)',
+                    borderColor: 'rgba(var(--brand-primary-rgb), 0.45)',
+                    bgcolor: 'rgba(var(--brand-primary-rgb), 0.05)',
                     backdropFilter: 'blur(12px)',
                     transition: 'all 0.3s ease',
                     '&:hover': {
-                      borderColor: '#F4D03F',
-                      bgcolor: 'rgba(212, 175, 55, 0.15)',
+                      borderColor: 'var(--brand-secondary)',
+                      bgcolor: 'rgba(var(--brand-primary-rgb), 0.15)',
                     },
                   }}
                 >
@@ -1258,7 +1267,7 @@ const Landing = () => {
                   width: '120%',
                   height: '60%',
                   transform: 'translateX(-50%)',
-                  background: 'radial-gradient(ellipse, rgba(212,175,55,0.22), transparent 70%)',
+                  background: 'radial-gradient(ellipse, rgba(var(--brand-primary-rgb),0.22), transparent 70%)',
                   filter: 'blur(36px)',
                   pointerEvents: 'none',
                 }}
@@ -1300,9 +1309,9 @@ const Landing = () => {
               }}
             >
               {[
-                { icon: <WorkspacePremium sx={{ color: '#F4D03F', fontSize: 24 }} />, text: t('landing.hero.pillPurity') },
-                { icon: <AutoAwesome sx={{ color: '#F4D03F', fontSize: 24 }} />, text: t('landing.hero.pillLongevity') },
-                { icon: <LocalShipping sx={{ color: '#F4D03F', fontSize: 24 }} />, text: t('landing.hero.pillDelivery') },
+                { icon: <WorkspacePremium sx={{ color: 'var(--brand-secondary)', fontSize: 24 }} />, text: t('landing.hero.pillPurity') },
+                { icon: <AutoAwesome sx={{ color: 'var(--brand-secondary)', fontSize: 24 }} />, text: t('landing.hero.pillLongevity') },
+                { icon: <LocalShipping sx={{ color: 'var(--brand-secondary)', fontSize: 24 }} />, text: t('landing.hero.pillDelivery') },
               ].map((pill, i) => (
                 <Motion.div
                   key={i}
@@ -1355,8 +1364,8 @@ const Landing = () => {
           minHeight: { xs: '62vh', md: '78vh' },
           py: { xs: 12, md: 16 },
           overflow: 'hidden',
-          borderTop: '1px solid rgba(212, 175, 55, 0.15)',
-          borderBottom: '1px solid rgba(212, 175, 55, 0.15)',
+          borderTop: '1px solid rgba(var(--brand-primary-rgb), 0.15)',
+          borderBottom: '1px solid rgba(var(--brand-primary-rgb), 0.15)',
         }}
       >
         <FloatingPetals
@@ -1383,7 +1392,7 @@ const Landing = () => {
             width: { xs: 260, md: 480 },
             height: { xs: 260, md: 480 },
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(var(--brand-primary-rgb), 0.16) 0%, transparent 70%)',
             filter: 'blur(50px)',
             animation: 'mistDrift 11s ease-in-out infinite alternate',
             pointerEvents: 'none',
@@ -1418,7 +1427,7 @@ const Landing = () => {
                 fontSize: { xs: '4.5rem', md: '7rem' },
                 lineHeight: 0.6,
                 mb: 3,
-                background: 'linear-gradient(180deg, #FFF6DC 0%, #D4AF37 100%)',
+                background: 'linear-gradient(180deg, var(--brand-text) 0%, var(--brand-primary) 100%)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -1440,8 +1449,8 @@ const Landing = () => {
           py: { xs: 10, md: 14 },
           position: 'relative',
           overflow: 'hidden',
-          borderBottom: '1px solid rgba(212, 175, 55, 0.15)',
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 60%)',
+          borderBottom: '1px solid rgba(var(--brand-primary-rgb), 0.15)',
+          background: 'radial-gradient(ellipse at 50% 0%, rgba(var(--brand-primary-rgb),0.06) 0%, transparent 60%)',
         }}
       >
         <FloatingPetals
@@ -1501,7 +1510,7 @@ const Landing = () => {
           py: { xs: 10, md: 14 },
           position: 'relative',
           overflow: 'hidden',
-          borderBottom: '1px solid rgba(212, 175, 55, 0.15)',
+          borderBottom: '1px solid rgba(var(--brand-primary-rgb), 0.15)',
         }}
       >
         <FloatingPetals
@@ -1567,7 +1576,7 @@ const Landing = () => {
                 bottom: 24,
                 insetInlineStart: 22,
                 width: 2,
-                background: 'linear-gradient(180deg, transparent, rgba(212,175,55,0.7) 12%, rgba(244,208,63,0.7) 88%, transparent)',
+                background: 'linear-gradient(180deg, transparent, rgba(var(--brand-primary-rgb),0.7) 12%, rgba(var(--brand-secondary-rgb),0.7) 88%, transparent)',
               }}
             />
             {/* Horizontal gold line (desktop) */}
@@ -1584,7 +1593,7 @@ const Landing = () => {
                 left: '8%',
                 right: '8%',
                 height: 2,
-                background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.7) 12%, rgba(244,208,63,0.7) 88%, transparent)',
+                background: 'linear-gradient(90deg, transparent, rgba(var(--brand-primary-rgb),0.7) 12%, rgba(var(--brand-secondary-rgb),0.7) 88%, transparent)',
               }}
               className="ritual-line-h"
             />
@@ -1597,10 +1606,10 @@ const Landing = () => {
               }}
             >
               {[
-                { icon: <Hearing sx={{ fontSize: 22, color: '#0a0a0c' }} />, title: t('landing.ritual.s1Title'), desc: t('landing.ritual.s1Desc') },
-                { icon: <DoNotTouch sx={{ fontSize: 22, color: '#0a0a0c' }} />, title: t('landing.ritual.s2Title'), desc: t('landing.ritual.s2Desc') },
-                { icon: <Checkroom sx={{ fontSize: 22, color: '#0a0a0c' }} />, title: t('landing.ritual.s3Title'), desc: t('landing.ritual.s3Desc') },
-                { icon: <Air sx={{ fontSize: 22, color: '#0a0a0c' }} />, title: t('landing.ritual.s4Title'), desc: t('landing.ritual.s4Desc') },
+                { icon: <Hearing sx={{ fontSize: 22, color: 'var(--brand-background)' }} />, title: t('landing.ritual.s1Title'), desc: t('landing.ritual.s1Desc') },
+                { icon: <DoNotTouch sx={{ fontSize: 22, color: 'var(--brand-background)' }} />, title: t('landing.ritual.s2Title'), desc: t('landing.ritual.s2Desc') },
+                { icon: <Checkroom sx={{ fontSize: 22, color: 'var(--brand-background)' }} />, title: t('landing.ritual.s3Title'), desc: t('landing.ritual.s3Desc') },
+                { icon: <Air sx={{ fontSize: 22, color: 'var(--brand-background)' }} />, title: t('landing.ritual.s4Title'), desc: t('landing.ritual.s4Desc') },
               ].map((step, i) => (
                 <Box
                   key={i}
@@ -1627,8 +1636,8 @@ const Landing = () => {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        background: 'linear-gradient(135deg, #FFF6DC 0%, #F4D03F 45%, #D4AF37 100%)',
-                        boxShadow: '0 0 0 6px rgba(212, 175, 55, 0.12), 0 6px 20px rgba(212, 175, 55, 0.4)',
+                        background: 'linear-gradient(135deg, var(--brand-text) 0%, var(--brand-secondary) 45%, var(--brand-primary) 100%)',
+                        boxShadow: '0 0 0 6px rgba(var(--brand-primary-rgb), 0.12), 0 6px 20px rgba(var(--brand-primary-rgb), 0.4)',
                       }}
                     >
                       {step.icon}
@@ -1642,7 +1651,7 @@ const Landing = () => {
                     style={{ width: '100%' }}
                   >
                     <Box sx={{ pt: { xs: 0.5, md: 2.5 } }}>
-                      <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#FFFFFF', mb: 1 }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--brand-text)', mb: 1 }}>
                         {step.title}
                       </Typography>
                       <Typography sx={{ color: 'rgba(255, 255, 255, 0.62)', fontSize: '0.88rem', lineHeight: 1.8 }}>
@@ -1666,8 +1675,8 @@ const Landing = () => {
           py: { xs: 10, md: 14 },
           position: 'relative',
           overflow: 'hidden',
-          borderTop: '1px solid rgba(212, 175, 55, 0.15)',
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.07) 0%, transparent 60%)',
+          borderTop: '1px solid rgba(var(--brand-primary-rgb), 0.15)',
+          background: 'radial-gradient(ellipse at 50% 0%, rgba(var(--brand-primary-rgb),0.07) 0%, transparent 60%)',
         }}
       >
         <FloatingPetals
@@ -1762,7 +1771,7 @@ const Landing = () => {
                     <Person sx={{ color: 'rgba(255,255,255,0.85)', fontSize: 28 }} />
                   </Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 700, fontSize: '1.25rem', color: '#FFFFFF' }}>
+                    <Typography sx={{ fontWeight: 700, fontSize: '1.25rem', color: 'var(--brand-text)' }}>
                       {t('landing.access.guestTitle')}
                     </Typography>
                     <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem' }}>
@@ -1806,11 +1815,11 @@ const Landing = () => {
                     p: 2,
                     mb: 3,
                     borderRadius: '14px',
-                    bgcolor: 'rgba(212, 175, 55, 0.05)',
-                    border: '1px dashed rgba(212, 175, 55, 0.4)',
+                    bgcolor: 'rgba(var(--brand-primary-rgb), 0.05)',
+                    border: '1px dashed rgba(var(--brand-primary-rgb), 0.4)',
                   }}
                 >
-                  <LocalOffer sx={{ color: '#F4D03F', fontSize: 20, mt: 0.2 }} />
+                  <LocalOffer sx={{ color: 'var(--brand-secondary)', fontSize: 20, mt: 0.2 }} />
                   <Typography sx={{ color: 'rgba(255, 246, 220, 0.85)', fontSize: '0.88rem', lineHeight: 1.7 }}>
                     {t('landing.access.guestNoCoupon')}
                   </Typography>
@@ -1825,17 +1834,17 @@ const Landing = () => {
                     py: 1.35,
                     borderRadius: '100px',
                     fontSize: '0.95rem',
-                    color: '#FFF6DC',
+                    color: 'var(--brand-text)',
                     borderColor: 'rgba(255, 255, 255, 0.22)',
                     bgcolor: 'rgba(255, 255, 255, 0.04)',
                     backdropFilter: 'blur(10px)',
                     boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1)',
                     transition: 'all 0.35s ease',
                     '&:hover': {
-                      borderColor: '#F4D03F',
-                      color: '#F4D03F',
-                      bgcolor: 'rgba(212, 175, 55, 0.12)',
-                      boxShadow: '0 8px 26px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255,255,255,0.15)',
+                      borderColor: 'var(--brand-secondary)',
+                      color: 'var(--brand-secondary)',
+                      bgcolor: 'rgba(var(--brand-primary-rgb), 0.12)',
+                      boxShadow: '0 8px 26px rgba(var(--brand-primary-rgb), 0.25), inset 0 1px 0 rgba(255,255,255,0.15)',
                       transform: 'translateY(-2px)',
                     },
                   }}
@@ -1858,9 +1867,9 @@ const Landing = () => {
                   p: { xs: 3.5, sm: 4.5 },
                   height: '100%',
                   borderRadius: '24px',
-                  bgcolor: 'rgba(212, 175, 55, 0.05)',
-                  border: '1px solid rgba(212, 175, 55, 0.45)',
-                  boxShadow: '0 18px 50px rgba(0,0,0,0.5), 0 0 30px rgba(212, 175, 55, 0.1)',
+                  bgcolor: 'rgba(var(--brand-primary-rgb), 0.05)',
+                  border: '1px solid rgba(var(--brand-primary-rgb), 0.45)',
+                  boxShadow: '0 18px 50px rgba(0,0,0,0.5), 0 0 30px rgba(var(--brand-primary-rgb), 0.1)',
                   display: 'flex',
                   flexDirection: 'column',
                   position: 'relative',
@@ -1880,8 +1889,8 @@ const Landing = () => {
                     borderRadius: '100px',
                     fontSize: '0.75rem',
                     fontWeight: 700,
-                    color: '#0a0a0c',
-                    background: 'linear-gradient(135deg, #FFF6DC 0%, #F4D03F 40%, #D4AF37 100%)',
+                    color: 'var(--brand-background)',
+                    background: 'linear-gradient(135deg, var(--brand-text) 0%, var(--brand-secondary) 40%, var(--brand-primary) 100%)',
                   }}
                 >
                   <Star sx={{ fontSize: 14 }} />
@@ -1897,13 +1906,13 @@ const Landing = () => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      bgcolor: 'rgba(212, 175, 55, 0.14)',
-                      border: '1px solid rgba(212, 175, 55, 0.45)',
+                      bgcolor: 'rgba(var(--brand-primary-rgb), 0.14)',
+                      border: '1px solid rgba(var(--brand-primary-rgb), 0.45)',
                     }}
                   >
-                    <WorkspacePremium sx={{ color: '#F4D03F', fontSize: 28 }} />
+                    <WorkspacePremium sx={{ color: 'var(--brand-secondary)', fontSize: 28 }} />
                   </Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: '1.25rem', color: '#FFFFFF' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: '1.25rem', color: 'var(--brand-text)' }}>
                     {t('landing.access.customerTitle')}
                   </Typography>
                 </Box>
@@ -1923,9 +1932,9 @@ const Landing = () => {
                           whileInView={{ scale: 1, rotate: 0 }}
                           viewport={{ once: true }}
                           transition={{ type: 'spring', stiffness: 300, damping: 15, delay: 0.25 + i * 0.12 }}
-                          style={{ display: 'inline-flex', marginTop: 2, filter: 'drop-shadow(0 0 6px rgba(212,175,55,0.7))' }}
+                          style={{ display: 'inline-flex', marginTop: 2, filter: 'drop-shadow(0 0 6px rgba(var(--brand-primary-rgb),0.7))' }}
                         >
-                          <CheckCircle sx={{ color: '#F4D03F', fontSize: 20 }} />
+                          <CheckCircle sx={{ color: 'var(--brand-secondary)', fontSize: 20 }} />
                         </Motion.span>
                         <Typography sx={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '0.95rem', lineHeight: 1.7 }}>
                           {item}
@@ -1943,11 +1952,11 @@ const Landing = () => {
                     p: 2,
                     mb: 3,
                     borderRadius: '14px',
-                    bgcolor: 'rgba(212, 175, 55, 0.08)',
-                    border: '1px dashed rgba(212, 175, 55, 0.5)',
+                    bgcolor: 'rgba(var(--brand-primary-rgb), 0.08)',
+                    border: '1px dashed rgba(var(--brand-primary-rgb), 0.5)',
                   }}
                 >
-                  <Email sx={{ color: '#F4D03F', fontSize: 20, mt: 0.2 }} />
+                  <Email sx={{ color: 'var(--brand-secondary)', fontSize: 20, mt: 0.2 }} />
                   <Typography sx={{ color: 'rgba(255, 246, 220, 0.9)', fontSize: '0.88rem', lineHeight: 1.7 }}>
                     {t('landing.access.customerCouponEmail')}
                   </Typography>
@@ -1963,10 +1972,10 @@ const Landing = () => {
                     borderRadius: '100px',
                     fontWeight: 700,
                     fontSize: '0.92rem',
-                    color: '#0a0a0c',
-                    background: 'linear-gradient(135deg, #FFF6DC 0%, #F4D03F 40%, #D4AF37 100%)',
+                    color: 'var(--brand-background)',
+                    background: 'linear-gradient(135deg, var(--brand-text) 0%, var(--brand-secondary) 40%, var(--brand-primary) 100%)',
                     border: '1px solid rgba(255, 255, 255, 0.45)',
-                    boxShadow: '0 10px 30px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255,255,255,0.5)',
+                    boxShadow: '0 10px 30px rgba(var(--brand-primary-rgb), 0.4), inset 0 1px 0 rgba(255,255,255,0.5)',
                     position: 'relative',
                     overflow: 'hidden',
                     transition: 'all 0.35s ease',
@@ -1983,9 +1992,9 @@ const Landing = () => {
                       pointerEvents: 'none',
                     },
                     '&:hover': {
-                      boxShadow: '0 16px 44px rgba(212, 175, 55, 0.6), inset 0 1px 0 rgba(255,255,255,0.5)',
+                      boxShadow: '0 16px 44px rgba(var(--brand-primary-rgb), 0.6), inset 0 1px 0 rgba(255,255,255,0.5)',
                       transform: 'translateY(-2px)',
-                      background: 'linear-gradient(135deg, #FFFFFF 0%, #F4D03F 45%, #D4AF37 100%)',
+                      background: 'linear-gradient(135deg, var(--brand-text) 0%, var(--brand-secondary) 45%, var(--brand-primary) 100%)',
                     },
                   }}
                 >

@@ -7,6 +7,7 @@ import Link from '@mui/material/Link';
 import Divider from '@mui/material/Divider';
 import Facebook from '@mui/icons-material/Facebook';
 import Instagram from '@mui/icons-material/Instagram';
+import WhatsApp from '@mui/icons-material/WhatsApp';
 import Email from '@mui/icons-material/Email';
 import Phone from '@mui/icons-material/Phone';
 import LocationOn from '@mui/icons-material/LocationOn';
@@ -15,17 +16,33 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { selectIsAuthenticated, selectUserRole } from '../redux/slices/authSlice';
+import { useBranding } from '../branding/BrandingContext';
 
 const Footer = () => {
   const { t } = useTranslation();
+  const { branding } = useBranding();
+  const contact = branding.contact || {};
+  const social = branding.social || {};
   const navigate = useNavigate();
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const userRole = useSelector(selectUserRole);
 
+  const normalizeSocialUrl = (url, label) => {
+    const value = String(url || '').trim();
+    if (!value) return null;
+    if (/^(https?:\/\/|mailto:|tel:)/i.test(value)) return value;
+    if (label === 'WhatsApp') {
+      const digits = value.replace(/[^\d]/g, '');
+      if (digits) return `https://wa.me/${digits}`;
+    }
+    return `https://${value.replace(/^\/+/, '')}`;
+  };
+
   const socialLinks = [
-    { icon: <Facebook />, url: '#', label: 'Facebook' },
-    { icon: <Instagram />, url: '#', label: 'Instagram' }
-  ];
+    { icon: <Facebook />, url: normalizeSocialUrl(social.facebook, 'Facebook'), label: 'Facebook' },
+    { icon: <Instagram />, url: normalizeSocialUrl(social.instagram, 'Instagram'), label: 'Instagram' },
+    { icon: <WhatsApp />, url: normalizeSocialUrl(social.whatsapp, 'WhatsApp'), label: 'WhatsApp' }
+  ].filter((item) => Boolean(item.url));
 
   const getQuickLinks = () => {
     const links = [{ text: t('navbar.home'), path: '/' }];
@@ -57,8 +74,8 @@ const Footer = () => {
     <Box
       component="footer"
       sx={{
-        background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d2d2d 100%)',
-        color: '#FFFFFF',
+        background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 50%, var(--brand-surface-light) 100%)',
+        color: 'var(--brand-text)',
         p: 4,
         pb: 2,
         mt: 'auto',
@@ -71,7 +88,7 @@ const Footer = () => {
           left: 0,
           right: 0,
           height: '2px',
-          background: 'linear-gradient(90deg, transparent 0%, #D4AF37 20%, #F4D03F 50%, #D4AF37 80%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, var(--brand-primary) 20%, var(--brand-secondary) 50%, var(--brand-primary) 80%, transparent 100%)',
           backgroundSize: '200% 100%',
           animation: 'goldShimmer 5s ease-in-out infinite',
         },
@@ -84,28 +101,38 @@ const Footer = () => {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
               <Box
                 sx={{
-                  bgcolor: '#D4AF37',
+                  bgcolor: (branding.logoUrl || branding.faviconUrl) ? 'transparent' : 'var(--brand-primary)',
                   borderRadius: '50%',
                   width: 38,
                   height: 38,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 4px 12px rgba(212, 175, 55, 0.4)',
+                  overflow: 'hidden',
+                  boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.4)',
                 }}
               >
-                <LocalMall sx={{ color: '#000000', fontSize: 18 }} />
+                {(branding.logoUrl || branding.faviconUrl) ? (
+                  <Box
+                    component="img"
+                    src={branding.logoUrl || branding.faviconUrl}
+                    alt={branding.name}
+                    sx={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  />
+                ) : (
+                  <LocalMall sx={{ color: 'var(--brand-primary-contrast)', fontSize: 18 }} />
+                )}
               </Box>
               <Typography
                 variant="h6"
                 sx={{
                   fontWeight: 700,
                   letterSpacing: '0.5px',
-                  color: '#D4AF37',
+                  color: 'var(--brand-primary)',
                   fontSize: '1.1rem',
                 }}
               >
-                {t('footer.brandName')}
+                {branding.name}
               </Typography>
             </Box>
             <Typography
@@ -115,32 +142,35 @@ const Footer = () => {
                 maxWidth: '350px',
                 fontSize: '0.825rem',
                 fontWeight: 600,
-                color: '#FFFFFF',
+                color: 'var(--brand-text)',
               }}
             >
-              {t('footer.brandDescription')}
+              {branding.tagline || t('footer.brandDescription')}
             </Typography>
 
             {/* Social Media */}
+            {socialLinks.length > 0 && (
             <Box sx={{ display: 'flex', gap: 1.5 }}>
               {socialLinks.map((social, index) => (
                 <IconButton
                   key={index}
                   size="small"
                   href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
                   sx={{
                     bgcolor: 'rgba(255, 255, 255, 0.05)',
-                    color: '#D4AF37',
+                    color: 'var(--brand-primary)',
                     borderRadius: '22px',
                     border: '1px solid transparent',
                     transition: 'all 0.3s ease',
                     '&:hover': {
-                      bgcolor: 'rgba(212, 175, 55, 0.15)',
-                      borderColor: '#D4AF37',
-                      color: '#D4AF37',
+                      bgcolor: 'rgba(var(--brand-primary-rgb), 0.15)',
+                      borderColor: 'var(--brand-primary)',
+                      color: 'var(--brand-primary)',
                       transform: 'translateY(-2px)',
-                      boxShadow: '0 4px 12px rgba(212, 175, 55, 0.3)',
+                      boxShadow: '0 4px 12px rgba(var(--brand-primary-rgb), 0.3)',
                     },
                   }}
                 >
@@ -148,6 +178,7 @@ const Footer = () => {
                 </IconButton>
               ))}
             </Box>
+            )}
           </Grid>
 
           {/* Quick Links */}
@@ -158,7 +189,7 @@ const Footer = () => {
                 mb: 2,
                 fontSize: '0.875rem',
                 letterSpacing: '0.5px',
-                color: '#D4AF37',
+                color: 'var(--brand-primary)',
               }}
             >
               {t('footer.quickLinks')}
@@ -169,7 +200,7 @@ const Footer = () => {
                   key={index}
                   onClick={() => navigate(link.path)}
                   sx={{
-                    color: '#FFFFFF',
+                    color: 'var(--brand-text)',
                     textDecoration: 'none',
                     fontSize: '0.825rem',
                     fontWeight: 600,
@@ -178,7 +209,7 @@ const Footer = () => {
                     display: 'inline-block',
                     '&:hover': {
                       transform: 'translateX(5px)',
-                      color: '#D4AF37',
+                      color: 'var(--brand-primary)',
                     },
                   }}
                 >
@@ -196,30 +227,46 @@ const Footer = () => {
                 mb: 2,
                 fontSize: '0.875rem',
                 letterSpacing: '0.5px',
-                color: '#D4AF37',
+                color: 'var(--brand-primary)',
               }}
             >
               {t('footer.contactUs')}
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Email sx={{ fontSize: 22, color: '#D4AF37' }} />
-                <Typography variant="body2" sx={{ fontSize: '0.825rem', fontWeight: 600, color: '#FFFFFF' }}>
-                  perfumeshop.notification@gmail.com
-                </Typography>
-              </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Phone sx={{ fontSize: 22, color: '#D4AF37' }} />
-                <Typography variant="body2" sx={{ fontSize: '0.825rem', fontWeight: 600, color: '#FFFFFF' }}>
-                  +962 7 9999 9999
-                </Typography>
-              </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <LocationOn sx={{ fontSize: 22, color: '#D4AF37', flexShrink: 0 }} />
-                <Typography variant="body2" sx={{ fontSize: '0.825rem', fontWeight: 600, color: '#FFFFFF' }}>
-                  {t('footer.address')}
-                </Typography>
-              </Box>
+              {contact.email && (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Email sx={{ fontSize: 22, color: 'var(--brand-primary)' }} />
+                  <Typography
+                    component="a"
+                    href={`mailto:${contact.email}`}
+                    variant="body2"
+                    sx={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--brand-text)', textDecoration: 'none', '&:hover': { color: 'var(--brand-primary)' } }}
+                  >
+                    {contact.email}
+                  </Typography>
+                </Box>
+              )}
+              {contact.phone && (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Phone sx={{ fontSize: 22, color: 'var(--brand-primary)' }} />
+                  <Typography
+                    component="a"
+                    href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                    variant="body2"
+                    sx={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--brand-text)', textDecoration: 'none', '&:hover': { color: 'var(--brand-primary)' } }}
+                  >
+                    {contact.phone}
+                  </Typography>
+                </Box>
+              )}
+              {contact.address && (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <LocationOn sx={{ fontSize: 22, color: 'var(--brand-primary)', flexShrink: 0 }} />
+                  <Typography variant="body2" sx={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--brand-text)' }}>
+                    {contact.address}
+                  </Typography>
+                </Box>
+              )}
             </Box>
           </Grid>
         </Grid>
@@ -227,15 +274,15 @@ const Footer = () => {
         <Divider
           sx={{
             my: 2,
-            borderColor: 'rgba(212, 175, 55, 0.3)',
+            borderColor: 'rgba(var(--brand-primary-rgb), 0.3)',
             borderWidth: 1,
           }}
         />
 
         {/* Bottom Section */}
         <Box sx={{ textAlign: 'center', py: 0.5 }}>
-          <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: '#FFFFFF' }}>
-            © {new Date().getFullYear()} {t('footer.brandName')}. {t('footer.copyright')}
+          <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--brand-text)' }}>
+            © {new Date().getFullYear()} {branding.name}. {t('footer.copyright')}
           </Typography>
         </Box>
       </Container>

@@ -29,8 +29,8 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
             PaperProps={{
                 sx: {
                     borderRadius: '24px',
-                    background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                    boxShadow: '0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.3)',
+                    background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                    boxShadow: '0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(var(--brand-primary-rgb), 0.3)',
                     p: 0,
                     overflow: 'visible',
                     position: 'relative',
@@ -50,7 +50,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                     inset: '-2px',
                     borderRadius: '24px',
                     padding: '2px',
-                    background: 'linear-gradient(45deg, #d4af37, #f4d03f, #d4af37, #f4d03f)',
+                    background: 'linear-gradient(45deg, var(--brand-primary), var(--brand-secondary), var(--brand-primary), var(--brand-secondary))',
                     backgroundSize: '300% 300%',
                     animation: 'gradientShift 4s ease infinite',
                     zIndex: -1,
@@ -63,7 +63,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                         position: 'absolute',
                         inset: '2px',
                         borderRadius: '22px',
-                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
+                        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                     }
                 }}
             />
@@ -86,7 +86,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                         width: '200px',
                         height: '200px',
                         borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%)',
+                        background: 'radial-gradient(circle, rgba(var(--brand-primary-rgb), 0.3) 0%, transparent 70%)',
                         filter: 'blur(40px)',
                         animation: 'glow 3s ease-in-out infinite',
                         '@keyframes glow': {
@@ -120,8 +120,8 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                             height: '100%',
                             borderRadius: '50%',
                             border: '3px solid transparent',
-                            borderTopColor: '#d4af37',
-                            borderRightColor: '#f4d03f',
+                            borderTopColor: 'var(--brand-primary)',
+                            borderRightColor: 'var(--brand-secondary)',
                             animation: 'rotate 3s linear infinite',
                             '@keyframes rotate': {
                                 '0%': { transform: 'rotate(0deg)' },
@@ -136,18 +136,18 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                             width: '90px',
                             height: '90px',
                             borderRadius: '50%',
-                            background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(244, 208, 63, 0.1))',
+                            background: 'linear-gradient(135deg, rgba(var(--brand-primary-rgb), 0.2), rgba(var(--brand-secondary-rgb), 0.1))',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            boxShadow: 'inset 0 0 30px rgba(212, 175, 55, 0.3)',
+                            boxShadow: 'inset 0 0 30px rgba(var(--brand-primary-rgb), 0.3)',
                         }}
                     >
                         <WarningAmberRoundedIcon
                             sx={{
                                 fontSize: '50px',
-                                color: '#d4af37',
-                                filter: 'drop-shadow(0 0 10px rgba(212, 175, 55, 0.6))',
+                                color: 'var(--brand-primary)',
+                                filter: 'drop-shadow(0 0 10px rgba(var(--brand-primary-rgb), 0.6))',
                             }}
                         />
                     </Box>
@@ -169,7 +169,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                     sx={{
                         flex: 1,
                         height: '1px',
-                        background: 'linear-gradient(to right, transparent, #d4af37, transparent)',
+                        background: 'linear-gradient(to right, transparent, var(--brand-primary), transparent)',
                     }}
                 />
                 <Box
@@ -177,15 +177,15 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                         width: '6px',
                         height: '6px',
                         borderRadius: '50%',
-                        background: '#d4af37',
-                        boxShadow: '0 0 10px rgba(212, 175, 55, 0.8)',
+                        background: 'var(--brand-primary)',
+                        boxShadow: '0 0 10px rgba(var(--brand-primary-rgb), 0.8)',
                     }}
                 />
                 <Box
                     sx={{
                         flex: 1,
                         height: '1px',
-                        background: 'linear-gradient(to left, transparent, #d4af37, transparent)',
+                        background: 'linear-gradient(to left, transparent, var(--brand-primary), transparent)',
                     }}
                 />
             </Box>
@@ -197,7 +197,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                         sx={{
                             fontSize: '1.3rem',
                             fontWeight: 700,
-                            color: '#D4AF37',
+                            color: 'var(--brand-primary)',
                             mb: 2,
                             lineHeight: 1.3,
                             textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
@@ -210,7 +210,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                     sx={{
                         fontSize: '1.2rem',
                         fontWeight: 600,
-                        color: '#ffffff',
+                        color: 'var(--brand-text)',
                         mb: 2,
                         lineHeight: 1.3,
                         textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
@@ -280,11 +280,11 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                         fontWeight: 700,
                         fontSize: '1.05rem',
                         textTransform: 'none',
-                        color: '#000000',
-                        background: 'linear-gradient(135deg, #d4af37 0%, #f4d03f 100%)',
+                        color: 'var(--brand-primary-contrast)',
+                        background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
                         border: 'none',
                         minWidth: '150px',
-                        boxShadow: '0 6px 30px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
+                        boxShadow: '0 6px 30px rgba(var(--brand-primary-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
                         transition: 'all 0.3s ease',
                         position: 'relative',
                         overflow: 'hidden',
@@ -299,9 +299,9 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                             transition: 'left 0.7s',
                         },
                         '&:hover': {
-                            background: 'linear-gradient(135deg, #f4d03f 0%, #d4af37 100%)',
+                            background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
                             transform: 'translateY(-3px)',
-                            boxShadow: '0 8px 35px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
+                            boxShadow: '0 8px 35px rgba(var(--brand-primary-rgb), 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
                             '&::before': {
                                 left: '100%',
                             }
@@ -310,7 +310,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                             transform: 'translateY(-1px)',
                         },
                         '&:disabled': {
-                            background: 'rgba(212, 175, 55, 0.3)',
+                            background: 'rgba(var(--brand-primary-rgb), 0.3)',
                             color: 'rgba(0, 0, 0, 0.5)',
                             cursor: 'not-allowed',
                             transform: 'none',
@@ -320,7 +320,7 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                 >
                     {loading ? (
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <CircularProgress size={20} sx={{ color: '#000' }} />
+                            <CircularProgress size={20} sx={{ color: 'var(--brand-primary-contrast)' }} />
                             {t('common.loading')}
                         </Box>
                     ) : (
@@ -338,8 +338,8 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                     width: '40px',
                     height: '40px',
                     border: '2px solid transparent',
-                    borderTopColor: '#d4af37',
-                    borderRightColor: '#d4af37',
+                    borderTopColor: 'var(--brand-primary)',
+                    borderRightColor: 'var(--brand-primary)',
                     borderRadius: '0 20px 0 0',
                     opacity: 0.4,
                 }}
@@ -352,8 +352,8 @@ const ConfirmationModal = ({ open, message, onConfirm, onCancel, onClose, confir
                     width: '40px',
                     height: '40px',
                     border: '2px solid transparent',
-                    borderBottomColor: '#d4af37',
-                    borderLeftColor: '#d4af37',
+                    borderBottomColor: 'var(--brand-primary)',
+                    borderLeftColor: 'var(--brand-primary)',
                     borderRadius: '0 0 0 20px',
                     opacity: 0.4,
                 }}

@@ -52,11 +52,11 @@ const fieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: '10px',
         backgroundColor: 'rgba(255,255,255,0.04)',
-        color: '#FFFFFF',
-        '& input': { color: '#FFFFFF' },
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.3)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37', borderWidth: '2px' },
+        color: 'var(--brand-text)',
+        '& input': { color: 'var(--brand-text)' },
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
         '& input[type=number]::-webkit-inner-spin-button, & input[type=number]::-webkit-outer-spin-button': {
             WebkitAppearance: 'none',
         },
@@ -70,17 +70,17 @@ const goldBtnSx = {
     fontWeight: 700,
     textTransform: 'none',
     fontSize: '0.95rem',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 4px 15px rgba(212,175,55,0.3)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.3)',
     transition: 'all 0.3s',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.4)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.4)',
     },
     '&.Mui-disabled': {
-        background: 'rgba(212,175,55,0.3)',
+        background: 'rgba(var(--brand-primary-rgb),0.3)',
         color: 'rgba(0,0,0,0.5)',
     },
 };
@@ -88,13 +88,13 @@ const goldBtnSx = {
 const selectSx = {
     borderRadius: 2,
     backgroundColor: "rgba(255,255,255,0.05)",
-    color: "#FFFFFF",
-    "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(212,175,55,0.3)" },
-    "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#D4AF37" },
-    "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#D4AF37" },
-    "& .MuiSvgIcon-root": { color: "#D4AF37" },
+    color: "var(--brand-text)",
+    "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(var(--brand-primary-rgb),0.3)" },
+    "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "var(--brand-primary)" },
+    "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "var(--brand-primary)" },
+    "& .MuiSvgIcon-root": { color: "var(--brand-primary)" },
     "&.Mui-disabled": {
-        "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(212,175,55,0.1)" },
+        "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(var(--brand-primary-rgb),0.1)" },
         "& .MuiSelect-select": { WebkitTextFillColor: "rgba(255,255,255,0.4)" },
     }
 };
@@ -102,14 +102,14 @@ const selectSx = {
 const menuProps = {
     PaperProps: {
         sx: {
-            background: "#1a1a1a",
-            border: "1px solid rgba(212,175,55,0.3)",
+            background: "var(--brand-surface)",
+            border: "1px solid rgba(var(--brand-primary-rgb),0.3)",
             "& .MuiMenuItem-root": {
-                color: "#FFF",
-                "&:hover": { backgroundColor: "rgba(212,175,55,0.15)" },
+                color: "var(--brand-text)",
+                "&:hover": { backgroundColor: "rgba(var(--brand-primary-rgb),0.15)" },
                 "&.Mui-selected": {
-                    backgroundColor: "rgba(212,175,55,0.25)",
-                    color: "#D4AF37",
+                    backgroundColor: "rgba(var(--brand-primary-rgb),0.25)",
+                    color: "var(--brand-primary)",
                 },
             },
         },
@@ -138,8 +138,8 @@ const CouponSkeleton = () => (
     <Paper
         elevation={0}
         sx={{
-            background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-            border: '2px solid #D4AF37',
+            background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+            border: '2px solid var(--brand-primary)',
             borderRadius: '20px',
             overflow: 'hidden',
             p: 4,
@@ -147,12 +147,12 @@ const CouponSkeleton = () => (
     >
         {/* Header Skeleton */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
-            <Skeleton variant="circular" width={50} height={50} sx={{ bgcolor: 'rgba(212,175,55,0.1)' }} />
+            <Skeleton variant="circular" width={50} height={50} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)' }} />
             <Box sx={{ flex: 1 }}>
-                <Skeleton variant="text" width="60%" height={25} sx={{ mb: 1, bgcolor: 'rgba(212,175,55,0.1)' }} />
-                <Skeleton variant="text" width="40%" height={25} sx={{ bgcolor: 'rgba(212,175,55,0.1)' }} />
+                <Skeleton variant="text" width="60%" height={25} sx={{ mb: 1, bgcolor: 'rgba(var(--brand-primary-rgb),0.1)' }} />
+                <Skeleton variant="text" width="40%" height={25} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)' }} />
             </Box>
-            <Skeleton variant="rounded" width={100} height={30} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: 10 }} />
+            <Skeleton variant="rounded" width={100} height={30} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: 10 }} />
         </Box>
 
         {/* Coupon Code Skeleton */}
@@ -160,7 +160,7 @@ const CouponSkeleton = () => (
             variant="rounded"
             height={80}
             sx={{
-                bgcolor: 'rgba(212,175,55,0.08)',
+                bgcolor: 'rgba(var(--brand-primary-rgb),0.08)',
                 borderRadius: '15px',
                 mb: 3,
             }}
@@ -168,17 +168,17 @@ const CouponSkeleton = () => (
 
         {/* Details Grid */}
         <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 2 }}>
-            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '12px' }} />
-            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '12px' }} />
-            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '12px' }} />
-            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '12px' }} />
+            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '12px' }} />
+            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '12px' }} />
+            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '12px' }} />
+            <Skeleton variant="rounded" height={60} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '12px' }} />
         </Box>
 
         {/* Action Button Skeleton */}
         <Skeleton
             variant="rounded"
             height={45}
-            sx={{ bgcolor: 'rgba(212,175,55,0.1)', borderRadius: '10px', mt: 3 }}
+            sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)', borderRadius: '10px', mt: 3 }}
         />
     </Paper>
 );
@@ -307,7 +307,7 @@ const AdminCoupon = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -323,7 +323,7 @@ const AdminCoupon = () => {
                             {/* Page Title */}
                             <Slide direction="down" in timeout={1000}>
                                 <Box sx={{ textAlign: 'center', mb: 3 }}>
-                                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#000', letterSpacing: '1px', '& span': { color: '#D4AF37' } }}>
+                                    <Typography variant="h4" sx={{ fontWeight: 800, color: 'var(--brand-on-light)', letterSpacing: '1px', '& span': { color: 'var(--brand-primary)' } }}>
                                         {isRTL ? (
                                             <>
                                                 {t('admin.coupon.title')} <span>{t('admin.coupon.titleHighlight')}</span>
@@ -334,7 +334,7 @@ const AdminCoupon = () => {
                                             </>
                                         )}
                                     </Typography>
-                                    <Box sx={{ width: { xs: 180, sm: 300, md: 420 }, height: 3, borderRadius: '100px', background: 'linear-gradient(90deg, transparent, #D4AF37 20%, #F4D03F 50%, #D4AF37 80%, transparent)', boxShadow: '0 0 12px rgba(212,175,55,0.5)', mx: 'auto', mt: 1.5 }} />
+                                    <Box sx={{ width: { xs: 180, sm: 300, md: 420 }, height: 3, borderRadius: '100px', background: 'linear-gradient(90deg, transparent, var(--brand-primary) 20%, var(--brand-secondary) 50%, var(--brand-primary) 80%, transparent)', boxShadow: '0 0 12px rgba(var(--brand-primary-rgb),0.5)', mx: 'auto', mt: 1.5 }} />
                                 </Box>
                             </Slide>
 
@@ -346,35 +346,35 @@ const AdminCoupon = () => {
                                 <Paper
                                     elevation={0}
                                     sx={{
-                                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                                        border: '2px solid #D4AF37',
+                                        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                                        border: '2px solid var(--brand-primary)',
                                         borderRadius: '20px',
                                         overflow: 'hidden',
-                                        boxShadow: '0 20px 60px rgba(0,0,0,0.25), 0 0 40px rgba(212,175,55,0.08)',
+                                        boxShadow: '0 20px 60px rgba(0,0,0,0.25), 0 0 40px rgba(var(--brand-primary-rgb),0.08)',
                                     }}
                                 >
                                     {/* Header */}
-                                    <Box sx={{ p: 3, borderBottom: '1px solid rgba(212,175,55,0.25)', background: 'rgba(212,175,55,0.03)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2 }}>
+                                    <Box sx={{ p: 3, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.25)', background: 'rgba(var(--brand-primary-rgb),0.03)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                                             <Box
                                                 sx={{
                                                     width: 50,
                                                     height: 50,
-                                                    background: 'linear-gradient(135deg, #D4AF37, #F4D03F)',
+                                                    background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))',
                                                     borderRadius: '12px',
                                                     display: 'flex',
                                                     alignItems: 'center',
                                                     justifyContent: 'center',
-                                                    boxShadow: '0 4px 15px rgba(212,175,55,0.3)',
+                                                    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.3)',
                                                 }}
                                             >
-                                                <LocalOfferIcon sx={{ color: '#000', fontSize: 24 }} />
+                                                <LocalOfferIcon sx={{ color: 'var(--brand-primary-contrast)', fontSize: 24 }} />
                                             </Box>
                                             <Box>
                                                 <Typography sx={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)' }}>
                                                     {t('admin.coupon.active.title')}
                                                 </Typography>
-                                                <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: '#D4AF37' }}>
+                                                <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--brand-primary)' }}>
                                                     {activeCoupon.code}
                                                 </Typography>
                                             </Box>
@@ -401,16 +401,16 @@ const AdminCoupon = () => {
                                         {/* Coupon Code Display */}
                                         <Box
                                             sx={{
-                                                background: 'linear-gradient(135deg, rgba(212,175,55,0.15), rgba(244,208,63,0.08))',
-                                                border: '2px dashed #D4AF37',
+                                                background: 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.15), rgba(var(--brand-secondary-rgb),0.08))',
+                                                border: '2px dashed var(--brand-primary)',
                                                 borderRadius: '15px',
                                                 p: 3,
                                                 mb: 3,
                                                 textAlign: 'center',
                                                 position: 'relative',
                                                 overflow: 'hidden',
-                                                '&::before': { content: '"✦"', position: 'absolute', top: 0, right: 15, fontSize: '3rem', color: 'rgba(212,175,55,0.2)' },
-                                                '&::after': { content: '"✦"', position: 'absolute', bottom: 0, left: 15, fontSize: '3rem', color: 'rgba(212,175,55,0.2)' }
+                                                '&::before': { content: '"✦"', position: 'absolute', top: 0, right: 15, fontSize: '3rem', color: 'rgba(var(--brand-primary-rgb),0.2)' },
+                                                '&::after': { content: '"✦"', position: 'absolute', bottom: 0, left: 15, fontSize: '3rem', color: 'rgba(var(--brand-primary-rgb),0.2)' }
                                             }}
                                         >
                                             <Typography
@@ -418,7 +418,7 @@ const AdminCoupon = () => {
                                                     fontFamily: "'Cormorant Garamond', serif",
                                                     fontSize: '2.5rem',
                                                     fontWeight: 800,
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     letterSpacing: '6px',
                                                 }}
                                             >
@@ -432,7 +432,7 @@ const AdminCoupon = () => {
                                                 <Box
                                                     sx={{
                                                         background: 'rgba(255,255,255,0.03)',
-                                                        border: '1px solid rgba(212,175,55,0.2)',
+                                                        border: '1px solid rgba(var(--brand-primary-rgb),0.2)',
                                                         borderRadius: '12px',
                                                         p: 2,
                                                         textAlign: 'center',
@@ -441,7 +441,7 @@ const AdminCoupon = () => {
                                                     <Typography sx={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', mb: 0.5 }}>
                                                         {t('admin.coupon.fields.discountType')}
                                                     </Typography>
-                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF' }}>
+                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--brand-text)' }}>
                                                         {activeCoupon.discountType === 'PERCENTAGE' ?
                                                             t('admin.coupon.discountTypes.percentage') :
                                                             t('admin.coupon.discountTypes.fixed')}
@@ -453,7 +453,7 @@ const AdminCoupon = () => {
                                                 <Box
                                                     sx={{
                                                         background: 'rgba(255,255,255,0.03)',
-                                                        border: '1px solid rgba(212,175,55,0.2)',
+                                                        border: '1px solid rgba(var(--brand-primary-rgb),0.2)',
                                                         borderRadius: '12px',
                                                         py: 2,
                                                         textAlign: 'center',
@@ -462,7 +462,7 @@ const AdminCoupon = () => {
                                                     <Typography sx={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', mb: 0.5 }}>
                                                         {t('admin.coupon.fields.discountValue')}
                                                     </Typography>
-                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: '#D4AF37' }}>
+                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--brand-primary)' }}>
                                                         {formattedDiscountValue(activeCoupon.discountValue)}
                                                         {activeCoupon.discountType === 'PERCENTAGE' ? '%' : t('admin.coupon.fields.currency')}
                                                     </Typography>
@@ -473,7 +473,7 @@ const AdminCoupon = () => {
                                                 <Box
                                                     sx={{
                                                         background: 'rgba(255,255,255,0.03)',
-                                                        border: '1px solid rgba(212,175,55,0.2)',
+                                                        border: '1px solid rgba(var(--brand-primary-rgb),0.2)',
                                                         borderRadius: '12px',
                                                         py: 2,
                                                         textAlign: 'center',
@@ -482,12 +482,12 @@ const AdminCoupon = () => {
                                                     <Typography sx={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', mb: 0.5 }}>
                                                         {t('admin.coupon.fields.usageCount')}
                                                     </Typography>
-                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF' }}>
+                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--brand-text)' }}>
                                                         {activeCoupon.usageCount} / {
                                                             activeCoupon.maxUsage != null ? (
                                                                 activeCoupon.maxUsage
                                                             ) : (
-                                                                <span style={{ color: '#D4AF37', fontSize: '1.2rem' }}>
+                                                                <span style={{ color: 'var(--brand-primary)', fontSize: '1.2rem' }}>
                                                                     {t('admin.coupon.unlimited')}
                                                                 </span>
                                                             )
@@ -500,7 +500,7 @@ const AdminCoupon = () => {
                                                 <Box
                                                     sx={{
                                                         background: isExpired(activeCoupon.expiryDate) ? 'rgba(231,76,60,0.1)' : 'rgba(255,255,255,0.03)',
-                                                        border: isExpired(activeCoupon.expiryDate) ? '1px solid rgba(231,76,60,0.3)' : '1px solid rgba(212,175,55,0.2)',
+                                                        border: isExpired(activeCoupon.expiryDate) ? '1px solid rgba(231,76,60,0.3)' : '1px solid rgba(var(--brand-primary-rgb),0.2)',
                                                         borderRadius: '12px',
                                                         p: 2,
                                                         textAlign: 'center',
@@ -509,7 +509,7 @@ const AdminCoupon = () => {
                                                     <Typography sx={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', mb: 0.5 }}>
                                                         {t('admin.coupon.fields.expiryDate')}
                                                     </Typography>
-                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: isExpired(activeCoupon.expiryDate) ? '#e74c3c' : '#FFFFFF' }}>
+                                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, color: isExpired(activeCoupon.expiryDate) ? '#e74c3c' : 'var(--brand-text)' }}>
                                                         {formatDate(activeCoupon.expiryDate)}
                                                         {isExpired(activeCoupon.expiryDate) && ` (${t('admin.coupon.expired')})`}
                                                     </Typography>
@@ -517,7 +517,7 @@ const AdminCoupon = () => {
                                             </Grid>
                                         </Grid>
 
-                                        <Divider sx={{ borderColor: 'rgba(212,175,55,0.2)', my: 3 }} />
+                                        <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.2)', my: 3 }} />
 
                                         {/* Actions */}
                                         <Button
@@ -538,8 +538,8 @@ const AdminCoupon = () => {
                                 <Paper
                                     elevation={0}
                                     sx={{
-                                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                                        border: '2px solid #D4AF37',
+                                        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                                        border: '2px solid var(--brand-primary)',
                                         borderRadius: '20px',
                                         p: 5,
                                         textAlign: 'center',
@@ -550,7 +550,7 @@ const AdminCoupon = () => {
                                             left: 0,
                                             right: 0,
                                             bottom: 0,
-                                            backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%)',
+                                            backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb), 0.15) 0%, transparent 50%)',
                                         }
                                     }}
                                 >
@@ -581,8 +581,8 @@ const AdminCoupon = () => {
                 disableScrollLock
                 PaperProps={{
                     sx: {
-                        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                        border: '2px solid #D4AF37',
+                        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                        border: '2px solid var(--brand-primary)',
                         borderRadius: '20px',
                         boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
                     },
@@ -602,16 +602,16 @@ const AdminCoupon = () => {
                             sx={{
                                 width: 40,
                                 height: 40,
-                                background: 'linear-gradient(135deg, #D4AF37, #F4D03F)',
+                                background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))',
                                 borderRadius: '10px',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                             }}
                         >
-                            <AddIcon sx={{ color: '#000', fontSize: 22 }} />
+                            <AddIcon sx={{ color: 'var(--brand-primary-contrast)', fontSize: 22 }} />
                         </Box>
-                        <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.3rem' }}>
+                        <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1.3rem' }}>
                             {t('admin.coupon.create.title')}
                         </Typography>
                     </Box>
@@ -623,10 +623,10 @@ const AdminCoupon = () => {
                             }
                         }}
                         sx={{
-                            color: '#D4AF37',
+                            color: 'var(--brand-primary)',
                             transition: 'transform 0.4s ease',
                             '&:hover': !isCreating && {
-                                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                                backgroundColor: 'rgba(var(--brand-primary-rgb), 0.1)',
                                 transform: 'rotate(180deg)'
                             },
                         }}
@@ -652,7 +652,7 @@ const AdminCoupon = () => {
                                     startAdornment={
                                         <InputAdornment position="start">
                                             <LocalOfferIcon
-                                                sx={{ color: "#D4AF37", mr: isRTL ? 2.5 : 0, ml: isRTL ? -3 : 0, fontSize: 18 }}
+                                                sx={{ color: "var(--brand-primary)", mr: isRTL ? 2.5 : 0, ml: isRTL ? -3 : 0, fontSize: 18 }}
                                             />
                                         </InputAdornment>
                                     }
@@ -695,7 +695,7 @@ const AdminCoupon = () => {
                                 InputProps={{
                                     endAdornment: (
                                         <InputAdornment position="end">
-                                            <span style={{ color: '#D4AF37', fontWeight: 700 }}>{formData.discountType === 'PERCENTAGE' ? '%' : t('admin.coupon.fields.currency')}</span>
+                                            <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>{formData.discountType === 'PERCENTAGE' ? '%' : t('admin.coupon.fields.currency')}</span>
                                         </InputAdornment>
                                     )
                                 }}
@@ -721,21 +721,21 @@ const AdminCoupon = () => {
                                                     direction: 'ltr',
                                                     borderRadius: "10px",
                                                     backgroundColor: "rgba(255,255,255,0.04)",
-                                                    color: "#FFFFFF",
+                                                    color: "var(--brand-text)",
                                                     '& fieldset': {
-                                                        borderColor: 'rgba(212,175,55,0.3)',
+                                                        borderColor: 'rgba(var(--brand-primary-rgb),0.3)',
                                                     },
                                                     '&:hover fieldset': {
-                                                        borderColor: '#D4AF37 !important',
+                                                        borderColor: 'var(--brand-primary) !important',
                                                     },
                                                     '&.Mui-focused fieldset': {
-                                                        borderColor: '#D4AF37 !important',
+                                                        borderColor: 'var(--brand-primary) !important',
                                                     },
                                                     '& input': {
-                                                        color: '#FFFFFF',
+                                                        color: 'var(--brand-text)',
                                                     },
                                                     '& .MuiSvgIcon-root': {
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                     },
                                                 }
                                             }
@@ -744,34 +744,34 @@ const AdminCoupon = () => {
                                             sx: {
                                                 direction: 'ltr',
                                                 '& .MuiPaper-root': {
-                                                    backgroundColor: '#1a1a1a',
+                                                    backgroundColor: 'var(--brand-surface)',
                                                     borderRadius: '12px',
-                                                    border: '1px solid rgba(212,175,55,0.3)',
+                                                    border: '1px solid rgba(var(--brand-primary-rgb),0.3)',
                                                     boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
                                                 },
                                                 '& .MuiPickersCalendarHeader-root': {
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     '& .MuiPickersArrowSwitcher-button': {
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(212,175,55,0.1)',
+                                                            backgroundColor: 'rgba(var(--brand-primary-rgb),0.1)',
                                                         }
                                                     },
                                                 },
                                                 '& .MuiDayCalendar-weekDayLabel': {
-                                                    color: 'rgba(212,175,55,0.7)',
+                                                    color: 'rgba(var(--brand-primary-rgb),0.7)',
                                                 },
                                                 '& .MuiPickersDay-root': {
-                                                    color: '#FFFFFF',
+                                                    color: 'var(--brand-text)',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(212,175,55,0.2)',
+                                                        backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                     },
                                                     '&.Mui-selected': {
-                                                        backgroundColor: '#D4AF37',
-                                                        color: '#000000',
+                                                        backgroundColor: 'var(--brand-primary)',
+                                                        color: 'var(--brand-primary-contrast)',
                                                         fontWeight: 'bold',
                                                         '&:hover': {
-                                                            backgroundColor: '#FFD700',
+                                                            backgroundColor: 'var(--brand-secondary)',
                                                         },
                                                     },
                                                     '&.Mui-disabled': {
@@ -779,35 +779,35 @@ const AdminCoupon = () => {
                                                     },
                                                 },
                                                 '& .MuiPickersCalendarHeader-switchViewButton': {
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(212,175,55,0.1)',
+                                                        backgroundColor: 'rgba(var(--brand-primary-rgb),0.1)',
                                                     },
                                                 },
                                                 '& .MuiYearCalendar-root': {
                                                     '& button': {
-                                                        color: '#FFFFFF',
+                                                        color: 'var(--brand-text)',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(212,175,55,0.2)',
+                                                            backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                         },
                                                     },
                                                     '& button.Mui-selected': {
-                                                        backgroundColor: '#D4AF37',
-                                                        color: '#000000',
+                                                        backgroundColor: 'var(--brand-primary)',
+                                                        color: 'var(--brand-primary-contrast)',
                                                         fontWeight: 'bold',
                                                     },
                                                 },
                                                 '& .MuiPickersMonth-monthButton': {
-                                                    color: '#FFFFFF',
+                                                    color: 'var(--brand-text)',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(212,175,55,0.2)',
+                                                        backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                     },
                                                     '&.Mui-selected': {
-                                                        backgroundColor: '#D4AF37',
-                                                        color: '#000000',
+                                                        backgroundColor: 'var(--brand-primary)',
+                                                        color: 'var(--brand-primary-contrast)',
                                                         fontWeight: 'bold',
                                                         '&:hover': {
-                                                            backgroundColor: '#FFD700',
+                                                            backgroundColor: 'var(--brand-secondary)',
                                                         },
                                                     },
                                                     '&.Mui-disabled': {
@@ -816,16 +816,16 @@ const AdminCoupon = () => {
                                                 },
                                                 '& .MuiMultiSectionDigitalClock-root': {
                                                     '& .MuiMenuItem-root': {
-                                                        color: '#FFFFFF',
+                                                        color: 'var(--brand-text)',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(212,175,55,0.2)',
+                                                            backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                         },
                                                         '&.Mui-selected': {
-                                                            backgroundColor: '#D4AF37',
-                                                            color: '#000000',
+                                                            backgroundColor: 'var(--brand-primary)',
+                                                            color: 'var(--brand-primary-contrast)',
                                                             fontWeight: 'bold',
                                                             '&:hover': {
-                                                                backgroundColor: '#FFD700',
+                                                                backgroundColor: 'var(--brand-secondary)',
                                                             },
                                                         },
                                                         '&.Mui-disabled': {
@@ -839,59 +839,59 @@ const AdminCoupon = () => {
                                             sx: {
                                                 direction: 'ltr',
                                                 '& .MuiDialog-paper': {
-                                                    backgroundColor: '#1a1a1a',
+                                                    backgroundColor: 'var(--brand-surface)',
                                                     borderRadius: '12px',
-                                                    border: '1px solid rgba(212,175,55,0.3)',
+                                                    border: '1px solid rgba(var(--brand-primary-rgb),0.3)',
                                                     boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
                                                 },
                                                 '& .MuiPickersLayout-toolbar': {
-                                                    backgroundColor: '#1a1a1a',
-                                                    color: '#D4AF37',
+                                                    backgroundColor: 'var(--brand-surface)',
+                                                    color: 'var(--brand-primary)',
                                                     '& .MuiTypography-root': {
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                     },
                                                     '& .MuiPickersToolbarText-root': {
-                                                        color: '#FFFFFF',
+                                                        color: 'var(--brand-text)',
                                                     },
                                                 },
                                                 '& .MuiTabs-root': {
-                                                    backgroundColor: '#1a1a1a',
+                                                    backgroundColor: 'var(--brand-surface)',
                                                     '& .MuiTab-root': {
-                                                        color: 'rgba(212,175,55,0.5)',
+                                                        color: 'rgba(var(--brand-primary-rgb),0.5)',
                                                         '&.Mui-selected': {
-                                                            color: '#D4AF37',
+                                                            color: 'var(--brand-primary)',
                                                         },
                                                     },
                                                     '& .MuiTabs-indicator': {
-                                                        backgroundColor: '#D4AF37',
+                                                        backgroundColor: 'var(--brand-primary)',
                                                     },
                                                 },
                                                 '& .MuiPickersCalendarHeader-root': {
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     '& .MuiPickersArrowSwitcher-button': {
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(212,175,55,0.1)',
+                                                            backgroundColor: 'rgba(var(--brand-primary-rgb),0.1)',
                                                         }
                                                     },
                                                     '& .MuiPickersCalendarHeader-label': {
-                                                        color: '#D4AF37',
+                                                        color: 'var(--brand-primary)',
                                                     },
                                                 },
                                                 '& .MuiDayCalendar-weekDayLabel': {
-                                                    color: 'rgba(212,175,55,0.7)',
+                                                    color: 'rgba(var(--brand-primary-rgb),0.7)',
                                                 },
                                                 '& .MuiPickersDay-root': {
-                                                    color: '#FFFFFF',
+                                                    color: 'var(--brand-text)',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(212,175,55,0.2)',
+                                                        backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                     },
                                                     '&.Mui-selected': {
-                                                        backgroundColor: '#D4AF37',
-                                                        color: '#000000',
+                                                        backgroundColor: 'var(--brand-primary)',
+                                                        color: 'var(--brand-primary-contrast)',
                                                         fontWeight: 'bold',
                                                         '&:hover': {
-                                                            backgroundColor: '#FFD700',
+                                                            backgroundColor: 'var(--brand-secondary)',
                                                         },
                                                     },
                                                     '&.Mui-disabled': {
@@ -899,35 +899,35 @@ const AdminCoupon = () => {
                                                     },
                                                 },
                                                 '& .MuiPickersCalendarHeader-switchViewButton': {
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(212,175,55,0.1)',
+                                                        backgroundColor: 'rgba(var(--brand-primary-rgb),0.1)',
                                                     },
                                                 },
                                                 '& .MuiYearCalendar-root': {
                                                     '& button': {
-                                                        color: '#FFFFFF',
+                                                        color: 'var(--brand-text)',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(212,175,55,0.2)',
+                                                            backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                         },
                                                     },
                                                     '& button.Mui-selected': {
-                                                        backgroundColor: '#D4AF37',
-                                                        color: '#000000',
+                                                        backgroundColor: 'var(--brand-primary)',
+                                                        color: 'var(--brand-primary-contrast)',
                                                         fontWeight: 'bold',
                                                     },
                                                 },
                                                 '& .MuiPickersMonth-monthButton': {
-                                                    color: '#FFFFFF',
+                                                    color: 'var(--brand-text)',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(212,175,55,0.2)',
+                                                        backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                     },
                                                     '&.Mui-selected': {
-                                                        backgroundColor: '#D4AF37',
-                                                        color: '#000000',
+                                                        backgroundColor: 'var(--brand-primary)',
+                                                        color: 'var(--brand-primary-contrast)',
                                                         fontWeight: 'bold',
                                                         '&:hover': {
-                                                            backgroundColor: '#FFD700',
+                                                            backgroundColor: 'var(--brand-secondary)',
                                                         },
                                                     },
                                                     '&.Mui-disabled': {
@@ -936,16 +936,16 @@ const AdminCoupon = () => {
                                                 },
                                                 '& .MuiMultiSectionDigitalClock-root': {
                                                     '& .MuiMenuItem-root': {
-                                                        color: '#FFFFFF',
+                                                        color: 'var(--brand-text)',
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(212,175,55,0.2)',
+                                                            backgroundColor: 'rgba(var(--brand-primary-rgb),0.2)',
                                                         },
                                                         '&.Mui-selected': {
-                                                            backgroundColor: '#D4AF37',
-                                                            color: '#000000',
+                                                            backgroundColor: 'var(--brand-primary)',
+                                                            color: 'var(--brand-primary-contrast)',
                                                             fontWeight: 'bold',
                                                             '&:hover': {
-                                                                backgroundColor: '#FFD700',
+                                                                backgroundColor: 'var(--brand-secondary)',
                                                             },
                                                         },
                                                         '&.Mui-disabled': {
@@ -959,10 +959,10 @@ const AdminCoupon = () => {
                                             actions: ['cancel', 'accept'],
                                             sx: {
                                                 '& .MuiButton-root': {
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     fontWeight: 'bold',
                                                     '&:hover': {
-                                                        backgroundColor: 'rgba(212,175,55,0.1)',
+                                                        backgroundColor: 'rgba(var(--brand-primary-rgb),0.1)',
                                                     }
                                                 }
                                             }
@@ -1000,7 +1000,7 @@ const AdminCoupon = () => {
                         fullWidth
                         onClick={handleCreate}
                         disabled={isCreating}
-                        startIcon={isCreating ? <CircularProgress size={16} sx={{ color: '#000', ml: isRTL ? 1 : 0 }} /> : <AddIcon sx={{ ml: isRTL ? 1 : 0 }} />}
+                        startIcon={isCreating ? <CircularProgress size={16} sx={{ color: 'var(--brand-primary-contrast)', ml: isRTL ? 1 : 0 }} /> : <AddIcon sx={{ ml: isRTL ? 1 : 0 }} />}
                         sx={goldBtnSx}
                     >
                         {isCreating ? t('admin.coupon.create.creating') : t('admin.coupon.create.button')}

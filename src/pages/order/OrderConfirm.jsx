@@ -56,10 +56,10 @@ const fieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: 2,
         backgroundColor: 'rgba(255,255,255,0.05)',
-        '& input, & textarea': { color: '#FFFFFF' },
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.3)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37' },
+        '& input, & textarea': { color: 'var(--brand-text)' },
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)' },
     },
     '& .MuiFormHelperText-root': { color: '#f44336', marginLeft: 0 },
     '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
@@ -68,22 +68,22 @@ const fieldSx = {
 const selectSx = {
     borderRadius: 2,
     backgroundColor: 'rgba(255,255,255,0.05)',
-    color: '#FFFFFF',
-    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(212,175,55,0.3)' },
-    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37' },
-    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#D4AF37' },
-    '& .MuiSvgIcon-root': { color: '#D4AF37' },
+    color: 'var(--brand-text)',
+    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(var(--brand-primary-rgb),0.3)' },
+    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)' },
+    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--brand-primary)' },
+    '& .MuiSvgIcon-root': { color: 'var(--brand-primary)' },
 };
 
 const menuProps = {
     PaperProps: {
         sx: {
-            background: '#1a1a1a',
-            border: '1px solid rgba(212,175,55,0.3)',
+            background: 'var(--brand-surface)',
+            border: '1px solid rgba(var(--brand-primary-rgb),0.3)',
             '& .MuiMenuItem-root': {
-                color: '#FFF',
-                '&:hover': { backgroundColor: 'rgba(212,175,55,0.15)' },
-                '&.Mui-selected': { backgroundColor: 'rgba(212,175,55,0.25)', color: '#D4AF37' },
+                color: 'var(--brand-text)',
+                '&:hover': { backgroundColor: 'rgba(var(--brand-primary-rgb),0.15)' },
+                '&.Mui-selected': { backgroundColor: 'rgba(var(--brand-primary-rgb),0.25)', color: 'var(--brand-primary)' },
             },
         },
     },
@@ -96,36 +96,36 @@ const submitBtnSx = {
     fontSize: '1rem',
     fontWeight: 600,
     textTransform: 'none',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 4px 15px rgba(212,175,55,0.4)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.4)',
     transition: 'all 0.3s ease',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.5)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.5)',
         transform: 'translateY(-2px)',
     },
     '&:active': { transform: 'translateY(0)' },
     '&.Mui-disabled': {
-        background: 'rgba(212,175,55,0.3)',
+        background: 'rgba(var(--brand-primary-rgb),0.3)',
         color: 'rgba(0,0,0,0.5)',
     },
 };
 
 const labelSx = {
-    color: '#FFFFFF',
+    color: 'var(--brand-text)',
     m: 1,
     fontWeight: 600,
     fontSize: { xs: '0.9rem', sm: '1rem' },
 };
 
 const sectionTitleSx = {
-    color: '#D4AF37',
+    color: 'var(--brand-primary)',
     fontWeight: 700,
     fontSize: { xs: '1rem', sm: '1.1rem' },
     mb: 2,
     pb: 1,
-    borderBottom: '1px solid rgba(212,175,55,0.2)',
+    borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.2)',
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -358,7 +358,7 @@ const OrderConfirm = () => {
             <Box
                 sx={{
                     minHeight: '100vh',
-                    background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                    background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -368,7 +368,7 @@ const OrderConfirm = () => {
                         content: '""',
                         position: 'absolute',
                         inset: 0,
-                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15) 0%, transparent 50%)',
+                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb),0.15) 0%, transparent 50%)',
                         pointerEvents: 'none',
                     },
                 }}
@@ -380,9 +380,9 @@ const OrderConfirm = () => {
                                 sx={{
                                     p: 5,
                                     borderRadius: 4,
-                                    border: '2px solid #D4AF37',
-                                    boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                    background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                    border: '2px solid var(--brand-primary)',
+                                    boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                    background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                     textAlign: 'center',
                                     position: 'relative',
                                     overflow: 'hidden',
@@ -390,7 +390,7 @@ const OrderConfirm = () => {
                                         content: '""',
                                         position: 'absolute',
                                         inset: 0,
-                                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212,175,55,0.12) 0%, transparent 55%)',
+                                        backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb),0.12) 0%, transparent 55%)',
                                         pointerEvents: 'none',
                                     },
                                 }}
@@ -401,13 +401,13 @@ const OrderConfirm = () => {
                                         height: 80,
                                         mx: 'auto',
                                         mb: 2.5,
-                                        background: 'linear-gradient(135deg, rgba(212,175,55,0.2) 0%, rgba(212,175,55,0.05) 100%)',
-                                        border: '2px solid rgba(212,175,55,0.4)',
+                                        background: 'linear-gradient(135deg, rgba(var(--brand-primary-rgb),0.2) 0%, rgba(var(--brand-primary-rgb),0.05) 100%)',
+                                        border: '2px solid rgba(var(--brand-primary-rgb),0.4)',
                                     }}
                                 >
-                                    <ShoppingBagOutlinedIcon sx={{ fontSize: 38, color: 'rgba(212,175,55,0.7)' }} />
+                                    <ShoppingBagOutlinedIcon sx={{ fontSize: 38, color: 'rgba(var(--brand-primary-rgb),0.7)' }} />
                                 </Avatar>
-                                <Typography variant="h5" sx={{ color: '#D4AF37', fontWeight: 700, mb: 1 }}>
+                                <Typography variant="h5" sx={{ color: 'var(--brand-primary)', fontWeight: 700, mb: 1 }}>
                                     {t('orderConfirm.emptyCart')}
                                 </Typography>
                                 <Typography sx={{ color: 'rgba(255,255,255,0.6)', mb: 3.5, fontSize: '0.95rem' }}>
@@ -440,7 +440,7 @@ const OrderConfirm = () => {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+                background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
                 position: 'relative',
                 py: { xs: 2, sm: 3, md: 4 },
                 px: { xs: 1, sm: 2 }
@@ -456,12 +456,12 @@ const OrderConfirm = () => {
                                     onClick={() => navigate(-1)}
                                     size="small"
                                     sx={{
-                                        color: '#000',
+                                        color: 'var(--brand-on-light)',
                                         padding: { xs: '4px', sm: '5px', md: '6px' },
                                         transition: 'all 0.3s ease',
                                         flexShrink: 0,
                                         '&:hover svg': {
-                                            color: '#D4AF37',
+                                            color: 'var(--brand-primary)',
                                             transform: isRTL ? 'scale(1.2) rotate(10deg)' : 'scale(1.2) rotate(-10deg)',
                                         },
                                     }}
@@ -477,7 +477,7 @@ const OrderConfirm = () => {
                                         variant="h4"
                                         sx={{
                                             fontWeight: 800,
-                                            color: '#000',
+                                            color: 'var(--brand-on-light)',
                                             fontSize: { xs: '1.1rem', sm: '1.35rem', md: '1.6rem' },
                                             fontFamily: isRTL ? "'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif" : "'Montserrat', sans-serif",
                                             animation: 'titleFromTop 0.7s ease both',
@@ -487,10 +487,10 @@ const OrderConfirm = () => {
                                             },
                                         }}
                                     >
-                                        <Box component="span" sx={{ color: '#000' }}>
+                                        <Box component="span" sx={{ color: 'var(--brand-on-light)' }}>
                                             {t('orderConfirm.pageTitle')} -{' '}
                                         </Box>
-                                        <Box component="span" sx={{ color: '#D4AF37' }}>
+                                        <Box component="span" sx={{ color: 'var(--brand-primary)' }}>
                                             {isCustomer ? t('orderConfirm.customerOrder') : t('orderConfirm.guestOrder')}
                                         </Box>
                                     </Typography>
@@ -499,7 +499,7 @@ const OrderConfirm = () => {
                                         marginLeft: isRTL ? 'auto' : 0,
                                         marginRight: isRTL ? 0 : 'auto',
                                         height: { xs: 2, md: 3 },
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         transform: isRTL ? 'scaleX(-1)' : 'none',
                                         mt: { xs: 0.75, md: 1 },
                                         borderRadius: 1,
@@ -529,16 +529,16 @@ const OrderConfirm = () => {
                                                 sx={{
                                                     p: { xs: 2.5, sm: 3.5 },
                                                     borderRadius: 4,
-                                                    border: '2px solid #D4AF37',
-                                                    boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                                    background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                                    border: '2px solid var(--brand-primary)',
+                                                    boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                                    background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                                     position: 'relative',
                                                     overflow: 'hidden',
                                                     '&::before': {
                                                         content: '""',
                                                         position: 'absolute',
                                                         inset: 0,
-                                                        backgroundImage: 'radial-gradient(circle at 15% 80%, rgba(212,175,55,0.1) 0%, transparent 55%)',
+                                                        backgroundImage: 'radial-gradient(circle at 15% 80%, rgba(var(--brand-primary-rgb),0.1) 0%, transparent 55%)',
                                                         pointerEvents: 'none',
                                                     },
                                                 }}
@@ -563,7 +563,7 @@ const OrderConfirm = () => {
                                                             InputProps={{
                                                                 startAdornment: (
                                                                     <InputAdornment position="start">
-                                                                        <PersonIcon sx={{ color: '#D4AF37', fontSize: 20, mr: isRTL ? 2 : 0 }} />
+                                                                        <PersonIcon sx={{ color: 'var(--brand-primary)', fontSize: 20, mr: isRTL ? 2 : 0 }} />
                                                                     </InputAdornment>
                                                                 ),
                                                             }}
@@ -585,7 +585,7 @@ const OrderConfirm = () => {
                                                             InputProps={{
                                                                 startAdornment: (
                                                                     <InputAdornment position="start">
-                                                                        <EmailIcon sx={{ color: '#D4AF37', fontSize: 20, mr: isRTL ? 2 : 0 }} />
+                                                                        <EmailIcon sx={{ color: 'var(--brand-primary)', fontSize: 20, mr: isRTL ? 2 : 0 }} />
                                                                     </InputAdornment>
                                                                 ),
                                                             }}
@@ -600,16 +600,16 @@ const OrderConfirm = () => {
                                             sx={{
                                                 p: { xs: 2.5, sm: 3.5 },
                                                 borderRadius: 4,
-                                                border: '2px solid #D4AF37',
-                                                boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                                background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                                border: '2px solid var(--brand-primary)',
+                                                boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                                background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                                 position: 'relative',
                                                 overflow: 'hidden',
                                                 '&::before': {
                                                     content: '""',
                                                     position: 'absolute',
                                                     inset: 0,
-                                                    backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212,175,55,0.12) 0%, transparent 55%)',
+                                                    backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb),0.12) 0%, transparent 55%)',
                                                     pointerEvents: 'none',
                                                 },
                                             }}
@@ -636,7 +636,7 @@ const OrderConfirm = () => {
                                                         <Typography
                                                             variant="body1"
                                                             sx={{
-                                                                color: '#FFFFFF',
+                                                                color: 'var(--brand-text)',
                                                                 m: 1,
                                                                 fontWeight: 600,
                                                                 fontSize: { xs: '0.9rem', sm: '1rem' },
@@ -655,15 +655,15 @@ const OrderConfirm = () => {
                                                                     p: 1,
                                                                     height: '40px',
                                                                     borderRadius: 2,
-                                                                    border: '1px solid rgba(212,175,55,0.3)',
+                                                                    border: '1px solid rgba(var(--brand-primary-rgb),0.3)',
                                                                     backgroundColor: 'rgba(255,255,255,0.05)',
                                                                 }}
                                                             >
-                                                                <Typography sx={{ fontSize: '1rem', color: '#D4AF37' }}>
+                                                                <Typography sx={{ fontSize: '1rem', color: 'var(--brand-primary)' }}>
                                                                     🇯🇴
                                                                 </Typography>
                                                                 <Typography
-                                                                    sx={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.9rem' }}
+                                                                    sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.9rem' }}
                                                                 >
                                                                     +962
                                                                 </Typography>
@@ -680,7 +680,7 @@ const OrderConfirm = () => {
                                                                 InputProps={{
                                                                     startAdornment: (
                                                                         <InputAdornment position="start">
-                                                                            <PhoneAndroidIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                                            <PhoneAndroidIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                                         </InputAdornment>
                                                                     ),
                                                                 }}
@@ -706,7 +706,7 @@ const OrderConfirm = () => {
                                                                 MenuProps={menuProps}
                                                                 startAdornment={
                                                                     <InputAdornment position="start">
-                                                                        <LocationOnIcon sx={{ color: '#D4AF37', mr: isRTL ? 2 : 0, fontSize: 20 }} />
+                                                                        <LocationOnIcon sx={{ color: 'var(--brand-primary)', mr: isRTL ? 2 : 0, fontSize: 20 }} />
                                                                     </InputAdornment>
                                                                 }
                                                             >
@@ -720,7 +720,7 @@ const OrderConfirm = () => {
                                                                         <MenuItem key={gov} value={gov}>
                                                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', gap: 2 }}>
                                                                                 <Typography>{t(`governorates.${gov}`, { defaultValue: gov })}</Typography>
-                                                                                <Typography sx={{ color: '#D4AF37', fontWeight: 600 }}>
+                                                                                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 600 }}>
                                                                                     {shippingPrice} {t('orderConfirm.currency')}
                                                                                 </Typography>
                                                                             </Box>
@@ -749,7 +749,7 @@ const OrderConfirm = () => {
                                                         InputProps={{
                                                             startAdornment: (
                                                                 <InputAdornment position="start" sx={{ alignSelf: 'flex-start', mt: 1, ml: isRTL ? 1 : 0 }}>
-                                                                    <HomeIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                                    <HomeIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                                 </InputAdornment>
                                                             ),
                                                         }}
@@ -773,7 +773,7 @@ const OrderConfirm = () => {
                                                         InputProps={{
                                                             startAdornment: (
                                                                 <InputAdornment position="start" sx={{ alignSelf: 'flex-start', mt: 1, ml: isRTL ? 1 : 0 }}>
-                                                                    <NoteAltOutlinedIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                                    <NoteAltOutlinedIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                                 </InputAdornment>
                                                             ),
                                                         }}
@@ -787,16 +787,16 @@ const OrderConfirm = () => {
                                             sx={{
                                                 p: { xs: 2.5, sm: 3.5 },
                                                 borderRadius: 4,
-                                                border: '2px solid #D4AF37',
-                                                boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                                background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                                border: '2px solid var(--brand-primary)',
+                                                boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                                background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                                 position: 'relative',
                                                 overflow: 'hidden',
                                                 '&::before': {
                                                     content: '""',
                                                     position: 'absolute',
                                                     inset: 0,
-                                                    backgroundImage: 'radial-gradient(circle at 15% 80%, rgba(212,175,55,0.1) 0%, transparent 55%)',
+                                                    backgroundImage: 'radial-gradient(circle at 15% 80%, rgba(var(--brand-primary-rgb),0.1) 0%, transparent 55%)',
                                                     pointerEvents: 'none',
                                                 },
                                             }}
@@ -861,7 +861,7 @@ const OrderConfirm = () => {
                                                                 InputProps={{
                                                                     startAdornment: (
                                                                         <InputAdornment position="start">
-                                                                            <LocalOfferIcon sx={{ color: '#D4AF37', fontSize: 20 }} />
+                                                                            <LocalOfferIcon sx={{ color: 'var(--brand-primary)', fontSize: 20 }} />
                                                                         </InputAdornment>
                                                                     ),
                                                                 }}
@@ -881,7 +881,7 @@ const OrderConfirm = () => {
                                                             }}
                                                         >
                                                             {couponLoading ? (
-                                                                <CircularProgress size={18} sx={{ color: '#000' }} />
+                                                                <CircularProgress size={18} sx={{ color: 'var(--brand-primary-contrast)' }} />
                                                             ) : (
                                                                 t('orderConfirm.applyCoupon')
                                                             )}
@@ -910,7 +910,7 @@ const OrderConfirm = () => {
                                                             size="small"
                                                             onClick={() => navigate('/login')}
                                                             sx={{
-                                                                color: '#D4AF37',
+                                                                color: 'var(--brand-primary)',
                                                                 textTransform: 'none',
                                                                 fontWeight: 700,
                                                                 fontSize: '0.82rem',
@@ -936,9 +936,9 @@ const OrderConfirm = () => {
                                         sx={{
                                             p: { xs: 2.5, sm: 3.5 },
                                             borderRadius: 4,
-                                            border: '2px solid #D4AF37',
-                                            boxShadow: '0 8px 32px rgba(212,175,55,0.3)',
-                                            background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                                            border: '2px solid var(--brand-primary)',
+                                            boxShadow: '0 8px 32px rgba(var(--brand-primary-rgb),0.3)',
+                                            background: 'linear-gradient(135deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                             position: { xs: 'relative', lg: 'sticky' },
                                             top: { lg: 100 },
                                             overflow: 'hidden',
@@ -946,7 +946,7 @@ const OrderConfirm = () => {
                                                 content: '""',
                                                 position: 'absolute',
                                                 inset: 0,
-                                                backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(212,175,55,0.13) 0%, transparent 55%)',
+                                                backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(var(--brand-primary-rgb),0.13) 0%, transparent 55%)',
                                                 pointerEvents: 'none',
                                             },
                                         }}
@@ -966,12 +966,12 @@ const OrderConfirm = () => {
                                                         gap: 1.5,
                                                         p: 1.25,
                                                         borderRadius: 2,
-                                                        border: '1px solid rgba(212,175,55,0.2)',
+                                                        border: '1px solid rgba(var(--brand-primary-rgb),0.2)',
                                                         background: 'rgba(255,255,255,0.03)',
                                                         transition: 'all 0.25s ease',
                                                         '&:hover': {
-                                                            borderColor: 'rgba(212,175,55,0.45)',
-                                                            background: 'rgba(212,175,55,0.05)',
+                                                            borderColor: 'rgba(var(--brand-primary-rgb),0.45)',
+                                                            background: 'rgba(var(--brand-primary-rgb),0.05)',
                                                         },
                                                     }}
                                                 >
@@ -985,14 +985,14 @@ const OrderConfirm = () => {
                                                             objectFit: 'contain',
                                                             borderRadius: 1.5,
                                                             bgcolor: 'rgba(0,0,0,0.4)',
-                                                            border: '1px solid rgba(212,175,55,0.15)',
+                                                            border: '1px solid rgba(var(--brand-primary-rgb),0.15)',
                                                             flexShrink: 0,
                                                         }}
                                                     />
                                                     <Box sx={{ flex: 1, minWidth: 0 }}>
                                                         <Typography
                                                             noWrap
-                                                            sx={{ color: '#fff', fontWeight: 700, fontSize: '0.88rem', mb: 0.25 }}
+                                                            sx={{ color: 'var(--brand-text)', fontWeight: 700, fontSize: '0.88rem', mb: 0.25 }}
                                                         >
                                                             {item.name}
                                                         </Typography>
@@ -1012,7 +1012,7 @@ const OrderConfirm = () => {
                                                                     </Typography>
                                                                 )}
                                                             </Box>
-                                                            <Typography sx={{ color: '#D4AF37', fontWeight: 800, fontSize: '0.88rem' }}>
+                                                            <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 800, fontSize: '0.88rem' }}>
                                                                 {formattedNumber(Number(item.price) * item.quantity)} {t('orderConfirm.currency')}
                                                             </Typography>
                                                         </Box>
@@ -1021,7 +1021,7 @@ const OrderConfirm = () => {
                                             ))}
                                         </Box>
 
-                                        <Divider sx={{ borderColor: 'rgba(212,175,55,0.2)', mb: 2 }} />
+                                        <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.2)', mb: 2 }} />
 
                                         {/* Pricing */}
                                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, mb: 2.5 }}>
@@ -1029,7 +1029,7 @@ const OrderConfirm = () => {
                                                 <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' }}>
                                                     {t('orderConfirm.subtotal')}
                                                 </Typography>
-                                                <Typography sx={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem' }}>
+                                                <Typography sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '0.9rem' }}>
                                                     {formattedNumber(cartTotal)} {t('orderConfirm.currency')}
                                                 </Typography>
                                             </Box>
@@ -1050,19 +1050,19 @@ const OrderConfirm = () => {
                                                     <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' }}>
                                                         {t('orderConfirm.shippingFee')}
                                                     </Typography>
-                                                    <Typography sx={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem' }}>
+                                                    <Typography sx={{ color: 'var(--brand-text)', fontWeight: 600, fontSize: '0.9rem' }}>
                                                         {formattedNumber(shippingFee)} {t('orderConfirm.currency')}
                                                     </Typography>
                                                 </Box>
                                             )}
 
-                                            <Divider sx={{ borderColor: 'rgba(212,175,55,0.15)' }} />
+                                            <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.15)' }} />
 
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                                                <Typography sx={{ color: '#D4AF37', fontWeight: 800, fontSize: '1rem' }}>
+                                                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 800, fontSize: '1rem' }}>
                                                     {t('orderConfirm.total')}
                                                 </Typography>
-                                                <Typography sx={{ color: '#D4AF37', fontWeight: 900, fontSize: '1.4rem' }}>
+                                                <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 900, fontSize: '1.4rem' }}>
                                                     {formattedNumber(finalTotal)} {t('orderConfirm.currency')}
                                                 </Typography>
                                             </Box>
@@ -1078,7 +1078,7 @@ const OrderConfirm = () => {
                                         >
                                             {isLoading ? (
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                                    <CircularProgress size={20} sx={{ color: '#000' }} />
+                                                    <CircularProgress size={20} sx={{ color: 'var(--brand-primary-contrast)' }} />
                                                     <span>{t('orderConfirm.placingOrder')}</span>
                                                 </Box>
                                             ) : (

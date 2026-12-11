@@ -46,7 +46,7 @@ const MAIN_IMAGE_SX = {
 };
 
 const pageShellSx = {
-    background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F4 50%, #EFEFEF 100%)',
+    background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F4 50%, #EFEFEF 100%)',
     py: { xs: 2, sm: 3, md: 4 },
     px: { xs: 1, sm: 2 },
     position: 'relative',
@@ -60,28 +60,28 @@ const goldBtnSx = {
     fontFamily: "'Montserrat', sans-serif",
     fontSize: { xs: '0.9rem', md: '0.95rem' },
     borderRadius: '12px',
-    color: '#000',
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    boxShadow: '0 4px 18px rgba(212,175,55,0.35)',
+    color: 'var(--brand-primary-contrast)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    boxShadow: '0 4px 18px rgba(var(--brand-primary-rgb),0.35)',
     transition: 'all 0.3s ease',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 8px 28px rgba(212,175,55,0.45)',
+        boxShadow: '0 8px 28px rgba(var(--brand-primary-rgb),0.45)',
     },
 };
 
 const chipSx = {
-    color: '#fff',
-    borderColor: 'rgba(212,175,55,0.45)',
-    background: 'rgba(212,175,55,0.06)',
+    color: 'var(--brand-text)',
+    borderColor: 'rgba(var(--brand-primary-rgb),0.45)',
+    background: 'rgba(var(--brand-primary-rgb),0.06)',
     fontFamily: "'Montserrat', sans-serif",
     fontWeight: 600,
     fontSize: { xs: '0.72rem', sm: '0.75rem' },
     transition: 'all 0.25s ease',
     '&:hover': {
-        borderColor: '#D4AF37',
-        background: 'rgba(212,175,55,0.12)',
+        borderColor: 'var(--brand-primary)',
+        background: 'rgba(var(--brand-primary-rgb),0.12)',
     },
 };
 
@@ -95,7 +95,7 @@ const goldTitleUnderlineSx = (isRTL) => ({
     marginLeft: isRTL ? 'auto' : 0,
     marginRight: isRTL ? 0 : 'auto',
     height: { xs: 2, md: 3 },
-    background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+    background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
     transform: isRTL ? 'scaleX(-1)' : 'none',
     mt: { xs: 0.75, md: 1 },
     borderRadius: 1,
@@ -116,7 +116,7 @@ const labelRowSx = {
 };
 
 const labelTextSx = (isRTL) => ({
-    color: 'rgba(212,175,55,0.9)',
+    color: 'rgba(var(--brand-primary-rgb),0.9)',
     fontWeight: 700,
     fontFamily: fontSans(isRTL),
     fontSize: '0.78rem',
@@ -239,9 +239,9 @@ const PerfumeDetails = () => {
                         elevation={0}
                         sx={{
                             borderRadius: { xs: '14px', md: '20px' },
-                            border: '2px solid rgba(212,175,55,0.35)',
+                            border: '2px solid rgba(var(--brand-primary-rgb),0.35)',
                             overflow: 'hidden',
-                            background: 'linear-gradient(145deg, #0f0f0f 0%, #1a1a1a 100%)',
+                            background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                             p: { xs: 2, md: 3 },
                         }}
                     >
@@ -256,7 +256,7 @@ const PerfumeDetails = () => {
                             <Skeleton
                                 variant="rounded"
                                 sx={{
-                                    bgcolor: 'rgba(212,175,55,0.08)',
+                                    bgcolor: 'rgba(var(--brand-primary-rgb),0.08)',
                                     borderRadius: '16px',
                                     width: '100%',
                                     maxWidth: IMAGE_COLUMN_MAX,
@@ -273,7 +273,7 @@ const PerfumeDetails = () => {
                                         height={34}
                                         sx={{
                                             mb: 1.2,
-                                            bgcolor: 'rgba(212,175,55,0.07)',
+                                            bgcolor: 'rgba(var(--brand-primary-rgb),0.07)',
                                             borderRadius: '10px',
                                         }}
                                     />
@@ -300,7 +300,7 @@ const PerfumeDetails = () => {
                                 sx={{
                                     mb: 2,
                                     fontWeight: 700,
-                                    color: '#1a1a1a',
+                                    color: 'var(--brand-surface)',
                                     fontFamily: isRTL
                                         ? "'Noto Sans Arabic', Georgia, serif"
                                         : "'Playfair Display', serif",
@@ -347,12 +347,12 @@ const PerfumeDetails = () => {
                                     size="small"
                                     aria-label={t('perfumeDetails.backToList')}
                                     sx={{
-                                        color: '#000',
+                                        color: 'var(--brand-on-light)',
                                         padding: { xs: '4px', sm: '5px', md: '6px' },
                                         transition: 'all 0.3s ease',
                                         flexShrink: 0,
                                         '&:hover svg': {
-                                            color: '#D4AF37',
+                                            color: 'var(--brand-primary)',
                                             transform: isRTL
                                                 ? 'scale(1.2) rotate(10deg)'
                                                 : 'scale(1.2) rotate(-10deg)',
@@ -382,7 +382,7 @@ const PerfumeDetails = () => {
                                         component="div"
                                         sx={{
                                             fontWeight: 800,
-                                            color: '#000',
+                                            color: 'var(--brand-on-light)',
                                             lineHeight: 1.35,
                                             fontSize: { xs: '0.95rem', sm: '1.15rem', md: '1.3rem' },
                                             fontFamily: fontSans(isRTL),
@@ -396,10 +396,10 @@ const PerfumeDetails = () => {
                                             },
                                         }}
                                     >
-                                        <Box component="span" sx={{ color: '#000' }}>
+                                        <Box component="span" sx={{ color: 'var(--brand-on-light)' }}>
                                             {t('perfumeDetails.detailsLabel')}
                                         </Box>{' '}
-                                        <Box component="span" sx={{ color: '#D4AF37' }}>
+                                        <Box component="span" sx={{ color: 'var(--brand-primary)' }}>
                                             - {displayName}
                                         </Box>
                                     </Typography>
@@ -412,15 +412,15 @@ const PerfumeDetails = () => {
                             <Paper
                                 elevation={0}
                                 sx={{
-                                    background: 'linear-gradient(145deg, #0c0c0c 0%, #1a1a1a 100%)',
+                                    background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
                                     border: {
-                                        xs: '1.5px solid rgba(212,175,55,0.5)',
-                                        md: '2px solid #D4AF37',
+                                        xs: '1.5px solid rgba(var(--brand-primary-rgb),0.5)',
+                                        md: '2px solid var(--brand-primary)',
                                     },
                                     borderRadius: { xs: '16px', md: '22px' },
                                     overflow: 'hidden',
                                     boxShadow:
-                                        '0 24px 64px rgba(0,0,0,0.2), 0 0 48px rgba(212,175,55,0.06)',
+                                        '0 24px 64px rgba(0,0,0,0.2), 0 0 48px rgba(var(--brand-primary-rgb),0.06)',
                                     '&::before': {
                                         content: '""',
                                         position: 'absolute',
@@ -437,7 +437,7 @@ const PerfumeDetails = () => {
                                             md: 'minmax(200px, 0.34fr) minmax(0, 1fr)',
                                         },
                                          backgroundImage:
-                                            'radial-gradient(circle at 80% 15%, rgba(212,175,55,0.08) 0%, transparent 55%)',
+                                            'radial-gradient(circle at 80% 15%, rgba(var(--brand-primary-rgb),0.08) 0%, transparent 55%)',
                                         gap: { xs: 2, md: 3 },
                                         p: { xs: 2, sm: 2.5, md: 3.25 },
                                         direction: isRTL ? 'rtl' : 'ltr',
@@ -457,8 +457,8 @@ const PerfumeDetails = () => {
                                                 position: 'relative',
                                                 borderRadius: '18px',
                                                 overflow: 'hidden',
-                                                background: 'linear-gradient(160deg, #141414, #0a0a0a)',
-                                                border: '1px solid rgba(212,175,55,0.15)',
+                                                background: 'linear-gradient(160deg, #141414, var(--brand-background))',
+                                                border: '1px solid rgba(var(--brand-primary-rgb),0.15)',
                                                 mb: 1.25,
                                                 ...mainImageFrameSx,
                                             }}
@@ -502,14 +502,14 @@ const PerfumeDetails = () => {
                                                         cursor: 'pointer',
                                                         border:
                                                             idx === activeImage
-                                                                ? '2px solid #D4AF37'
+                                                                ? '2px solid var(--brand-primary)'
                                                                 : '1px solid rgba(255,255,255,0.14)',
                                                         opacity: idx === activeImage ? 1 : 0.72,
                                                         transition:
                                                             'opacity 0.28s ease, border-color 0.28s ease, transform 0.28s ease',
                                                         '&:hover': {
                                                             opacity: 1,
-                                                            borderColor: 'rgba(212,175,55,0.65)',
+                                                            borderColor: 'rgba(var(--brand-primary-rgb),0.65)',
                                                             transform: 'scale(1.06)',
                                                         },
                                                     }}
@@ -547,7 +547,7 @@ const PerfumeDetails = () => {
 
                                         <Typography
                                             sx={{
-                                                color: '#fff',
+                                                color: 'var(--brand-text)',
                                                 fontWeight: 800,
                                                 mb: 0.75,
                                                 fontSize: { xs: '1.35rem', md: '1.75rem' },
@@ -593,8 +593,8 @@ const PerfumeDetails = () => {
                                                     variant="outlined"
                                                     sx={{
                                                         ...chipSx,
-                                                        borderColor: 'rgba(212,175,55,0.55)',
-                                                        background: 'rgba(212,175,55,0.1)',
+                                                        borderColor: 'rgba(var(--brand-primary-rgb),0.55)',
+                                                        background: 'rgba(var(--brand-primary-rgb),0.1)',
                                                         fontFamily: fontSans(isRTL),
                                                     }}
                                                 />
@@ -625,14 +625,14 @@ const PerfumeDetails = () => {
                                             </Stack>
                                         </Box>
 
-                                        <Divider sx={{ borderColor: 'rgba(212,175,55,0.2)', my: 0.5 }} />
+                                        <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.2)', my: 0.5 }} />
 
                                         <Box sx={{ ...labelRowSx, mb: 1.25 }}>
                                             <Typography
                                                 component="div"
                                                 sx={{
                                                     ...labelTextSx(isRTL),
-                                                    color: '#D4AF37',
+                                                    color: 'var(--brand-primary)',
                                                     fontSize: '0.85rem',
                                                 }}
                                             >
@@ -660,19 +660,19 @@ const PerfumeDetails = () => {
                                                             fontWeight: 700,
                                                             fontFamily: fontSans(isRTL),
                                                             minWidth: 92,
-                                                            borderColor: '#D4AF37',
+                                                            borderColor: 'var(--brand-primary)',
                                                             color:
-                                                                selectedSize === s.size ? '#000' : '#D4AF37',
+                                                                selectedSize === s.size ? 'var(--brand-background)' : 'var(--brand-primary)',
                                                             background:
                                                                 selectedSize === s.size
-                                                                    ? 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)'
+                                                                    ? 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)'
                                                                     : 'transparent',
                                                             '&:hover': {
-                                                                borderColor: '#F4D03F',
+                                                                borderColor: 'var(--brand-secondary)',
                                                                 background:
                                                                     selectedSize === s.size
-                                                                        ? 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)'
-                                                                        : 'rgba(212,175,55,0.12)',
+                                                                        ? 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)'
+                                                                        : 'rgba(var(--brand-primary-rgb),0.12)',
                                                             },
                                                         }}
                                                     >
@@ -698,9 +698,9 @@ const PerfumeDetails = () => {
                                                     sx={{
                                                         p: 1.5,
                                                         borderRadius: '14px',
-                                                        border: '1px solid rgba(212,175,55,0.28)',
+                                                        border: '1px solid rgba(var(--brand-primary-rgb),0.28)',
                                                         background:
-                                                            'linear-gradient(145deg, rgba(212,175,55,0.08) 0%, rgba(0,0,0,0.2) 100%)',
+                                                            'linear-gradient(145deg, rgba(var(--brand-primary-rgb),0.08) 0%, rgba(0,0,0,0.2) 100%)',
                                                     }}
                                                 >
                                                     <Typography
@@ -716,7 +716,7 @@ const PerfumeDetails = () => {
                                                     </Typography>
                                                     <Typography
                                                         sx={{
-                                                            color: '#D4AF37',
+                                                            color: 'var(--brand-primary)',
                                                             fontWeight: 800,
                                                             fontSize: { xs: '1.1rem', sm: '1.25rem' },
                                                             fontFamily: fontSans(isRTL),
@@ -760,7 +760,7 @@ const PerfumeDetails = () => {
                                                     </Typography>
                                                     <Typography
                                                         sx={{
-                                                            color: '#fff',
+                                                            color: 'var(--brand-text)',
                                                             fontWeight: 800,
                                                             fontSize: { xs: '1.1rem', sm: '1.25rem' },
                                                             fontFamily: fontSans(isRTL),
@@ -776,8 +776,8 @@ const PerfumeDetails = () => {
                                                     sx={{
                                                         p: 1.5,
                                                         borderRadius: '14px',
-                                                        border: '1px solid rgba(212,175,55,0.35)',
-                                                        background: 'rgba(212,175,55,0.06)',
+                                                        border: '1px solid rgba(var(--brand-primary-rgb),0.35)',
+                                                        background: 'rgba(var(--brand-primary-rgb),0.06)',
                                                         display: 'flex',
                                                         flexDirection: 'column',
                                                         alignItems: 'stretch',
@@ -815,10 +815,10 @@ const PerfumeDetails = () => {
                                                             onClick={handleDecrease}
                                                             size="small"
                                                             sx={{
-                                                                color: '#fff',
+                                                                color: 'var(--brand-text)',
                                                                 '&:hover': {
-                                                                    background: 'rgba(212,175,55,0.15)',
-                                                                    color: '#D4AF37',
+                                                                    background: 'rgba(var(--brand-primary-rgb),0.15)',
+                                                                    color: 'var(--brand-primary)',
                                                                 },
                                                             }}
                                                         >
@@ -828,7 +828,7 @@ const PerfumeDetails = () => {
                                                             sx={{
                                                                 minWidth: 36,
                                                                 textAlign: 'center',
-                                                                color: '#fff',
+                                                                color: 'var(--brand-text)',
                                                                 fontWeight: 800,
                                                                 fontFamily: fontSans(isRTL),
                                                                 fontSize: '1.05rem',
@@ -842,10 +842,10 @@ const PerfumeDetails = () => {
                                                             onClick={handleIncrease}
                                                             size="small"
                                                             sx={{
-                                                                color: '#fff',
+                                                                color: 'var(--brand-text)',
                                                                 '&:hover': {
-                                                                    background: 'rgba(212,175,55,0.15)',
-                                                                    color: '#D4AF37',
+                                                                    background: 'rgba(var(--brand-primary-rgb),0.15)',
+                                                                    color: 'var(--brand-primary)',
                                                                 },
                                                             }}
                                                         >

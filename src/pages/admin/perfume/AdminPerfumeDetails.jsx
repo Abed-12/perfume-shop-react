@@ -66,21 +66,21 @@ const fieldSx = {
     '& .MuiOutlinedInput-root': {
         borderRadius: '10px',
         backgroundColor: 'rgba(255,255,255,0.04)',
-        color: '#FFFFFF',
+        color: 'var(--brand-text)',
         fontSize: { xs: '0.82rem', sm: '0.88rem', md: '0.9rem' },
-        '& input, & textarea': { color: '#FFFFFF', fontSize: 'inherit', py: { xs: '8px', sm: '10px' } },
+        '& input, & textarea': { color: 'var(--brand-text)', fontSize: 'inherit', py: { xs: '8px', sm: '10px' } },
         '& input::placeholder, & textarea::placeholder': { fontSize: { xs: '0.72rem', sm: '0.78rem', md: '0.8rem' } },
-        '& fieldset': { borderColor: 'rgba(212,175,55,0.25)' },
-        '&:hover fieldset': { borderColor: '#D4AF37' },
-        '&.Mui-focused fieldset': { borderColor: '#D4AF37', borderWidth: '2px' },
+        '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.25)' },
+        '&:hover fieldset': { borderColor: 'var(--brand-primary)' },
+        '&.Mui-focused fieldset': { borderColor: 'var(--brand-primary)', borderWidth: '2px' },
         '&.Mui-disabled': {
             '& input, & textarea': { WebkitTextFillColor: 'rgba(255,255,255,0.5)' },
-            '& fieldset': { borderColor: 'rgba(212,175,55,0.1)' },
+            '& fieldset': { borderColor: 'rgba(var(--brand-primary-rgb),0.1)' },
             backgroundColor: 'rgba(255,255,255,0.02)',
         },
     },
-    '& .MuiSelect-icon': { color: '#D4AF37' },
-    '& .MuiFormHelperText-root': { color: '#D4AF37', fontSize: { xs: '0.68rem', sm: '0.72rem', md: '0.75rem' }, marginLeft: '4px' },
+    '& .MuiSelect-icon': { color: 'var(--brand-primary)' },
+    '& .MuiFormHelperText-root': { color: 'var(--brand-primary)', fontSize: { xs: '0.68rem', sm: '0.72rem', md: '0.75rem' }, marginLeft: '4px' },
     '& input[type=number]::-webkit-inner-spin-button, & input[type=number]::-webkit-outer-spin-button': {
         WebkitAppearance: 'none',
     },
@@ -93,17 +93,17 @@ const goldBtnSx = {
     fontWeight: 700,
     textTransform: 'none',
     fontSize: { xs: '0.75rem', sm: '0.85rem', md: '0.92rem' },
-    background: 'linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%)',
-    color: '#000',
-    boxShadow: '0 4px 15px rgba(212,175,55,0.3)',
+    background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)',
+    color: 'var(--brand-primary-contrast)',
+    boxShadow: '0 4px 15px rgba(var(--brand-primary-rgb),0.3)',
     transition: 'all 0.3s',
     '&:hover': {
-        background: 'linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%)',
+        background: 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)',
         transform: 'translateY(-2px)',
-        boxShadow: '0 6px 20px rgba(212,175,55,0.4)',
+        boxShadow: '0 6px 20px rgba(var(--brand-primary-rgb),0.4)',
     },
     '&.Mui-disabled': {
-        background: 'rgba(212,175,55,0.25)',
+        background: 'rgba(var(--brand-primary-rgb),0.25)',
         color: 'rgba(0,0,0,0.45)',
     },
 };
@@ -111,13 +111,13 @@ const goldBtnSx = {
 const menuProps = {
     PaperProps: {
         sx: {
-            background: '#1a1a1a',
-            border: '1px solid rgba(212,175,55,0.3)',
+            background: 'var(--brand-surface)',
+            border: '1px solid rgba(var(--brand-primary-rgb),0.3)',
             '& .MuiMenuItem-root': {
                 fontSize: { xs: '0.8rem', sm: '0.88rem', md: '0.9rem' },
-                color: '#FFF',
-                '&:hover': { backgroundColor: 'rgba(212,175,55,0.15)' },
-                '&.Mui-selected': { backgroundColor: 'rgba(212,175,55,0.25)', color: '#D4AF37' },
+                color: 'var(--brand-text)',
+                '&:hover': { backgroundColor: 'rgba(var(--brand-primary-rgb),0.15)' },
+                '&.Mui-selected': { backgroundColor: 'rgba(var(--brand-primary-rgb),0.25)', color: 'var(--brand-primary)' },
             },
         },
     },
@@ -125,18 +125,18 @@ const menuProps = {
 
 const DetailsSkeleton = () => (
     <Paper elevation={0} sx={{
-        background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-        border: '2px solid #D4AF37',
+        background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+        border: '2px solid var(--brand-primary)',
         borderRadius: { xs: '14px', sm: '16px', md: '20px' },
         overflow: 'hidden',
     }}>
-        <Box sx={{ p: { xs: 2, sm: 2.5, md: 3 }, borderBottom: '1px solid rgba(212,175,55,0.2)', display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2 } }}>
-            <Skeleton variant="rounded" width={40} height={40} sx={{ bgcolor: 'rgba(212,175,55,0.1)', borderRadius: '11px', flexShrink: 0 }} />
+        <Box sx={{ p: { xs: 2, sm: 2.5, md: 3 }, borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.2)', display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2 } }}>
+            <Skeleton variant="rounded" width={40} height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)', borderRadius: '11px', flexShrink: 0 }} />
             <Box sx={{ flex: 1 }}>
-                <Skeleton variant="text" width="42%" height={24} sx={{ bgcolor: 'rgba(212,175,55,0.1)' }} />
+                <Skeleton variant="text" width="42%" height={24} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.1)' }} />
                 <Box sx={{ display: 'flex', gap: 1, mt: 0.5 }}>
-                    <Skeleton variant="rounded" width={60} height={20} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '20px' }} />
-                    <Skeleton variant="rounded" width={44} height={20} sx={{ bgcolor: 'rgba(212,175,55,0.08)', borderRadius: '20px' }} />
+                    <Skeleton variant="rounded" width={60} height={20} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '20px' }} />
+                    <Skeleton variant="rounded" width={44} height={20} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)', borderRadius: '20px' }} />
                 </Box>
             </Box>
         </Box>
@@ -144,11 +144,11 @@ const DetailsSkeleton = () => (
             <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
                 <Grid size={{ xs: 12, md: 6 }}>
                     {[...Array(7)].map((_, i) => (
-                        <Skeleton key={i} variant="rounded" height={42} sx={{ bgcolor: 'rgba(212,175,55,0.07)', borderRadius: '10px', mb: 1.5 }} />
+                        <Skeleton key={i} variant="rounded" height={42} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.07)', borderRadius: '10px', mb: 1.5 }} />
                     ))}
                 </Grid>
                 <Grid size={{ xs: 12, md: 6 }}>
-                    <Skeleton variant="rounded" height={300} sx={{ bgcolor: 'rgba(212,175,55,0.07)', borderRadius: '15px' }} />
+                    <Skeleton variant="rounded" height={300} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.07)', borderRadius: '15px' }} />
                 </Grid>
             </Grid>
         </Box>
@@ -158,9 +158,9 @@ const DetailsSkeleton = () => (
 const InfoRow = ({ icon, label, children }) => (
     <Box sx={{
         display: 'flex', alignItems: 'flex-start', gap: { xs: 1, sm: 1.5 }, py: { xs: 0.8, sm: 1 },
-        borderBottom: '1px solid rgba(212,175,55,0.07)',
+        borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.07)',
     }}>
-        <Box sx={{ color: '#D4AF37', mt: 0.15, flexShrink: 0, opacity: 0.8, '& svg': { fontSize: { xs: '14px', sm: '16px', md: '17px' } } }}>{icon}</Box>
+        <Box sx={{ color: 'var(--brand-primary)', mt: 0.15, flexShrink: 0, opacity: 0.8, '& svg': { fontSize: { xs: '14px', sm: '16px', md: '17px' } } }}>{icon}</Box>
         <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography sx={{ fontSize: { xs: '0.65rem', sm: '0.68rem', md: '0.7rem' }, color: 'rgba(255,255,255,0.37)', fontWeight: 700, mb: 0.4 }}>
                 {label}
@@ -173,9 +173,9 @@ const InfoRow = ({ icon, label, children }) => (
 const SectionTitle = ({ children }) => (
     <Box sx={{
         display: 'flex', alignItems: 'center', gap: 1.5, my: { xs: 1.5, sm: 2 },
-        '&::after': { content: '""', flex: 1, height: '1px', background: 'rgba(212,175,55,0.18)' },
+        '&::after': { content: '""', flex: 1, height: '1px', background: 'rgba(var(--brand-primary-rgb),0.18)' },
     }}>
-        <Typography sx={{ fontSize: { xs: '0.75rem', sm: '0.8rem', md: '0.85rem' }, fontWeight: 700, color: '#D4AF37', whiteSpace: 'nowrap' }}>
+        <Typography sx={{ fontSize: { xs: '0.75rem', sm: '0.8rem', md: '0.85rem' }, fontWeight: 700, color: 'var(--brand-primary)', whiteSpace: 'nowrap' }}>
             {children}
         </Typography>
     </Box>
@@ -184,10 +184,10 @@ const SectionTitle = ({ children }) => (
 const SectionHeader = ({ title, children }) => (
     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', my: { xs: 1.5, sm: 2 }, gap: 1.5 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1, minWidth: 0 }}>
-            <Typography sx={{ fontSize: { xs: '0.75rem', sm: '0.8rem', md: '0.85rem' }, fontWeight: 700, color: '#D4AF37', whiteSpace: 'nowrap' }}>
+            <Typography sx={{ fontSize: { xs: '0.75rem', sm: '0.8rem', md: '0.85rem' }, fontWeight: 700, color: 'var(--brand-primary)', whiteSpace: 'nowrap' }}>
                 {title}
             </Typography>
-            <Box sx={{ flex: 1, height: '1px', background: 'rgba(212,175,55,0.18)' }} />
+            <Box sx={{ flex: 1, height: '1px', background: 'rgba(var(--brand-primary-rgb),0.18)' }} />
         </Box>
         <Box sx={{ display: 'flex', gap: { xs: 0.5, sm: 1 }, flexShrink: 0 }}>
             {children}
@@ -362,7 +362,7 @@ const AdminPerfumeDetails = () => {
 
     if (isLoading) {
         return (
-            <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)', py: { xs: 2, sm: 3, md: 4 }, px: { xs: 1, sm: 2 } }}>
+            <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)', py: { xs: 2, sm: 3, md: 4 }, px: { xs: 1, sm: 2 } }}>
                 <Container maxWidth="lg"><DetailsSkeleton /></Container>
             </Box>
         );
@@ -371,13 +371,13 @@ const AdminPerfumeDetails = () => {
     return (
         <Box sx={{
             minHeight: '100vh',
-            background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #EFEFEF 100%)',
+            background: 'linear-gradient(135deg, var(--brand-light-background) 0%, #F5F5F5 50%, #EFEFEF 100%)',
             py: { xs: 2, sm: 3, md: 4 },
             px: { xs: 1, sm: 2 },
             position: 'relative',
             '&::before': {
                 content: '""', position: 'absolute', inset: 0,
-                backgroundImage: 'radial-gradient(circle at 80% 15%, rgba(212,175,55,0.07) 0%, transparent 55%)',
+                backgroundImage: 'radial-gradient(circle at 80% 15%, rgba(var(--brand-primary-rgb),0.07) 0%, transparent 55%)',
                 pointerEvents: 'none',
             },
         }}>
@@ -392,9 +392,9 @@ const AdminPerfumeDetails = () => {
                                     onClick={() => navigate('/admin-panel/perfumes')}
                                     size="small"
                                     sx={{
-                                        color: '#000', padding: { xs: '4px', sm: '5px', md: '6px' }, transition: 'all 0.3s ease',
+                                        color: 'var(--brand-on-light)', padding: { xs: '4px', sm: '5px', md: '6px' }, transition: 'all 0.3s ease',
                                         '&:hover svg': {
-                                            color: '#D4AF37',
+                                            color: 'var(--brand-primary)',
                                             transform: isRTL ? 'scale(1.2) rotate(10deg)' : 'scale(1.2) rotate(-10deg)',
                                         },
                                     }}
@@ -406,16 +406,16 @@ const AdminPerfumeDetails = () => {
                                 </IconButton>
                                 <Box>
                                     <Typography variant="h5" sx={{
-                                        fontWeight: 800, color: '#000', lineHeight: 1.1,
+                                        fontWeight: 800, color: 'var(--brand-on-light)', lineHeight: 1.1,
                                         fontSize: { xs: '1rem', sm: '1.2rem', md: '1.5rem' },
                                     }}>
                                         {t('admin.perfume.detail.details')}{' '}
-                                        <span style={{ color: '#D4AF37' }}> - {displayName}</span>
+                                        <span style={{ color: 'var(--brand-primary)' }}> - {displayName}</span>
                                     </Typography>
                                     <Box sx={{
                                         width: { xs: '100%', sm: isRTL ? 300 : 380, md: isRTL ? 400 : 500 },
                                         height: { xs: 2, md: 3 },
-                                        background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
+                                        background: 'linear-gradient(90deg, transparent, var(--brand-primary), transparent)',
                                         mt: { xs: 0.5, md: 1 },
                                     }} />
                                 </Box>
@@ -425,18 +425,18 @@ const AdminPerfumeDetails = () => {
                         {/* Main Card */}
                         <Slide direction="up" in timeout={1000}>
                             <Paper elevation={0} sx={{
-                                background: 'linear-gradient(145deg, #000000 0%, #1a1a1a 100%)',
-                                border: { xs: '1.5px solid #D4AF37', md: '2px solid #D4AF37' },
+                                background: 'linear-gradient(145deg, var(--brand-background) 0%, var(--brand-surface) 100%)',
+                                border: { xs: '1.5px solid var(--brand-primary)', md: '2px solid var(--brand-primary)' },
                                 borderRadius: { xs: '14px', sm: '16px', md: '20px' },
                                 overflow: 'hidden',
-                                boxShadow: '0 20px 60px rgba(0,0,0,0.18), 0 0 40px rgba(212,175,55,0.05)',
+                                boxShadow: '0 20px 60px rgba(0,0,0,0.18), 0 0 40px rgba(var(--brand-primary-rgb),0.05)',
                             }}>
 
                                 {/* Card Header */}
                                 <Box sx={{
                                     p: { xs: 1.5, sm: 2, md: 3 },
-                                    borderBottom: '1px solid rgba(212,175,55,0.18)',
-                                    background: 'rgba(212,175,55,0.025)',
+                                    borderBottom: '1px solid rgba(var(--brand-primary-rgb),0.18)',
+                                    background: 'rgba(var(--brand-primary-rgb),0.025)',
                                     display: 'flex', alignItems: 'center',
                                     gap: { xs: 1.2, sm: 1.5, md: 2 },
                                     mb: -3,
@@ -447,19 +447,19 @@ const AdminPerfumeDetails = () => {
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         position: 'relative', flexShrink: 0
                                     }}>
-                                        <SpaIcon sx={{ color: '#D4AF37', fontSize: { xs: 16, sm: 18, md: 22 } }} />
+                                        <SpaIcon sx={{ color: 'var(--brand-primary)', fontSize: { xs: 16, sm: 18, md: 22 } }} />
                                         <Box sx={{
                                             position: 'absolute', inset: -5, borderRadius: '50%',
                                             border: '2px solid transparent',
-                                            borderTopColor: '#D4AF37',
-                                            borderRightColor: 'rgba(212,175,55,0.15)',
+                                            borderTopColor: 'var(--brand-primary)',
+                                            borderRightColor: 'rgba(var(--brand-primary-rgb),0.15)',
                                             animation: 'spin 9s linear infinite',
                                             '@keyframes spin': { to: { transform: 'rotate(360deg)' } },
                                         }} />
                                     </Box>
                                     <Box sx={{ flex: 1, minWidth: 0 }}>
                                         <Typography sx={{
-                                            color: '#D4AF37', fontWeight: 700,
+                                            color: 'var(--brand-primary)', fontWeight: 700,
                                             fontSize: { xs: '0.88rem', sm: '0.95rem', md: '1.08rem' },
                                             lineHeight: 1.2,
                                             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
@@ -468,7 +468,7 @@ const AdminPerfumeDetails = () => {
                                         </Typography>
                                         <Box sx={{ display: 'flex', gap: 0.6, mt: 0.5, flexWrap: 'wrap' }}>
                                             <Chip label={perfume?.brand} size="small"
-                                                sx={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.32)', color: '#D4AF37', fontSize: { xs: '0.6rem', sm: '0.65rem', md: '0.67rem' }, fontWeight: 700, height: { xs: 18, sm: 20, md: 21 } }} />
+                                                sx={{ background: 'rgba(var(--brand-primary-rgb),0.1)', border: '1px solid rgba(var(--brand-primary-rgb),0.32)', color: 'var(--brand-primary)', fontSize: { xs: '0.6rem', sm: '0.65rem', md: '0.67rem' }, fontWeight: 700, height: { xs: 18, sm: 20, md: 21 } }} />
                                             <Chip
                                                 label={formData.active ? t('admin.perfume.detail.active') : t('admin.perfume.detail.inactive')}
                                                 size="small"
@@ -504,7 +504,7 @@ const AdminPerfumeDetails = () => {
                                                         <Button
                                                             startIcon={
                                                                 isSaving
-                                                                    ? <CircularProgress size={11} sx={{ color: '#000', ml: isRTL ? 1 : 0 }} />
+                                                                    ? <CircularProgress size={11} sx={{ color: 'var(--brand-primary-contrast)', ml: isRTL ? 1 : 0 }} />
                                                                     : <SaveIcon sx={{ ml: isRTL ? 1 : 0, fontSize: { xs: '0.85rem', sm: '0.9rem', md: '1rem' } }} />
                                                             }
                                                             onClick={handleSave}
@@ -553,7 +553,7 @@ const AdminPerfumeDetails = () => {
                                                             <Box sx={{ display: 'flex', gap: 0.6, flexWrap: 'wrap', mt: 0.3 }}>
                                                                 {formData.perfumeSeasons.map(season => (
                                                                     <Chip key={season} label={t(`admin.perfume.detail.${season}`)} size="small"
-                                                                        sx={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.27)', color: '#D4AF37', fontSize: { xs: '0.6rem', sm: '0.65rem', md: '0.7rem' }, height: { xs: 19, sm: 21, md: 22 } }} />
+                                                                        sx={{ background: 'rgba(var(--brand-primary-rgb),0.1)', border: '1px solid rgba(var(--brand-primary-rgb),0.27)', color: 'var(--brand-primary)', fontSize: { xs: '0.6rem', sm: '0.65rem', md: '0.7rem' }, height: { xs: 19, sm: 21, md: 22 } }} />
                                                                 ))}
                                                             </Box>
                                                         ) : (
@@ -582,13 +582,13 @@ const AdminPerfumeDetails = () => {
                                                                 <Box key={i} sx={{
                                                                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                                                     px: { xs: 1.2, sm: 1.5, md: 2 }, py: { xs: 1, sm: 1.1, md: 1.3 },
-                                                                    background: 'rgba(212,175,55,0.04)',
-                                                                    border: '1px solid rgba(212,175,55,0.13)',
+                                                                    background: 'rgba(var(--brand-primary-rgb),0.04)',
+                                                                    border: '1px solid rgba(var(--brand-primary-rgb),0.13)',
                                                                     borderRadius: '10px',
                                                                     flexWrap: { xs: 'wrap', sm: 'nowrap' },
                                                                     gap: { xs: 0.8, sm: 0 },
                                                                 }}>
-                                                                    <Typography sx={{ color: '#D4AF37', fontWeight: 700, fontSize: { xs: '0.78rem', sm: '0.84rem', md: '0.9rem' }, minWidth: { xs: 'auto', sm: 60 } }}>
+                                                                    <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: { xs: '0.78rem', sm: '0.84rem', md: '0.9rem' }, minWidth: { xs: 'auto', sm: 60 } }}>
                                                                         {t(`admin.perfume.detail.${price.perfumeSize}`)}
                                                                     </Typography>
                                                                     <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: { xs: '0.76rem', sm: '0.82rem', md: '0.88rem' } }}>
@@ -624,8 +624,8 @@ const AdminPerfumeDetails = () => {
                                                                 size="small"
                                                                 onChange={(e) => handleFormChange('active', e.target.checked)}
                                                                 sx={{
-                                                                    '& .MuiSwitch-switchBase.Mui-checked': { color: '#D4AF37' },
-                                                                    '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#D4AF37' },
+                                                                    '& .MuiSwitch-switchBase.Mui-checked': { color: 'var(--brand-primary)' },
+                                                                    '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: 'var(--brand-primary)' },
                                                                 }}
                                                             />
                                                         }
@@ -668,7 +668,7 @@ const AdminPerfumeDetails = () => {
                                                                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                                                                             {selected.map(season => (
                                                                                 <Chip key={season} label={t(`admin.perfume.detail.${season}`)} size="small"
-                                                                                    sx={{ color: '#D4AF37', height: { xs: 18, sm: 20 }, fontSize: { xs: '0.6rem', sm: '0.65rem', md: '0.67rem' } }} />
+                                                                                    sx={{ color: 'var(--brand-primary)', height: { xs: 18, sm: 20 }, fontSize: { xs: '0.6rem', sm: '0.65rem', md: '0.67rem' } }} />
                                                                             ))}
                                                                         </Box>
                                                                     )}>
@@ -704,20 +704,20 @@ const AdminPerfumeDetails = () => {
                                                             multiline rows={2} inputProps={{ dir: 'ltr' }} sx={fieldSx} />
                                                     </Box>
 
-                                                    <Divider sx={{ borderColor: 'rgba(212,175,55,0.18)' }} />
+                                                    <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.18)' }} />
 
                                                     <Box>
                                                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: { xs: 1, sm: 1.5 } }}>
                                                             <Typography sx={{ ...labelSx, mb: 0 }}>{t('admin.perfume.detail.prices')}</Typography>
                                                             {formData.prices.length < PERFUME_SIZES.length && (
                                                                 <Button size="small" startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0, fontSize: { xs: '0.85rem', sm: '1rem' } }} />} onClick={addPrice}
-                                                                    sx={{ color: '#D4AF37', textTransform: 'none', fontSize: { xs: '0.72rem', sm: '0.76rem', md: '0.78rem' } }}>
+                                                                    sx={{ color: 'var(--brand-primary)', textTransform: 'none', fontSize: { xs: '0.72rem', sm: '0.76rem', md: '0.78rem' } }}>
                                                                     {t('admin.perfume.detail.addSize')}
                                                                 </Button>
                                                             )}
                                                         </Box>
                                                         {formData.prices.map((price, index) => (
-                                                            <Box key={index} sx={{ mb: { xs: 1.5, sm: 2 }, p: { xs: 1.5, sm: 2 }, border: '1px solid rgba(212,175,55,0.13)', borderRadius: '10px', background: 'rgba(212,175,55,0.02)' }}>
+                                                            <Box key={index} sx={{ mb: { xs: 1.5, sm: 2 }, p: { xs: 1.5, sm: 2 }, border: '1px solid rgba(var(--brand-primary-rgb),0.13)', borderRadius: '10px', background: 'rgba(var(--brand-primary-rgb),0.02)' }}>
                                                                 <Grid container spacing={1.2} alignItems="center">
                                                                     <Grid size={{ xs: 12, sm: 4 }}>
                                                                         <Typography sx={labelSx}>{t('admin.perfume.detail.size')}</Typography>
@@ -752,7 +752,7 @@ const AdminPerfumeDetails = () => {
                                                                             InputProps={{
                                                                                 endAdornment: (
                                                                                     <InputAdornment position="end">
-                                                                                        <span style={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.75rem' }}>
+                                                                                        <span style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.75rem' }}>
                                                                                             {t('admin.perfume.detail.currency')}
                                                                                         </span>
                                                                                     </InputAdornment>
@@ -788,7 +788,7 @@ const AdminPerfumeDetails = () => {
                                                                             value={price.note}
                                                                             onChange={(e) => handlePriceChange(index, 'note', e.target.value)}
                                                                             sx={fieldSx} />
-                                                                        <Typography sx={{ fontSize: { xs: '0.63rem', sm: '0.67rem', md: '0.70rem' }, fontWeight: 700, color: '#D4AF37', mx: 0.5 }}>
+                                                                        <Typography sx={{ fontSize: { xs: '0.63rem', sm: '0.67rem', md: '0.70rem' }, fontWeight: 700, color: 'var(--brand-primary)', mx: 0.5 }}>
                                                                             {t('admin.perfume.detail.price_note_helper')}
                                                                         </Typography>
                                                                     </Grid>
@@ -798,8 +798,8 @@ const AdminPerfumeDetails = () => {
                                                                                 <Switch size="small" checked={price.isActive}
                                                                                     onChange={(e) => handlePriceChange(index, 'isActive', e.target.checked)}
                                                                                     sx={{
-                                                                                        '& .MuiSwitch-switchBase.Mui-checked': { color: '#D4AF37' },
-                                                                                        '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#D4AF37' },
+                                                                                        '& .MuiSwitch-switchBase.Mui-checked': { color: 'var(--brand-primary)' },
+                                                                                        '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: 'var(--brand-primary)' },
                                                                                     }} />
                                                                             }
                                                                             label={
@@ -822,7 +822,7 @@ const AdminPerfumeDetails = () => {
                                         <Grid size={{ xs: 12, md: 6 }}>
                                             {/* Divider only on mobile between sections */}
                                             <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 2 }}>
-                                                <Divider sx={{ borderColor: 'rgba(212,175,55,0.2)' }} />
+                                                <Divider sx={{ borderColor: 'rgba(var(--brand-primary-rgb),0.2)' }} />
                                             </Box>
 
                                             <SectionHeader title={t('admin.perfume.detail.images')}>
