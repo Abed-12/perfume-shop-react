@@ -151,16 +151,13 @@ const PerfumeDetails = () => {
         t(`perfumeDetails.enums.types.${code}`, { defaultValue: code });
     const translateSeason = (code) =>
         t(`perfumeDetails.enums.seasons.${code}`, { defaultValue: code });
-    const translateSize = (code) =>
-        t(`perfumeDetails.enums.sizes.${code}`, { defaultValue: code });
-
     const availableSizes = useMemo(
         () => (perfume?.availableSizes || []).filter((s) => s.available && s.quantity > 0),
         [perfume]
     );
 
     const selectedSizeObject = useMemo(
-        () => availableSizes.find((s) => s.size === selectedSize) || null,
+        () => availableSizes.find((s) => s.sizeMl === selectedSize) || null,
         [availableSizes, selectedSize]
     );
 
@@ -182,8 +179,8 @@ const PerfumeDetails = () => {
         if (qty > 1) setQty((q) => q - 1);
     };
 
-    const handleSelectSize = (sizeCode) => {
-        setSelectedSize(sizeCode);
+    const handleSelectSize = (sizeMl) => {
+        setSelectedSize(sizeMl);
         setQty(1);
     };
 
@@ -198,7 +195,7 @@ const PerfumeDetails = () => {
         const existingItem = cartItems.find(
             (item) =>
                 item.perfumeId === perfume.id &&
-                item.size === selectedSizeObject.size
+                item.sizeMl === selectedSizeObject.sizeMl
         );
 
         const currentCartQty = existingItem ? existingItem.quantity : 0;
@@ -211,12 +208,12 @@ const PerfumeDetails = () => {
 
         dispatch(
             addToCart({
-                id: `${perfume.id}-${selectedSizeObject.size}`,
+                id: `${perfume.id}-${selectedSizeObject.sizeMl}`,
                 perfumeId: perfume.id,
                 name: displayName,
                 imageUrl: `${import.meta.env.VITE_API_BASE_URL}${perfume.primaryImageUrl}`,
                 brand: perfume.brand,
-                size: selectedSizeObject.size,
+                sizeMl: selectedSizeObject.sizeMl,
                 price: selectedSizeObject.price,
                 quantity: qty,
                 stock: selectedSizeObject.quantity,
@@ -649,10 +646,10 @@ const PerfumeDetails = () => {
                                             >
                                                 {availableSizes.map((s) => (
                                                     <Button
-                                                        key={s.size}
-                                                        onClick={() => handleSelectSize(s.size)}
+                                                        key={s.sizeMl}
+                                                        onClick={() => handleSelectSize(s.sizeMl)}
                                                         variant={
-                                                            selectedSize === s.size ? 'contained' : 'outlined'
+                                                            selectedSize === s.sizeMl ? 'contained' : 'outlined'
                                                         }
                                                         sx={{
                                                             borderRadius: '12px',
@@ -662,21 +659,21 @@ const PerfumeDetails = () => {
                                                             minWidth: 92,
                                                             borderColor: 'var(--brand-primary)',
                                                             color:
-                                                                selectedSize === s.size ? 'var(--brand-background)' : 'var(--brand-primary)',
+                                                                selectedSize === s.sizeMl ? 'var(--brand-background)' : 'var(--brand-primary)',
                                                             background:
-                                                                selectedSize === s.size
+                                                                selectedSize === s.sizeMl
                                                                     ? 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%)'
                                                                     : 'transparent',
                                                             '&:hover': {
                                                                 borderColor: 'var(--brand-secondary)',
                                                                 background:
-                                                                    selectedSize === s.size
+                                                                    selectedSize === s.sizeMl
                                                                         ? 'linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-primary) 100%)'
                                                                         : 'rgba(var(--brand-primary-rgb),0.12)',
                                                             },
                                                         }}
                                                     >
-                                                        {translateSize(s.size)}
+                                                        {formattedNumber(s.sizeMl)} {t('perfumeDetails.ml')}
                                                     </Button>
                                                 ))}
                                             </Stack>

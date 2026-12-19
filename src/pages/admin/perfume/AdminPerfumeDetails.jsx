@@ -47,7 +47,7 @@ import ImageManager from '../../../components/perfume/ImageManager';
 
 const PERFUME_TYPES = ['FEMALE', 'MALE', 'UNISEX'];
 const PERFUME_SEASONS = ['SPRING', 'SUMMER', 'FALL', 'WINTER'];
-const PERFUME_SIZES = ['SIZE_50', 'SIZE_100'];
+const MAX_SIZES = 10;
 
 const extractImageId = (url) => {
     const parts = url.split('/');
@@ -242,7 +242,7 @@ const AdminPerfumeDetails = () => {
             descriptionAr: perfume.description?.ar || '',
             descriptionEn: perfume.description?.en || '',
             prices: (perfume.availableSizes || []).map(s => ({
-                perfumeSize: s.size,
+                sizeMl: s.sizeMl,
                 price: s.price,
                 quantity: s.quantity,
                 note: '',
@@ -271,7 +271,7 @@ const AdminPerfumeDetails = () => {
     const addPrice = () =>
         setFormData(prev => ({
             ...prev,
-            prices: [...prev.prices, { perfumeSize: '', price: '', quantity: '', note: '', isActive: true }],
+            prices: [...prev.prices, { sizeMl: '', price: '', quantity: '', note: '', isActive: true }],
         }));
 
     const removePrice = (index) =>
@@ -281,7 +281,7 @@ const AdminPerfumeDetails = () => {
 
     const validatePrices = () => {
         for (const p of formData.prices) {
-            if (!p.perfumeSize) { handleError(t('admin.perfume.detail.selectSize')); return false; }
+
             if (!p.price || isNaN(p.price) || parseFloat(p.price) <= 0) { handleError(t('admin.perfume.detail.invalidPrice')); return false; }
             if (!p.quantity || isNaN(p.quantity) || parseInt(p.quantity) < 0) { handleError(t('admin.perfume.detail.invalidQty')); return false; }
         }
@@ -304,7 +304,7 @@ const AdminPerfumeDetails = () => {
                     { locale: 'en', name: formData.nameEn, description: formData.descriptionEn },
                 ],
                 prices: formData.prices.map(p => ({
-                    perfumeSize: p.perfumeSize,
+                    sizeMl: parseInt(p.sizeMl, 10),
                     price: parseFloat(p.price),
                     quantity: parseInt(p.quantity),
                     note: p.note || '',
@@ -589,7 +589,7 @@ const AdminPerfumeDetails = () => {
                                                                     gap: { xs: 0.8, sm: 0 },
                                                                 }}>
                                                                     <Typography sx={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: { xs: '0.78rem', sm: '0.84rem', md: '0.9rem' }, minWidth: { xs: 'auto', sm: 60 } }}>
-                                                                        {t(`admin.perfume.detail.${price.perfumeSize}`)}
+                                                                        {formattedNumber(price.sizeMl)} {t('admin.perfume.detail.ml')}
                                                                     </Typography>
                                                                     <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: { xs: '0.76rem', sm: '0.82rem', md: '0.88rem' } }}>
                                                                         {formattedNumber(price.price)} {t('admin.perfume.detail.currency')}
@@ -709,7 +709,7 @@ const AdminPerfumeDetails = () => {
                                                     <Box>
                                                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: { xs: 1, sm: 1.5 } }}>
                                                             <Typography sx={{ ...labelSx, mb: 0 }}>{t('admin.perfume.detail.prices')}</Typography>
-                                                            {formData.prices.length < PERFUME_SIZES.length && (
+                                                            {formData.prices.length < MAX_SIZES && (
                                                                 <Button size="small" startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0, fontSize: { xs: '0.85rem', sm: '1rem' } }} />} onClick={addPrice}
                                                                     sx={{ color: 'var(--brand-primary)', textTransform: 'none', fontSize: { xs: '0.72rem', sm: '0.76rem', md: '0.78rem' } }}>
                                                                     {t('admin.perfume.detail.addSize')}
@@ -721,21 +721,26 @@ const AdminPerfumeDetails = () => {
                                                                 <Grid container spacing={1.2} alignItems="center">
                                                                     <Grid size={{ xs: 12, sm: 4 }}>
                                                                         <Typography sx={labelSx}>{t('admin.perfume.detail.size')}</Typography>
-                                                                        <FormControl fullWidth size="small" sx={fieldSx}>
-                                                                            <Select value={price.perfumeSize}
-                                                                                onChange={(e) => handlePriceChange(index, 'perfumeSize', e.target.value)}
-                                                                                displayEmpty MenuProps={menuProps}
-                                                                                renderValue={(val) => val
-                                                                                    ? t(`admin.perfume.detail.${val}`)
-                                                                                    : <span style={{ color: 'rgba(255,255,255,0.3)' }}>—</span>
-                                                                                }>
-                                                                                {PERFUME_SIZES
-                                                                                    .filter(s => !formData.prices.some((p, i) => i !== index && p.perfumeSize === s))
-                                                                                    .map(size => (
-                                                                                        <MenuItem key={size} value={size}>{t(`admin.perfume.detail.${size}`)}</MenuItem>
-                                                                                    ))}
-                                                                            </Select>
-                                                                        </FormControl>
+                                                                        <TextField
+                                                                            fullWidth
+                                                                            size="small"
+                                                                            type="number"
+                                                                            placeholder={t('admin.perfume.detail.sizePlaceholder')}
+                                                                            value={price.sizeMl}
+                                                                            onChange={(e) => { const v = e.target.value; if (v === '' || /^[1-9]\d*$/.test(v)) handlePriceChange(index, 'sizeMl', v); }}
+                                                                            inputProps={{ min: 1, max: 1000, step: 1 }}
+                                                                            error={price.sizeMl !== '' && (parseInt(price.sizeMl, 10) < 1 || parseInt(price.sizeMl, 10) > 1000)}
+                                                                            sx={fieldSx}
+                                                                            InputProps={{
+                                                                                endAdornment: (
+                                                                                    <InputAdornment position="end">
+                                                                                        <span style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.75rem' }}>
+                                                                                            {t('admin.perfume.detail.ml')}
+                                                                                        </span>
+                                                                                    </InputAdornment>
+                                                                                ),
+                                                                            }}
+                                                                        />
                                                                     </Grid>
                                                                     <Grid size={{ xs: 5, sm: 3 }}>
                                                                         <Typography sx={labelSx}>{t('admin.perfume.detail.price')}</Typography>

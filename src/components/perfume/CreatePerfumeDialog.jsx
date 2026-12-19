@@ -104,7 +104,6 @@ const menuProps = {
     },
 };
 
-const PERFUME_SIZES = ['SIZE_50', 'SIZE_100'];
 const LOCALES = ['en', 'ar'];
 const MAX_IMAGES = 5;
 const MAX_FILE_SIZE_MB = 5;
@@ -123,7 +122,7 @@ const INITIAL_FORM = {
     perfumeType: '',
     perfumeSeasons: [],
     translations: [{ locale: '', name: '', description: '' }],
-    prices: [{ perfumeSize: '', price: '', quantity: '' }],
+    prices: [{ sizeMl: '', price: '', quantity: '' }],
     images: [],
     primaryImageIndex: 0,
 };
@@ -173,7 +172,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
     const addPrice = () => {
         setFormData(prev => ({
             ...prev,
-            prices: [...prev.prices, { perfumeSize: '', price: '', quantity: '' }],
+            prices: [...prev.prices, { sizeMl: '', price: '', quantity: '' }],
         }));
     };
 
@@ -262,9 +261,13 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
     };
 
     const validatePrices = () => {
+        const seenSizes = new Set();
         for (let i = 0; i < formData.prices.length; i++) {
             const p = formData.prices[i];
-            if (!p.perfumeSize) { handleError(t('admin.perfume.create.sizeRequired')); return false; }
+            const sizeMl = parseInt(p.sizeMl, 10);
+            if (!p.sizeMl || Number.isNaN(sizeMl) || sizeMl < 1 || sizeMl > 1000) { handleError(t('admin.perfume.create.sizeInvalid')); return false; }
+            if (seenSizes.has(sizeMl)) { handleError(t('admin.perfume.create.duplicateSize', { size: sizeMl })); return false; }
+            seenSizes.add(sizeMl);
             if (!p.price || isNaN(p.price) || parseFloat(p.price) <= 0) { handleError(t('admin.perfume.create.priceInvalid')); return false; }
             if (!p.quantity || isNaN(p.quantity) || parseInt(p.quantity) < 1) { handleError(t('admin.perfume.create.quantityInvalid')); return false; }
         }
@@ -293,7 +296,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                     description: tr.description.trim(),
                 })),
                 prices: formData.prices.map(p => ({
-                    perfumeSize: p.perfumeSize,
+                    sizeMl: parseInt(p.sizeMl, 10),
                     price: parseFloat(p.price),
                     quantity: parseInt(p.quantity),
                 })),
@@ -471,7 +474,7 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                     <Box>
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
                             <Typography sx={{ ...labelSx, mb: 0 }}>{t('admin.perfume.create.prices')}</Typography>
-                            {formData.prices.length < PERFUME_SIZES.length && (
+                            {formData.prices.length < 10 && (
                                 <Button size="small" startIcon={<AddIcon sx={{ ml: isRTL ? 1 : 0 }} />} onClick={addPrice} sx={{ color: 'var(--brand-primary)', textTransform: 'none' }}>
                                     {t('admin.perfume.create.addSize')}
                                 </Button>
@@ -481,23 +484,24 @@ const CreatePerfumeDialog = ({ open, onClose, onSuccess }) => {
                         {formData.prices.map((price, index) => (
                             <Grid container spacing={2} key={index} sx={{ mb: 2 }} alignItems="center">
                                 <Grid size={{ xs: 12, sm: 4 }}>
-                                    <FormControl fullWidth size="small" sx={fieldSx}>
-                                        <Select value={price.perfumeSize} onChange={(e) => handlePriceChange(index, 'perfumeSize', e.target.value)} displayEmpty MenuProps={menuProps}
-                                            renderValue={(val) =>
-                                                val
-                                                    ? t(`admin.perfume.create.${val.replace('SIZE_', '')}`)
-                                                    : <span style={{ color: 'rgba(255,255,255,0.3)' }}>{t('admin.perfume.create.sizePlaceholder')}</span>
-                                            }
-                                        >
-                                            {PERFUME_SIZES
-                                                .filter(s => !formData.prices.some((p, i) => i !== index && p.perfumeSize === s))
-                                                .map(size => <MenuItem key={size} value={size}>
-                                                    {t(`admin.perfume.create.${size.replace('SIZE_', '')}`)}
-                                                </MenuItem>
-                                                )
-                                            }
-                                        </Select>
-                                    </FormControl>
+                                    <TextField
+                                        fullWidth
+                                        size="small"
+                                        type="number"
+                                        placeholder={t('admin.perfume.create.sizePlaceholder')}
+                                        value={price.sizeMl}
+                                        onChange={(e) => { const v = e.target.value; if (v === '' || /^[1-9]\d*$/.test(v)) handlePriceChange(index, 'sizeMl', v); }}
+                                        inputProps={{ min: 1, max: 1000, step: 1 }}
+                                        error={price.sizeMl !== '' && (parseInt(price.sizeMl, 10) < 1 || parseInt(price.sizeMl, 10) > 1000)}
+                                        sx={fieldSx}
+                                        InputProps={{
+                                            endAdornment: (
+                                                <InputAdornment position="end">
+                                                    <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>{t('admin.perfume.create.ml')}</span>
+                                                </InputAdornment>
+                                            )
+                                        }}
+                                    />
                                 </Grid>
 
                                 <Grid size={{ xs: 5, sm: 3 }}>
