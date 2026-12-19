@@ -2,10 +2,25 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const CART_STORAGE_KEY = 'cart_items';
 
+const normalizeCartItem = (item) => {
+    const rawSize = item?.sizeMl ?? item?.size;
+    const sizeMl = typeof rawSize === 'number'
+        ? rawSize
+        : rawSize === 'SIZE_50' ? 50
+            : rawSize === 'SIZE_100' ? 100
+                : Number.parseInt(rawSize, 10);
+
+    return {
+        ...item,
+        sizeMl: Number.isFinite(sizeMl) ? sizeMl : rawSize,
+    };
+};
+
 const loadCartFromStorage = () => {
     try {
         const raw = localStorage.getItem(CART_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const items = raw ? JSON.parse(raw) : [];
+        return Array.isArray(items) ? items.map(normalizeCartItem) : [];
     } catch (error) {
         console.error('Failed to parse cart from localStorage', error);
         return [];
@@ -29,7 +44,7 @@ const cartSlice = createSlice({
             const existing = state.items.find(
                 (item) =>
                     item.perfumeId === newItem.perfumeId &&
-                    item.size === newItem.size
+                    item.sizeMl === newItem.sizeMl
             );
 
             if (existing) {

@@ -173,7 +173,7 @@ const AdminOrderDetails = () => {
         }).format(new Date(dateStr));
     };
 
-    const SIZE_LABELS = { SIZE_50: '50 ml', SIZE_100: '100 ml' };
+    const formatSize = (sizeMl) => (sizeMl ? `${new Intl.NumberFormat(i18n.language === 'ar' ? 'ar-JO' : 'en-US').format(sizeMl)} ${t('perfumeDetails.ml')}` : '-');
 
     const displayItemName = (item) => item.translatedName?.[i18n.language] || item.name;
 
@@ -546,7 +546,7 @@ const AdminOrderDetails = () => {
                                                     )}
                                                     <Box sx={{ display: 'flex', gap: 1, mt: 0.8, flexWrap: 'wrap' }}>
                                                         <Chip
-                                                            label={t(`perfumeDetails.enums.sizes.${item.size}`, { defaultValue: SIZE_LABELS[item.size] || item.size })}
+                                                            label={formatSize(item.sizeMl)}
                                                             size="small"
                                                             sx={{
                                                                 background: 'rgba(var(--brand-primary-rgb),0.1)',

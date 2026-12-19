@@ -253,7 +253,8 @@ const Footer = () => {
                     component="a"
                     href={`tel:${contact.phone.replace(/\s+/g, '')}`}
                     variant="body2"
-                    sx={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--brand-text)', textDecoration: 'none', '&:hover': { color: 'var(--brand-primary)' } }}
+                    dir="ltr"
+                    sx={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--brand-text)', textDecoration: 'none', direction: 'ltr', unicodeBidi: 'isolate', '&:hover': { color: 'var(--brand-primary)' } }}
                   >
                     {contact.phone}
                   </Typography>

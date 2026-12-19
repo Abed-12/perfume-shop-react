@@ -167,8 +167,7 @@ const OrderConfirm = () => {
     const formatInt = (val) =>
         new Intl.NumberFormat(i18n.language === 'ar' ? 'ar-JO' : 'en-US').format(val);
 
-    const translateSize = (code) =>
-        t(`perfumeDetails.enums.sizes.${code}`, { defaultValue: code });
+    const formatSize = (sizeMl) => `${formattedNumber(sizeMl)} ${t('perfumeDetails.ml')}`;
 
     const discountAmount = useMemo(() => {
         if (!appliedCoupon) return 0;
@@ -290,7 +289,7 @@ const OrderConfirm = () => {
 
         const items = cartItems.map((item) => ({
             itemId: item.perfumeId,
-            perfumeSize: item.size,
+            sizeMl: item.sizeMl,
             quantity: item.quantity,
         }));
 
@@ -999,7 +998,7 @@ const OrderConfirm = () => {
                                                         <Typography
                                                             sx={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.75rem' }}
                                                         >
-                                                            {item.brand} · {translateSize(item.size)}
+                                                            {item.brand} · {formatSize(item.sizeMl)}
                                                         </Typography>
                                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mt: 0.5 }}>
                                                             <Box>

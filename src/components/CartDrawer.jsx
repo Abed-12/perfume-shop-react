@@ -99,9 +99,6 @@ const CartDrawer = ({ open, onClose }) => {
 
     const anchor = useMemo(() => (isRTL ? 'left' : 'right'), [isRTL]);
 
-    const translateSize = (code) =>
-        t(`perfumeDetails.enums.sizes.${code}`, { defaultValue: code });
-
     const handleQty = (item, delta) => {
         const next = item.quantity + delta;
 
@@ -352,7 +349,7 @@ const CartDrawer = ({ open, onClose }) => {
                                             }}
                                             noWrap
                                         >
-                                            {item.brand} · {translateSize(item.size)}
+                                            {item.brand} · {formattedNumber(item.sizeMl)} {t('perfumeDetails.ml')}
                                         </Typography>
                                         <Box
                                             sx={{

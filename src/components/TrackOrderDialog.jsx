@@ -593,7 +593,7 @@ const TrackOrderDialog = ({ open, onClose, initialOrderNumber = null, initialEma
                                                                     •
                                                                 </Typography>
                                                                 <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', direction: 'ltr' }}>
-                                                                    {t(`perfumeDetails.enums.sizes.${item.size}`, { defaultValue: item.size })}
+                                                                    {formatInt(item.sizeMl)} {t('perfumeDetails.ml')}
                                                                 </Typography>
                                                             </Box>
                                                             <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', mt: 0.5 }}>
