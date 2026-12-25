@@ -156,8 +156,10 @@ const PerfumeCard = ({ perfume, index }) => {
                         </Box>
 
                         <Box sx={{
-                            display: 'flex', alignItems: 'center',
+                            display: 'flex',
+                            alignItems: { xs: 'flex-start', sm: 'center' },
                             justifyContent: 'space-between',
+                            flexDirection: { xs: 'column', sm: 'row' },
                             mt: { xs: 1, md: 1.5 },
                             gap: { xs: 0.75, md: 1 },
                         }}>

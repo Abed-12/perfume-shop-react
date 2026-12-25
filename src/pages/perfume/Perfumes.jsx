@@ -26,7 +26,7 @@ const PerfumeSparkles = lazy(() => import('../../components/perfume/PerfumeSpark
 const PerfumeCardSkeleton = ({ index }) => (
     <Box
         sx={{
-            borderRadius: '20px',
+            borderRadius: { xs: '16px', md: '20px' },
             overflow: 'hidden',
             background: 'rgba(255,255,255,0.03)',
             border: '1px solid rgba(255,255,255,0.06)',
@@ -39,15 +39,17 @@ const PerfumeCardSkeleton = ({ index }) => (
     >
         <Skeleton
             variant="rectangular"
-            height={270}
-            sx={{ bgcolor: 'rgba(255,255,255,0.05)' }}
+            sx={{ height: { xs: 140, sm: 170, md: 190, lg: 210 }, bgcolor: 'rgba(255,255,255,0.05)' }}
         />
-        <Box sx={{ p: 3 }}>
-            <Skeleton variant="text" width="65%" height={28} sx={{ bgcolor: 'rgba(255,255,255,0.05)' }} />
-            <Skeleton variant="text" width="40%" height={22} sx={{ mt: 1, bgcolor: 'rgba(255,255,255,0.04)' }} />
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3 }}>
-                <Skeleton variant="text" width="30%" height={40} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)' }} />
-                <Skeleton variant="rectangular" width={110} height={38} sx={{ borderRadius: '100px', bgcolor: 'rgba(var(--brand-primary-rgb),0.07)' }} />
+        <Box sx={{ p: { xs: 1.5, sm: 2, md: 3 } }}>
+            <Skeleton variant="text" width="70%" height={24} sx={{ bgcolor: 'rgba(255,255,255,0.05)' }} />
+            <Skeleton variant="text" width="45%" height={18} sx={{ mt: 0.5, bgcolor: 'rgba(255,255,255,0.04)' }} />
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, flexDirection: { xs: 'column', sm: 'row' }, mt: { xs: 1.5, md: 3 }, gap: 1 }}>
+                <Box sx={{ width: '100%' }}>
+                    <Skeleton variant="text" width="40%" height={14} sx={{ bgcolor: 'rgba(255,255,255,0.04)' }} />
+                    <Skeleton variant="text" width="55%" height={34} sx={{ bgcolor: 'rgba(var(--brand-primary-rgb),0.08)' }} />
+                </Box>
+                <Skeleton variant="rectangular" sx={{ width: { xs: '100%', sm: 96, md: 110 }, height: { xs: 32, md: 38 }, borderRadius: '100px', bgcolor: 'rgba(var(--brand-primary-rgb),0.07)', flexShrink: 0 }} />
             </Box>
         </Box>
     </Box>
@@ -617,9 +619,9 @@ const Perfumes = () => {
                 <Box
                     sx={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, 240px)',
+                        gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(auto-fill, 240px)' },
                         justifyContent: 'center',
-                        gap: { xs: 2, md: 3 },
+                        gap: { xs: 1.5, sm: 2, md: 3 },
                     }}
                 >
                     {isLoadingData ? (
