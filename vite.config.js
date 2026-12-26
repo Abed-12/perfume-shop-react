@@ -17,9 +17,9 @@ const fetchBranding = async (apiBaseUrl) => {
 const brandingPlugin = (branding) => ({
   name: 'branding-html',
   transformIndexHtml() {
-    const name = branding?.name?.en || branding?.name?.ar || 'Perfume Shop'
-    const title = branding?.seo?.title?.en || name
-    const description = branding?.seo?.description?.en || branding?.tagline?.en || 'Luxury perfumes with lasting scents'
+    const name = branding?.translatedName?.en || branding?.translatedName?.ar || branding?.name || 'Perfume Shop'
+    const title = branding?.seo?.translatedTitle?.en || branding?.seo?.translatedTitle?.ar || branding?.seo?.title || name
+    const description = branding?.seo?.translatedDescription?.en || branding?.seo?.translatedDescription?.ar || branding?.seo?.description || branding?.translatedTagline?.en || branding?.translatedTagline?.ar || branding?.tagline || 'Luxury perfumes with lasting scents'
     const image = branding?.seo?.ogImage || branding?.ogImage || branding?.logoUrl || ''
     const favicon = branding?.faviconUrl || branding?.logoUrl || '/images/favicon.png'
 
