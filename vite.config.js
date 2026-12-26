@@ -3,7 +3,9 @@ import react from '@vitejs/plugin-react'
 
 const fetchBranding = async (apiBaseUrl) => {
   try {
-    const res = await fetch(`${apiBaseUrl.replace(/\/$/, '')}/api/public/branding`)
+    const base = apiBaseUrl.replace(/\/$/, '')
+    const brandingUrl = base.endsWith('/api') ? `${base}/public/branding` : `${base}/api/public/branding`
+    const res = await fetch(brandingUrl)
     if (!res.ok) return null
     const json = await res.json()
     return json?.data || null
