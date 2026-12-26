@@ -1,12 +1,62 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
+const fetchBranding = async (apiBaseUrl) => {
+  try {
+    const res = await fetch(`${apiBaseUrl.replace(/\/$/, '')}/api/public/branding`)
+    if (!res.ok) return null
+    const json = await res.json()
+    return json?.data || null
+  } catch {
+    return null
+  }
+}
+
+const brandingPlugin = (branding) => ({
+  name: 'branding-html',
+  transformIndexHtml() {
+    const name = branding?.name?.en || branding?.name?.ar || 'Perfume Shop'
+    const title = branding?.seo?.title?.en || name
+    const description = branding?.seo?.description?.en || branding?.tagline?.en || 'Luxury perfumes with lasting scents'
+    const image = branding?.seo?.ogImage || branding?.ogImage || branding?.logoUrl || ''
+    const favicon = branding?.faviconUrl || branding?.logoUrl || '/images/favicon.png'
+
+    const tags = [
+      { tag: 'meta', attrs: { name: 'description', content: description }, injectTo: 'head' },
+      { tag: 'meta', attrs: { property: 'og:type', content: 'website' }, injectTo: 'head' },
+      { tag: 'meta', attrs: { property: 'og:title', content: title }, injectTo: 'head' },
+      { tag: 'meta', attrs: { property: 'og:description', content: description }, injectTo: 'head' },
+      { tag: 'meta', attrs: { name: 'twitter:title', content: title }, injectTo: 'head' },
+      { tag: 'meta', attrs: { name: 'twitter:description', content: description }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: favicon }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'apple-touch-icon', href: favicon }, injectTo: 'head' },
+    ]
+
+    if (image) {
+      tags.push({ tag: 'meta', attrs: { property: 'og:image', content: image }, injectTo: 'head' })
+      tags.push({ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' })
+      tags.push({ tag: 'meta', attrs: { name: 'twitter:image', content: image }, injectTo: 'head' })
+    } else {
+      tags.push({ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' }, injectTo: 'head' })
+    }
+
+    return [
+      { tag: 'title', children: title, injectTo: 'head' },
+      ...tags,
+    ]
+  },
+})
+
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [
-    react()
-  ],
-  server: {
-    port: 3000
+export default defineConfig(async ({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  const apiBaseUrl = env.VITE_API_BASE_URL || process.env.VITE_API_BASE_URL || ''
+  const branding = apiBaseUrl ? await fetchBranding(apiBaseUrl) : null
+
+  return {
+    plugins: [react(), brandingPlugin(branding)],
+    server: {
+      port: 3000,
+    },
   }
 })
